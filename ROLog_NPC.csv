@@ -1,0 +1,482 @@
+﻿ID,퀘스트,자료 구분,해외 지점 수,단계 또는 입구 명령어,해외 참고 위치 (입구·경유지 포함),연결 던전,해외 출처,기존 참고 링크 (좌표 검증 아님)
+Q0001,노비스의 꿈 (프론테라),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0002,알베르타 공간 이동 (프론테라),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0003,지하수로 토벌 (프론테라),미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=2
+Q0004,멸족 위기 (게펜 필드),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0005,프론테라로!,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/1503
+Q0006,흥미로운 난봉꾼 헬리온,미확인,0,,,,,https://m.inven.co.kr/board/ro/1952/309024
+Q0007,복술,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0008,모자 장수,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/4416
+Q0009,자동 판매기,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4416
+Q0010,프리티 렌시,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/4416
+Q0011,여행자 (코모도),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0012,해룡전설 원조 요리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/309024
+Q0013,모험가의 기본은 탐문,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/309024
+Q0014,거북섬으로.. (알베르타),해외 공략 지점,3,, alberta 65/233 |  alberta_in 23/104 |  alberta 247/119,,https://irowiki.org/wiki/Turtle_Island_Entrance_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=21
+Q0015,항해일지 (알베르타),미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=23
+Q0016,메토 갱생 (유노),해외 공략 지점,8,/navi yuno_in01 17/30 | /navi yuno_in03 26/39 | /navi yuno_in01 17/95 | /navi yuno_in03 26/39 | /navi yuno_in01 19/183 | /navi yuno_in03 26/39 | /navi yuno_in03 178/43 | /navi yuno_in03 26/39 | /navi yuno_in01 17/30,웨이건 yuno_in01 17/30 | 메토 yuno_in03 26/39 | Stangckle yuno 51/151 | 스탱클 yuno_in01 17/95 | Kato yuno 51/105 | 캅토 yuno_in01 19/183 |  yuno 323/280 | 시시 yuno_in03 178/43,,https://irowiki.org/wiki/Stop_Metto%27s_Research,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=27
+Q0017,유페로스 탐험 (유노),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0018,유페로스 중심부 입장 (유페로스),해외 공략 지점,4,, juperos_02 24/275 |  juperos_02 240/29 |  juperos_02 282/183 |  juperos_02 130/149,,https://irowiki.org/wiki/Juperos_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0019,마검 1부 (뮤리니엘의 도장),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0020,마검 2부 (뮤리니엘의 관록),미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=31
+Q0021,마검 3부,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0022,아마쯔 던전 출입,해외 공략 지점,5,, amatsu 164/174 |  ama_in02 200/176 |  amatsu 189/165 |  ama_fild01 174/331 |  ama_in01 179/173,,https://irowiki.org/wiki/Amatsu_Dungeon_Entrance_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=61
+Q0023,초밥의 명인 (사시미),해외 공략 지점,2,,초밥집 입구 amatsu 217/116 | 초밥 명인 ama_in01 162/17,,https://irowiki.org/wiki/Sashimi_Knife_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=63
+Q0024,모모타로 체험관,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=64
+Q0025,당주 (사염문) 1부,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0026,당주 (사염문) 2부,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0027,당주 (사염문) 3부,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=103
+Q0028,대련장 이용,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0029,전망대,미확인,0,,,,,https://www.inven.co.kr/board/ro/1957/973
+Q0030,소환단,해외 공략 지점,4,,의원 입구 louyang 261/93 | 도구점 louyang 138/99 | 창고 louyang 127/118 | 시청 louyang 309/78,,https://irowiki.org/wiki/Doctor_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=68
+Q0031,독약왕 1부,해외 공략 지점,4,, louyang 260/93 |  louyang 317/174 | Lady louyang 225/348 |  louyang 217/278,,https://irowiki.org/wiki/Poison_King_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=69
+Q0032,독약왕 2부,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0033,화약 (8인의 혁명가),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0034,아요타야 던전 출입 (샤먼),해외 공략 지점,11,/navi ayothaya 83/132 | /navi ayothaya 65/104 | /navi ayothaya 65/104 | /navi ayo_fild01 128/197,투씻 ayothaya 83/132 | 샤먼 ayothaya 65/104 | 뿌레임 ayo_fild01 128/197 |  ayo_dun01 198/164 |  ayo_dun01 87/15 |  ayo_dun01 268/214 |  ayo_dun01 147/274 |  ayo_dun01 99/118 |  ayo_dun01 17/189 |  ayo_dun01 24/280 |  ayo_dun02 268/108,,https://irowiki.org/wiki/Ayothaya_Dungeon_Entrance_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=58
+Q0035,아요타야 오파,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0036,똠양꿍,해외 공략 지점,6,, ayothaya 196/265 |  ayothoya 229/71 |  ayo_in01 145/163 |  ayothaya 153/86 |  ayothaya 121/240 |  ayothaya 213/102,,https://irowiki.org/wiki/Tom_Yung_Goong_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0037,약혼자,해외 공략 지점,3,/navi ayothaya 233/105,슈다 ayothaya 233/105 |  ayothaya 193/171 |  ayo_dun02 91/262,,https://irowiki.org/wiki/Footprint_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=60
+Q0038,고래섬 (모스코비아 입장),해외 공략 지점,6,/navi moscovia 171/71 | /navi moscovia 135/49,베르바예프 moscovia 171/71 | 이바노프 moscovia 135/49 | Aged Stranger mosk_fild01 86/104 | Prime Minister Dmitree mosk_in 128/89 |  moscovia 255/140 | Csar Aleksay mosk_in 131/90,,https://irowiki.org/wiki/Finding_The_Moving_Island_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=77
+Q0039,팬 케이크,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2392
+Q0040,바바야가 겨울이 싫어,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=79
+Q0041,보석 뱉는 다람쥐,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0042,황금 열쇠,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0043,겁쟁이 소년 미하일,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0044,"WINTER, DON’T COME AGAIN, PLEASE!",미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2397
+Q0045,러시아 불사신 코쉐이,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2398
+Q0046,빨간 반지,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2399
+Q0047,루살까의 머리카락,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4642
+Q0048,마로즈까,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0049,화장실의 유령,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2402
+Q0050,과라나,해외 공략 지점,7,, brasilis 187/162 | Chetro bra_in01 95/178 |  brasilis 204/64 |  brasilis 57/224 |  bra_fild01 75/83 |  bra_fild01 33/184 | Monkey bra_fild01 243/51,,https://irowiki.org/wiki/Guarana_Quest,https://www.inven.co.kr/board/ro/1951/244
+Q0051,강아지를 찾아줘,해외 공략 지점,13,,Angelo brasilis 297/307 |  bra_fild01 98/96 |  bra_fild01 59/116 |  bra_fild01 62/142 |  bra_fild01 80/163 |  bra_fild01 73/210 |  bra_fild01 80/210 |  bra_fild01 38/235 |  bra_fild01 307/64 |  bra_fild01 260/60 |  bra_fild01 234/101 |  bra_fild01 200/84 |  bra_fild01 176/63,,https://irowiki.org/wiki/Lost_Puppies_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0052,이상한 쥐,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/245
+Q0053,이아라,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2406
+Q0054,행운의 수련,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0055,전설의 자티 왕관,해외 공략 지점,5,, dew_fild01 60/273 |  dew_fild01 78/288 |  dew_fild01 185/300 |  dewata 235/56 |  dewata 78/192,,https://irowiki.org/wiki/Dewata_Legend_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0056,데와타 전통주 만들기,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0057,전통무기 케레스 만들기,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0058,경계하는 마을,해외 공략 지점,8,, malaya 266/76 | Mumbaki malaya 185/358 | Old Man Nardo malaya 181/353 | Collection Dealer Woeon malaya 295/171 |  malaya 326/68 | Blacksmith Pandoi malaya 119/217 | Talah malaya 223/267 |  malaya 223/268,,https://irowiki.org/wiki/Cautious_Village,https://www.inven.co.kr/board/ro/1951/6649
+Q0059,포트말라야의 간호사,해외 공략 지점,8,,Nurse Las malaya 55/72 | Village Woman malaya 64/78 | Village Man malaya 62/37 |  malaya 210/200 | Bent Old Lady malaya 114/183 |  ma_dun01 152/23 |  ma_dun01 147/10 | Shaman malaya 276/367,,https://irowiki.org/wiki/Nurse_in_Port_Malaya,https://www.inven.co.kr/board/ro/1951/3949
+Q0060,메모리얼 던전『벙웅곳 병원 2층』,연결 던전 입구,0,/navi ma_dun01 147/10,,/navi ma_dun01 147/10,,https://www.inven.co.kr/board/ro/1951/3949
+Q0061,숲 속의 비밀,해외 공략 지점,14,,Guard malaya 305/281 | Port Malaya Villagers malaya 278/286 | Totoy ma_in01 47/101 |  malaya 290/152 |  ma_fild02 206/85 |  ma_fild02 220/89 |  ma_fild02 301/197 |  ma_fild02 267/154 |  ma_fild02 145/142 |  ma_fild02 156/236 |  ma_fild02 100/274 | Guard Leader malaya 290/340 |  ma_fild02 313/259 | Guard ma_fild02 314/316,,https://irowiki.org/wiki/Secret_in_the_Woods,https://www.inven.co.kr/board/ro/1951/3949
+Q0062,메모리얼 던전『부워여 동굴』,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0063,버코너워를 물리쳐라!,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0064,소문과 세월과 전설,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0065,메모리얼 던전『버코너워 호수』,연결 던전 입구,0,/navi ma_scene01 174/179,,/navi ma_scene01 174/179,,https://www.inven.co.kr/board/ro/1951/4004
+Q0066,전통 수호물 제작을 위해,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0067,노인과 무쇠솥,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0068,반짝반짝 실버블레이드,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0069,제제링 퇴치 작전,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0070,제제링과 제젤로피,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/3949
+Q0071,디와타를 위한 꽃다발,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/3949
+Q0072,사랑과 수호물은 모두에게,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/3949
+Q0073,마리스의 아이,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0074,동의 부탁 – 뼈다귀를 모아줘!,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0075,그 녀석과 눈 마주칠 수 없다!,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3949
+Q0076,핀타도스 페스티벌,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0077,"잡힌 놈, 안잡힌 놈, 바쁜 놈",미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0078,가스!! 가스!!,해외 공략 지점,1,, rockrdg2 297/328,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0079,파이프 청소,해외 공략 지점,3,,Donovan harboro1 138/157 |  harboro2 59/259 |  harboro2 61/149,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0080,광석 조각 수집,해외 공략 지점,1,,Crouched Horse rockrdg1 264/90,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0081,가족의 평화,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2434
+Q0082,바둑이가 물고 간 반지,해외 공략 지점,5,, harboro1 347/65 |  rockrdg1 58/195 |  rockrdg1 71/149 |  rockrdg1 43/145 |  rockrdg1 170/233,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0083,바둑이를 위한 복수,해외 공략 지점,1,, harboro1 344/61,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0084,불꽃 축제 준비 위원회,해외 공략 지점,1,,Demon harboro2 164/80,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2437
+Q0085,거상과의 계약,해외 공략 지점,1,,Bulk Trader harboro1 231/254,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2438
+Q0086,담수 시설 배관 정비,해외 공략 지점,1,, harboro1 335/135,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0087,신대륙의 식품 공급자,해외 공략 지점,1,,Food Distributer harboro1 357/163,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0088,락 릿지의 수호자 (일반),해외 공략 지점,1,, harboro1 357/155,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0089,락 릿지의 수호자 (정예),해외 공략 지점,1,, harboro1 357/152,,https://irowiki.org/wiki/Rock_Ridge_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0090,움발라 언어 배우기,해외 공략 지점,2,/navi um_in 39/121 | /navi um_in 39/121 | /navi um_in 39/121,우탄족 추장 um_in 39/121 |  umbala 68/253,,https://irowiki.org/wiki/Language_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=65
+Q0091,어느 부부의 사랑,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0092,마녀의 방,해외 공략 지점,10,, niflheim 224/243 | Crayu nif_in 105/81 |  niflheim 187/241 | Kuzkahina nif_in 31/20 |  niflheim 188/212 |  niflheim 208/103 |  niflheim 169/71 |  niflheim 254/191 |  nif_in 115/181 | Witch Kirkena nif_in 188/168,,https://irowiki.org/wiki/Piano_Keys_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=315
+Q0093,저주 풀이,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0094,더 사인 1부,해외 공략 지점,34,, alberta 34/239 |  morroc 166/264 |  payon 160/181 |  prontera 147/305 |  geffen 166/174 |  aldebaran 55/221 |  prontera 263/275 | Archeologist Metz prt_in 227/45 |  morocc 283/173 |  morocc_in 115/154 |  morocc_in 114/162 |  payon 130/204 |  payon_in03 11/31 |  aldebaran 223/56 | Jornim aldeba_in 155/101 | Pirupiru aldeba_in 156/118 |  prt_maze02 57/151 |  prt_maze02 14/183 |  prt_maze02 16/183 |  geffen 168/170 |  geffen_in 59/74 |  comodo 153/97 | Dearles cmd_in02 88/51 |  prontera 105/87 |  prontera 248/153 |  alberta 93/203 |  alberta_in 125/101 |  alberta_in 114/178 |  yuno 330/100 |  alberta_in 154/171 |  aldebaran 68/56 |  alde_alche 169/162 |  aldebaran 71/52 |  prt_castle 107/58,,https://irowiki.org/wiki/Sign_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=4
+Q0095,더 사인 2부,해외 공략 지점,11,, geffen 138/101 |  geffen_in 159/48 |  geffen_in 171/42 | Engel mjo_dun02 88/295 |  mjo_dun02 64/295 |  geffen 120/110 |  gef_tower 118/36 |  umbala 163/256 |  umbala 108/118 |  um_in 27/23 |  um_dun01 129/90,,https://irowiki.org/wiki/Sign_Quest,https://www.inven.co.kr/board/ro/1951/3354
+Q0096,더 사인 3부,해외 공략 지점,23,, alberta 165/83 |  gef_fild07 178/244 |  gef_fild07 182/241 |  himinn 48/85 |  niflheim 313/70 |  niflheim 169/162 |  niflheim 350/258 |  niflheim 254/191 |  nif_in 188/168 |  niflheim 187/241 | Crayu nif_in 105/81 |  niflheim 146/241 |  nif_in 139/176 |  niflheim 102/54 |  gl_dun02 43/251 |  gl_dun02 123/230 |  gl_dun02 263/267 |  gl_dun02 118/183 |  gl_dun02 273/97 |  gl_dun02 138/72 |  gl_dun02 19/27 |  gl_dun02 268/33 | Engel mjo_dun02 88/295,,https://irowiki.org/wiki/Sign_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=6
+Q0097,전승,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0098,아인브로크의 낡은 공장,해외 공략 지점,9,, einbroch 179/70 |  ein_in01 67/242 |  ein_in01 48/231 |  ein_in01 107/216 |  ein_in01 61/257 |  ein_in01 45/196 |  ein_in01 100/265 |  ein_in01 95/234 |  einbroch 132/84,,https://irowiki.org/wiki/Factory_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=32
+Q0099,저주받은 유산 (시노카스),해외 공략 지점,9,, einbech 58/209 |  einbech 164/102 |  einbroch 252/200 |  ein_in01 231/161 |  einbroch 126/229 |  ein_in01 32/133 | Zelmeto ein_in01 67/242 |  einbroch 53/47 |  airplane 34/77,,https://irowiki.org/wiki/Einbroch_Murder_Quest,https://www.inven.co.kr/board/ro/5124/2171
+Q0100,연인,해외 공략 지점,4,, ein_in01 31/138 |  einbroch 126/229 |  ein_in01 200/101 |  einbech 204/135,,https://irowiki.org/wiki/Lovers_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=33
+Q0101,비공정 1부 (승차권),해외 공략 지점,4,,Kain Himere airplane 50/61 |  einbroch 252/200 |  einbroch 276/233 |  einbech 47/107,,https://irowiki.org/wiki/Airship_Ticket_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0102,비공정 2부 (몬스터 습격),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0103,비공정 3부 (유사 이미르의 심장),해외 공략 지점,2,,Captain Tarlock airplane_01 238/154 | Airship Captain Ferlock airplane 236/163,,https://irowiki.org/wiki/How_the_Airship_Works_Quest,https://www.inven.co.kr/board/ro/5124/2175
+Q0104,어긋난 과거,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/275
+Q0105,광부 마을 불우 이웃 돕기,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0106,아인브로크의 요리사,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0107,아인브로크의 심부름꾼,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=369
+Q0108,대통령 1부,해외 공략 지점,14,, lighthalzen 179/170 |  lighthalzen 172/167 |  lhz_dun02 275/276 |  yuno_fild04 165/245 |  yuno 157/319 | Secretary Hes O'Neil yuno_pre 69/20 | Guard yuno_pre 95/71 |  yuno_pre 69/79 |  aldeba_in 155/240 |  lhz_fild02 228/214 |  lhz_fild01 66/219 |  lighthalzen 102/245 |  lhz_in01 35/226 |  lhz_in01 285/169,,https://irowiki.org/wiki/President_Quest,https://m.inven.co.kr/board/ro/1951/4003
+Q0109,기업,해외 공략 지점,7,, lighthalzen 141/162 | Kazien lhz_in01 174/258 |  einbroch 54/52 | Lyozien airplane_01 96/48 | Ahman izlude 186/57 |  airplane_01 98/46 |  lhz_in01 189/248,,https://irowiki.org/wiki/Rekenber_Job_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0110,잠입 (연구소 입장),해외 공략 지점,1,/navi lighthalzen 340/224 | /navi lighthalzen 340/224,피시번 lighthalzen 340/224,,https://irowiki.org/wiki/Biolabs_Entrance_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=40
+Q0111,도둑을 잡아라!,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=37
+Q0112,친구 (빈민가 출입 통행증),해외 공략 지점,6,,Maku lighthalzen 337/232 |  lighthalzen 267/200 |  lhz_in02 201/210 | Student yuno_in04 107/14 |  yuno_in04 96/106 |  yuno_in04 167/115,,https://irowiki.org/wiki/Friendship_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=39
+Q0113,그림자,해외 공략 지점,31,,Lighthalzen Mall lighthalzen 199/159 |  lhz_dun01 147/106 |  lhz_dun01 239/135 |  lhz_dun01 66/213 |  lhz_dun01 225/198 |  lhz_dun02 244/229 |  lhz_dun02 60/293 |  lhz_dun02 267/278 |  lhz_dun02 94/199 |  lhz_dun03 244/51 |  lhz_dun03 123/191 |  lhz_dun03 74/140 |  lighthalzen 266/200 |  lighthalzen 295/227 |  lhz_in03 178/22 |  lighthalzen 342/280 |  lighthalzen 364/315 | Elder lighthalzen 346/263 |  lighthalzen 103/244 |  lhz_in01 113/150 |  lhz_in01 114/181 | Representative lhz_in01 27/247 |  lhz_in01 272/227 | Rekenber Guard lhz_in01 35/226 |  lhz_in01 206/129 | Mad Scientist lhz_in01 44/115 |  lhz_in01 43/142 |  lhz_in01 279/168 |  lighthalzen 319/321 | Crippled Girl lhz_in03 31/162 | Secretary Slierre lhz_in01 286/226,,https://irowiki.org/wiki/Cursed_Spirit_Quest,https://m.inven.co.kr/board/ro/1951/4003
+Q0114,헬리온,해외 공략 지점,17,/navi morocc_in 116/101 | /navi prontera 269/326 | /navi prontera 224/80 | /navi prontera 49/57 | /navi prontera 269/326 | /navi prt_in 127/77 | /navi morocc_in 116/101 | /navi payon 182/132 | /navi payon 159/129 | /navi pay_arche 135/31 | /navi morocc_in 116/101 | /navi geffen 110/200 | /navi morocc_in 116/101, morocc 199/64 | 타이어스 morocc_in 116/101 | 클래넉스 prontera 269/326 | 허수아비 prontera 224/80 | 야채가게 아가씨 prontera 49/57 |  prontera 46/66 |  prontera 133/221 | 알 수 없는 기계 prt_in 127/77 | 그라우티 터킥 payon 182/132 |  payon 102/192 |  payon 80/110 |  payon 238/54 |  payon 233/159 | 마루 밑 payon 159/129 | 불상 pay_arche 135/31 | 세이지 슈운 geffen 110/200 |  gef_tower 116/37,,https://irowiki.org/wiki/Eye_of_Hellion_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=10
+Q0115,기업 그 이후의 이야기,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4080
+Q0116,메모리얼 던전『보르세브 연구소』,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0117,사소한 인맥,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5485
+Q0118,타나토스의 기억 (타나토스 타워 입장),해외 공략 지점,25,, hu_fild01 140/162 | Representative NPC tha_t01 148/74 |  tha_t02 231/161 |  tha_t03 66/67 |  tha_t04 60/141 |  tha_t04 199/194 |  tha_t05 59/178 |  tha_t06 226/226 |  tha_t06 200/181 |  tha_t06 120/119 |  tha_t08 46/65 |  tha_t08 47/147 |  tha_t08 94/150 |  tha_t08 93/59 |  tha_t08 112/43 |  tha_t12 159/56 |  tha_t12 151/17 |  tha_t12 104/18 |  tha_t12 96/58 |  tha_t12 129/83 |  thana_boss 217/167 |  thana_boss 202/75 |  thana_boss 80/76 |  thana_boss 62/171 | Guide Liei tha_t01 140/78,,https://irowiki.org/wiki/Thanatos_Tower_Quest,https://www.inven.co.kr/board/ro/1951/6649
+Q0119,어비스 호수 지하 동굴 입장,해외 공략 지점,1,,Column hu_fild05 168/303,,https://irowiki.org/wiki/Abyss_Lake_Entrance_Guide,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=50
+Q0120,"대통령 2부 (용병반란, 그리고 레켄베르)",미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=49
+Q0121,킬 하이르 학원,해외 공략 지점,36,, yuno 51/105 |  yuno_fild08 159/189 | Lecollane kh_school 176/60 |  kh_school 179/39 |  yuno 217/114 |  yuno 217/113 |  lighthalzen 365/300 |  lighthalzen 267/200 |  yuno_fild02 92/207 |  yuno_fild02 75/218 |  kh_vila 179/12 |  kh_vila 191/14 |  kh_vila 16/54 |  kh_vila 118/141 |  kh_vila 110/126 |  kh_vila 181/137 |  kh_vila 115/185 |  kh_vila 121/171 |  kh_vila 136/66 |  yuno_fild08 69/184 |  kh_dun01 234/49 |  kh_dun01 161/223 |  kh_dun01 223/232 | Kiel Hyre's Mansion lighthalzen 188/204 | Steward kh_mansion 79/83 |  yuno 257/140 |  yuno 250/132 |  yuno 270/139 |  kh_rossi 146/285 |  kh_rossi 93/39 |  yuno_fild12 232/222 |  amatsu 212/116 |  yuno_fild09 158/217 | Mitchell kh_mansion 20/87 |  kh_kiehl01 16/179 |  kh_kiehl01 165/186,,https://irowiki.org/wiki/Kiel_Hyre_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=29
+Q0122,오딘 신전 발굴단,해외 공략 지점,11,, hugel 91/152 |  hugel 52/95 |  hu_in01 13/11 |  hu_in01 19/160 |  hugel 209/109 |  odin_tem03 288/271 |  odin_tem03 266/302 |  odin_tem03 321/263 |  odin_tem03 179/275 |  odin_tem03 283/241 |  moc_fild12 159/359,,https://irowiki.org/wiki/Odin%27s_Temple_Excavation_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0123,꼬치탕,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0124,Mrs. 부우부우의 젖 짜기,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2194
+Q0125,숨바꼭질,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0126,추억,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0127,휘겔의 무기,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0128,휘겔의 약 구하기,해외 공략 지점,4,, hugel 153/153 | Allen Schuwell hu_in01 387/245 |  hu_fild06 34/123 |  hu_in 372/254,,https://irowiki.org/wiki/Medicine_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0129,단델리온의 의뢰 1부,해외 공략 지점,11,, morocc 45/107 |  izlude 103/106 |  prontera 237/313 |  alberta 129/59 |  geffen 123/109 |  morocc 155/56 |  payon 231/323 |  airship 251/64 |  morocc 43/108 |  morocc 199/64 | Man moc_castle 40/20,,https://irowiki.org/wiki/Dandelion%27s_Request,https://www.inven.co.kr/board/ro/5124/239
+Q0130,부자 (앨런과 포스틸),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0131,마성의 쿠키,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0132,아루나펠츠의 스파이,해외 공략 지점,10,, prt_church 89/108 |  morocc 53/87 |  morocc 82/52 | Sir Krieg morocc_in 79/163 | Dance Instructor job_dancer 93/107 | Cheerful Dancer job_dancer 83/52 |  prontera 109/161 |  geffen 196/167 |  comodo 135/299 |  morocc 297/154,,https://irowiki.org/wiki/Spy_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0133,게오보르그가의 저주,해외 공략 지점,13,/navi prontera 248/212,바빠 보이는 소년 prontera 248/212 |  prontera 120/264 |  yuno 311/195 |  morocc 198/63 |  morocc_in 45/126 |  mjolnir_01 135/168 |  mjolnir_01 313/269 | Exhausted-Looking Woman mjolnir_01 316/268 | Father Bamph prt_church 185/106 | Assassin Guildsman moc_fild16 201/295 |  morocc 43/108 | Marjana que_job01 10/16 | Father Biscuss prt_church 184/110,,https://irowiki.org/wiki/Curse_of_Gaebolg,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=1
+Q0134,라헬 신관,해외 공략 지점,15,,Nemma ra_temple 116/174 | Kid rachel 243/37 |  ra_temple 67/209 |  que_rachel 139/62 |  que_rachel 28/310 |  que_rachel 171/41 | Panno ra_temin 170/48 |  hugel 94/103 | High Priest Zhed ra_temin 277/159 | Pope ra_temin 134/134 |  ra_temin 288/155 |  ra_temin 272/143 |  ra_temin 29/312 |  que_san04 119/115 |  que_san04 119/203,,https://irowiki.org/wiki/Rachel_Sanctuary_Quest,https://www.inven.co.kr/board/ro/1951/4003
+Q0135,잘못된 심부름,해외 공략 지점,10,,Vincent ra_in01 384/246 |  rachel 100/240 | Logan rachel 114/232 |  ra_in01 372/200 | Jenny rachel 48/236 | Idle Merchant rachel 138/73 |  rachel 120/47 | Suspicious Man ra_fild01 245/325 | Kid rachel 273/32 | High Priest Zhed ra_temin 277/159,,https://irowiki.org/wiki/Lost_Child_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=52
+Q0136,신전 헌금 및 폐쇄,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0137,개척하지 못한 운명,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5309
+Q0138,얼음 동굴의 마법사,해외 공략 지점,3,, ice_dun02 120/105 |  yuno 323/282 |  rachel 113/97,,https://irowiki.org/wiki/Ice_Necklace_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=55
+Q0139,베인스의 남매 (카린과 커디),해외 공략 지점,9,, veins 327/185 |  thor_v02 144/78 |  que_thor 32/64 | Young Town Native veins 221/120 | Lockenlock veins 181/166 | Organic Soap Maker Ivory veins 227/127 |  veins 115/59 |  veins 84/221 |  ve_fild07 235/42,,https://irowiki.org/wiki/Veins_Siblings_Quest,https://www.inven.co.kr/board/ro/1951/4003
+Q0140,토르 화산의 비밀,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0141,돌 줍는 노인,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0142,지독한 빚 청산,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/323127
+Q0143,잃어버린 다이아몬드,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=13
+Q0144,소문,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0145,현상수배 Z단,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=15
+Q0146,히든 트레져,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0147,보석,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0148,파티 릴레이,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0149,수도원으로,해외 공략 지점,16,, airplane_01 94/59 |  prt_church 181/106 |  comodo 140/115 |  cmd_in02 174/89 |  rachel 115/147 | Waiter ra_in01 308/59 |  veins 86/170 |  ra_temin 278/159 | High Priest Niren ra_temple 165/57 |  veins 149/217 |  veins 327/185 |  ve_fild07 128/131 |  nameless_i 125/205 |  nameless_i 167/255 |  abbey02 223/68 |  abbey03 232/233,,https://irowiki.org/wiki/Nameless_Island_Entrance_Quest,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=75
+Q0150,아루나펠츠를 위하여,해외 공략 지점,7,,Foreign Merchant moc_ruins 77/167 |  moc_ruins 101/133 |  ra_temin 277/159 | Female Follower ra_temin 103/151 | Niren ra_temple 165/57 |  ra_temin 132/131 |  ra_fild03 139/355,,https://irowiki.org/wiki/Peace_for_Arunafeltz_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0151,마왕 모로크의 부활,해외 공략 지점,10,, dali02 45/96 |  prontera 164/304 |  geffen 128/90 |  payon 200/113 |  alberta 127/64 |  aldebaran 135/128 | Continental Official morocc 176/102 |  morocc 159/113 |  moc_fild20 354/183 |  moc_fild21 171/227,,https://irowiki.org/wiki/Continental_Guard_Quest,https://www.inven.co.kr/board/ro/5124/239
+Q0152,운명의 까마귀,해외 공략 지점,7,,Book-Touching Man moc_ruins 136/70 |  prontera 120/264 |  yuno 338/204 | Hot Bestseller Corner yuno_in04 100/4 |  yuno_in04 99/3 | Old News Scrapbook yuno_in04 115/99 |  ein_fild01 28/258,,https://irowiki.org/wiki/Crow_of_Destiny_Quest,https://www.inven.co.kr/board/ro/1951/5437
+Q0153,새로운 환경에 적응하는 법,해외 공략 지점,4,,Marian mid_camp 222/283 | Instructor Lugen mid_camp 261/284 |  mid_camp 215/247 | Receptionist Brink mid_campin 106/122,,https://irowiki.org/wiki/New_Surroundings,https://m.inven.co.kr/board/ro/1952/309024
+Q0154,막사 수리하기,해외 공략 지점,8,,Diego mid_camp 264/263 | Camp Guard mid_camp 335/171 | Camp Guard mid_camp 13/143 |  spl_fild02 232/143 |  spl_fild02 304/149 |  spl_fild02 379/195 |  mid_camp 266/257 |  mid_camp 266/263,,https://irowiki.org/wiki/New_Surroundings,https://www.inven.co.kr/board/ro/5124/239
+Q0155,배급품 전달,해외 공략 지점,5,,Instructor Lugen mid_camp 261/284 | Marian mid_camp 222/283 |  mid_camp 162/298 |  mid_camp 30/168 |  man_fild01 80/248,,https://irowiki.org/wiki/New_Surroundings,https://www.inven.co.kr/board/ro/5124/239
+Q0156,친구에게..,해외 공략 지점,2,, mid_camp 123/290 | Instructor Lugen mid_camp 261/284,,https://irowiki.org/wiki/New_Surroundings,https://www.inven.co.kr/board/ro/5124/239
+Q0157,사육장 도우미,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0158,삼국 연합 조사단의 갈등,해외 공략 지점,6,, mid_camp 163/234 | United Research Official mid_campin 376/120 | Ryosen mid_camp 165/245 | Hue mid_camp 247/255 | Hansenne mid_camp 222/218 |  mid_camp 69/134,,https://irowiki.org/wiki/Tripatriate_Union%27s_Feud,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=87
+Q0159,고양이 손 상단,미확인,0,,,,,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=83
+Q0160,새로움을 대하는 자세,해외 공략 지점,3,/navi mid_camp 220/246 | /navi mid_campin 93/114 | /navi mid_campin 111/120,사령실 입구 mid_camp 214/249 | 아엘로 mid_campin 93/114 | 2층 병사 mid_campin 111/120,,https://irowiki.org/wiki/Sapha%27s_Visit,https://www.inven.co.kr/board/ro/5124/2231
+Q0161,대륙으로의 보고서,해외 공략 지점,10,, mid_camp 215/248 |  mid_campin 90/114 | Expedition Messenger mid_camp 206/286 |  spl_fild02 296/369 |  spl_fild03 172/71 |  man_fild01 316/92 |  man_fild03 202/251 |  prt_cas 107/265 |  ra_temple 122/174 |  lhz_in01 110/174,,https://irowiki.org/wiki/Report_from_the_New_World,https://m.inven.co.kr/board/ro/1952/309024
+Q0162,이계로 가는 가장 빠른 방법,미확인,0,,,,,https://m.inven.co.kr/board/ro/1952/309024
+Q0163,단델리온의 의뢰 2부 마왕 추적,해외 공략 지점,12,, mid_camp 215/247 |  mid_campin 68/185 |  mid_camp 199/311 | Bar Manager que_job01 78/90 | Rin que_job01 84/17 |  hu_fild04 235/103 |  que_dan01 49/36 |  mid_camp 256/272 |  yuno_fild09 255/127 |  yuno_fild09 234/133 |  que_dan02 115/53 | Manager mid_camp 191/206,,https://irowiki.org/wiki/Pursuing_Rayan_Moore,https://m.inven.co.kr/board/ro/1952/309024
+Q0164,추적대,해외 공략 지점,3,,Small Fairy spl_fild02 34/223 | Camp Guard Captain mid_camp 212/237 | Tree Giant man_fild03 236/105,,https://irowiki.org/wiki/Finding_a_Fairy,https://www.inven.co.kr/board/ro/5124/239
+Q0165,통역기,해외 공략 지점,16,,기계공 mid_camp 197/237 | 언어학자 mid_campin 168/82 |  spl_fild02 34/223 |  man_fild03 236/105 | Rune Midgart's Magician mid_camp 147/256 | Half Buried Gem spl_fild02 26/218 | Half Buried Gem man_fild03 227/109 |  man_fild01 180/170 |  man_fild01 147/157 |  man_fild01 114/174 |  man_fild01 92/155 |  man_fild01 170/318 |  man_fild01 146/269 |  man_fild01 118/238 |  man_fild01 70/246 |  man_fild01 64/197,,https://irowiki.org/wiki/Ring_of_the_Wise_King,https://ro.inven.co.kr/dataninfo/quest/detail.php?code=90
+Q0166,메신저,해외 공략 지점,16,, splendide 228/162 |  spl_in01 32/306 |  spl_fild02 44/214 |  spl_fild02 123/106 |  spl_fild02 330/192 |  spl_fild02 328/322 |  spl_fild01 343/109 |  spl_fild01 373/110 |  nyd_dun01 57/222 |  nyd_dun01 62/232 |  manuk 278/177 |  man_in01 175/59 |  spl_fild01 356/42 |  spl_fild01 314/78 |  spl_fild01 328/26 |  splendide 285/139,,https://irowiki.org/wiki/Two_Tribes,https://www.inven.co.kr/board/ro/1951/4007
+Q0167,니드호그의 둥지,해외 공략 지점,16,/navi nyd_dun02 100/199, nyd_dun02 99/199 |  spl_fild01 368/112 |  nyd_dun01 252/144 |  nyd_dun02 137/274 |  mid_camp 215/248 |  mid_campin 90/121 | Historian Magnifier mid_camp 271/299 |  prontera 120/264 | Assistant Naomi prt_in 171/94 |  splendide 198/178 |  splendide 197/191 | Commander Lebiordirr spl_in01 110/60 |  manuk 309/142 | Laphine Prisoner man_in01 291/62 | Neat Etorr man_in01 311/57 |  spl_in01 104/56,/navi nyd_dun02 100/199,https://irowiki.org/wiki/Guardian_of_Yggdrasil,https://www.inven.co.kr/board/ro/1951/4007
+Q0168,메모리얼 던전『니드호그의 둥지』,연결 던전 입구,0,/navi nyd_dun02 100/199,,/navi nyd_dun02 100/199,,https://www.inven.co.kr/board/ro/1951/4007
+Q0169,고양이손 상단과 협력,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0170,계속되는 연구,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0171,향수,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0172,매일매일 열심히,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0173,용맹의 증표,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0174,브라디움 수집,해외 공략 지점,1,, manuk 309/233,,https://irowiki.org/wiki/Bradium_Collection,https://www.inven.co.kr/board/ro/5124/239
+Q0175,장인 정신,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0176,큐펫 연구,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0177,현상 수배,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0178,라타와 두네이르,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0179,바젯의 비밀노트,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0180,사파의 초청,해외 공략 지점,9,, mid_camp 214/249 | Guard Aello mid_campin 93/114 | Soldier mid_campin 111/120 |  manuk 309/142 | Guard Captain Avalanche man_in01 315/51 | Entrance Manager manuk 321/182 |  dic_fild01 149/281 |  dicastes02 120/235 |  dicastes01 96/257,,https://irowiki.org/wiki/Sapha%27s_Visit,https://www.inven.co.kr/board/ro/5124/239
+Q0181,도하의 비밀 지령,해외 공략 지점,8,,Inspector Doha mid_campin 167/170 |  dicastes01 137/106 |  dicastes01 207/210 |  dicastes01 112/248 |  dicastes01 249/140 |  dic_fild01 231/174 |  dic_dun01 290/104 |  dic_in01 40/261,,https://irowiki.org/wiki/Doha%27s_Secret_Orders,https://www.inven.co.kr/board/ro/1951/4007
+Q0182,프레드의 부탁,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0183,매일매일 균열 정리,미확인,0,,,,,https://ro.gnjoy.com/news/notice/View.asp?BBSMode=10001&curpage=1&seq=7551
+Q0184,고대유물 문서,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3869
+Q0185,수렵 1과,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3869
+Q0186,수렵 2과,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3869
+Q0187,보급 1과,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3869
+Q0188,보급 2과,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3869
+Q0189,운송 1과,미확인,0,,,,,https://ro.gnjoy.com/news/notice/View.asp?BBSMode=10001&curpage=1&seq=7551
+Q0190,운송 2과,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3869
+Q0191,체셔의 새로운 일,해외 공략 지점,3,, dic_in01 269/193 |  dic_dun01 276/113 |  bif_fild01 335/168,,https://irowiki.org/wiki/Chesire%27s_New_Day,https://www.inven.co.kr/board/ro/1951/3869
+Q0192,테오레의 보고서,해외 공략 지점,18,,Theore mid_camp 148/222 |  spl_fild02 261/323 |  spl_fild02 186/260 |  spl_fild02 137/305 |  spl_fild02 103/344 |  spl_fild02 34/196 |  spl_fild02 79/103 | Tired-looking Fairy splendide 182/117 |  splendide 304/297 |  splendide 168/301 |  splendide 119/138 |  splendide 262/376 |  mora 98/66 |  mora 139/102 |  mora 35/119 | Warehouse Manager mora 185/163 |  mora 55/124 |  splendide 121/260,,https://irowiki.org/wiki/Theore%27s_Request,https://www.inven.co.kr/board/ro/1951/3870
+Q0193,방황하는 수호자,해외 공략 지점,5,, bif_fild01 158/340 | Log Tunnel bif_fild01 161/355 | Questionable Young Man 1@mist 97/30 |  1@mist 183/304 |  mora 48/152,,https://irowiki.org/wiki/Wandering_Guardian_Quest,https://www.inven.co.kr/board/ro/1951/4007
+Q0194,메모리얼 던전『안개 숲 미궁』,연결 던전 입구,0,/navi bif_fild01 158/340,,/navi bif_fild01 158/340,,https://www.inven.co.kr/board/ro/1951/6649
+Q0195,로페와 유리디,해외 공략 지점,3,,Euridi mora 117/66 |  mora 65/145 |  bif_fild01 131/338,,https://irowiki.org/wiki/Helping_Lope_and_Euridi,https://www.inven.co.kr/board/ro/1951/3597
+Q0196,모라마을 목욕탕 연구,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3870
+Q0197,사냥 일일 퀘스트 (5종),해외 공략 지점,2,, mora 119/103 |  mora 119/118,,https://irowiki.org/wiki/Mora_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3870
+Q0198,수집 일일 퀘스트 1 (5종),해외 공략 지점,2,, mora 124/108 |  mora 127/112,,https://irowiki.org/wiki/Mora_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0199,수집 일일 퀘스트 2 (5종),해외 공략 지점,2,, mora 133/80 |  mora 115/98,,https://irowiki.org/wiki/Mora_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0200,유해 수습 퀘스트 (10종),해외 공략 지점,1,, mora 170/101,,https://irowiki.org/wiki/Mora_Daily_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0201,동네기사단 – 두목의 심부름,해외 공략 지점,1,,두목 mora 116/165,,https://irowiki.org/wiki/Mora,https://www.inven.co.kr/board/ro/1951/3870
+Q0202,동네기사단 – 단장의 심부름,해외 공략 지점,1,,단장 mora 114/163,,https://irowiki.org/wiki/Mora,https://www.inven.co.kr/board/ro/1951/3870
+Q0203,꼬기의 가족 찾기,미확인,0,,,,,https://m.inven.co.kr/board/ro/1952/309024
+Q0204,에클라쥬의 문,해외 공략 지점,2,, ecl_fild01 100/323 | Security Guard ecl_fild01 111/320,,https://irowiki.org/wiki/Eclage_Entrance_Quest,https://m.inven.co.kr/board/ro/1951/1055
+Q0205,에클라쥬를 위해,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/1056
+Q0206,낯선 땅에서의 만남,해외 공략 지점,17,, eclage 299/309 |  ecl_in01 34/51 | Eclage Guard Minuel ecl_in01 82/70 |  ecl_in03 245/93 | Mayor Jun Kardui ecl_in03 41/90 |  ecl_fild01 205/86 |  splendide 267/368 |  eclage 112/40 |  splendide 198/238 |  ecl_in03 244/57 |  eclage 274/294 |  eclage 280/290 |  eclage 304/232 |  ecl_hub01 132/12 |  ecl_hub01 130/15 | Shenime @ecl 58/69 | Dead Laphine bif_fild02 311/91,,https://irowiki.org/wiki/Encounter_in_a_Strange_Land,https://www.inven.co.kr/board/ro/5124/239
+Q0207,왕에 대한 소문,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/1056
+Q0208,야성미 넘치는 야이,해외 공략 지점,1,,Eclage Guard Minuel ecl_in01 82/70,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0209,공간을 달리는 배달부,해외 공략 지점,2,, ecl_fild01 205/86 |  splendide 267/368,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0210,꽃이 피어난 대지의 말썽꾼,해외 공략 지점,1,, eclage 112/40,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0211,형제와 마학자,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/1066
+Q0212,사라진 오브,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0213,대지를 사랑하는 라피네,해외 공략 지점,5,, ecl_fild01 190/93 |  ecl_fild01 222/290 |  ecl_fild01 83/263 |  ecl_fild01 163/196 |  ecl_fild01 237/181,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/1057
+Q0214,모험가들의 안부,해외 공략 지점,8,, ecl_fild01 190/93 |  ecl_tdun01 11/62 |  ecl_tdun01 51/103 |  ecl_tdun01 98/47 |  ecl_tdun02 99/63 |  ecl_tdun02 84/21 |  ecl_tdun02 22/36 |  ecl_tdun03 68/80,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0215,식량 조달,해외 공략 지점,1,, ecl_tdun03 68/80,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0216,먼지 제거,해외 공략 지점,1,, ecl_tdun02 68/80,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0217,기념품 수집,해외 공략 지점,1,, ecl_tdun02 68/80,,https://irowiki.org/wiki/Eclage_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3874
+Q0218,빛과 어둠,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/1063
+Q0219,프로페서 웜의 기억 찾기,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3874
+Q0220,우하리의 부탁,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0221,미스터리 절도사건,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3874
+Q0222,에클라쥬의 장난꾸러기들 1~8,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0223,꿈꾸는 시간,미확인,0,,,,,https://m.inven.co.kr/board/ro/1952/309024
+Q0224,크고 아름다워지고 싶었어,미확인,0,,,,,https://m.inven.co.kr/board/ro/1952/309024
+Q0225,차원 이동,해외 공략 지점,9,, morocc 137/238 |  moc_ruins 93/53 |  moc_ruins 107/139 |  dali 112/69 |  dali02 88/62 |  moro_vol 136/136 | Bargat Tiblack moro_vol 142/131 |  moro_vol 198/179 | Instructor Rugen moro_vol 105/71,,https://irowiki.org/wiki/Dimensional_Travel,https://www.inven.co.kr/board/ro/1951/4007
+Q0226,표본 채집 / 해독,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4007
+Q0227,메모리얼 던전『비오스의 섬』,연결 던전 입구,0,/navi moro_cav 45/60,,/navi moro_cav 45/60,,https://m.inven.co.kr/board/ro/1951/3292
+Q0228,메모리얼 던전『모르스의 동굴』,연결 던전 입구,0,/navi moro_cav 61/69,,/navi moro_cav 61/69,,https://m.inven.co.kr/board/ro/1951/3292
+Q0229,화염분지와 멸망축복회,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0230,위협 차단,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2311
+Q0231,메모리얼 던전『마신전』,연결 던전 입구,0,/navi moro_cav 41/73,,/navi moro_cav 41/73,,https://www.inven.co.kr/board/ro/1951/2326
+Q0232,서리거미와 화염늑대,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/2326
+Q0233,방황하는 오브의 마력,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/2326
+Q0234,마신 토벌,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4007
+Q0235,메모리얼 던전『꿈과 그림자 (악몽의 지터벅)』,연결 던전 입구,0,/navi dali02 108/94,,/navi dali02 108/94,,https://www.inven.co.kr/board/ro/5124/2301
+Q0236,모로크 재건 위원회 1 – 목재과,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0237,모로크 재건 위원회 2 – 벽돌과,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0238,모로크 재건 위원회 3 – 밧줄과,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0239,모로크 재건 위원회 4 – 인사과,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0240,돌아온 데이얀 무어,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0241,불타는 땅,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/3292
+Q0242,판타스마고리카로,해외 공략 지점,28,, moc_para01 133/170 | Lime Evenor moc_para01 174/165 |  moc_para01 172/164 | Guide Elisha yuno_fild07 216/157 | Leitner lhz_in01 75/205 |  juperos_01 244/87 |  juperos_01 15/151 |  verus04 182/168 | Archaeologist Aureth verus04 141/193 | Ian Atnad verus04 144/193 |  verus03 103/177 |  verus03 104/176 |  verus03 127/141 |  verus03 201/180 |  verus03 204/200 |  verus03 219/196 |  verus03 258/195 |  verus03 211/112 |  verus03 57/81 |  verus03 25/80 |  verus03 41/121 |  verus03 57/122 |  verus03 44/195 |  verus03 82/148 |  verus03 122/58 |  verus03 169/227 | Commander Louis verus04 179/165 | Luke Lapez verus03 107/177,,https://irowiki.org/wiki/To_Phantasmagorika!,https://www.inven.co.kr/board/ro/1951/3975
+Q0243,흔적을 찾아서..,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3975
+Q0244,아트나드 발굴단,해외 공략 지점,1,,Secretary Slierre lhz_in01 282/226,,https://irowiki.org/wiki/To_Phantasmagorika!,https://www.inven.co.kr/board/ro/1951/3975
+Q0245,발굴단 등록,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3975
+Q0246,통로 청소,해외 공략 지점,1,, verus04 179/165,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0247,위협 차단,해외 공략 지점,1,, verus04 179/165,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0248,새로운 동력원,해외 공략 지점,1,, verus03 103/177,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0249,일일 성과보고,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0250,방랑 바드,해외 공략 지점,1,, verus03 129/22,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/1884
+Q0251,치안 대장의 부탁 (동네 한바퀴),해외 공략 지점,5,, verus04 133/212 |  verus04 202/258 |  verus03 116/36 |  verus03 36/113 |  verus03 81/241,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0252,메모리얼 던전『위기의 찰스턴』,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3975
+Q0253,스텝 처리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/3975
+Q0254,재생되는 기억,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/4003
+Q0255,연구동의 메모리,해외 공략 지점,3,,Commander Arquien verus04 172/149 |  verus03 169/256 |  verus02 61/29,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0256,흔적,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0257,메모리얼 던전『마지막 방』,연결 던전 입구,0,/navi verus01 123/181,,/navi verus01 123/181,,https://www.inven.co.kr/board/ro/1951/3975
+Q0258,마지막 방,연결 던전 입구,0,/navi verus01 123/181,,/navi verus01 123/181,,https://www.inven.co.kr/board/ro/1951/3975
+Q0259,메모리얼 던전『중앙 실험실』,연결 던전 입구,0,/navi verus01 149/155,,/navi verus01 149/155,,https://www.inven.co.kr/board/ro/1951/3975
+Q0260,메모리 레코드 1~5,해외 공략 지점,6,, verus03 169/256 |  verus02 61/29 |  moc_para01 133/170 | Commander Arquien verus04 172/149 |  verus03 55/251 | Verity verus01 123/181,,https://irowiki.org/wiki/To_Phantasmagorika!,https://www.inven.co.kr/board/ro/5124/239
+Q0261,월간 브리간,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/2119
+Q0262,월간 브리간 : 케로첼의 부탁,해외 공략 지점,4,, verus02 79/31 | Lame Journalist verus01 172/146 |  verus02 134/169 |  verus01 41/103,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0263,월간 브리간 : 신입의 부탁,해외 공략 지점,1,,Lame Journalist verus01 172/146,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0264,월간 브리간 : 사진사의 부탁,해외 공략 지점,1,, verus02 134/169,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0265,월간 브리간 : 그릴스의 부탁,해외 공략 지점,1,, verus01 41/103,,https://irowiki.org/wiki/Verus_Daily_Quests,https://www.inven.co.kr/board/ro/1951/3975
+Q0266,레켄베르 회장의 호출,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2330
+Q0267,사교의 시작은 눈도장부터 (7개 가문 방문),해외 공략 지점,27,, prontera 121/72 |  geffen 123/68 |  payon 168/65 |  morocc 152/97 |  alberta 119/59 |  yuno 162/132 |  prt_cas 217/150 |  prt_cas_q 130/8 |  prt_cas_q 130/32 |  prt_cas_q 130/56 |  prt_cas_q 130/80 |  prt_cas 215/163 |  prt_cas_q 153/119 | Jurgen Wigner prt_cas_q 95/10 |  prt_cas_q 153/143 |  prt_cas 92/74 |  prt_cas_q 153/167 |  prt_cas_q 153/191 | Wolf Roegenburg prt_cas_q 96/186 |  prt_cas 132/8 | Chamberlain Bell prt_cas_q 26/30 |  prt_cas 216/183 |  prt_cas 104/240 |  prt_cas 182/161 |  prt_cas 27/38 |  prt_cas 152/163 | Mage Nillem prt_lib 90/84,,https://irowiki.org/wiki/The_Royal_Banquet,https://www.inven.co.kr/board/ro/5124/2331
+Q0268,연회 참석,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2331
+Q0269,왕가의 기억,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4764
+Q0270,과거 왕가의 기억,해외 공략 지점,6,, prt_lib 76/80 | Guardian Knight prt_lib 56/61 |  prt_cas 152/163 | Chamberlain Bell prt_cas_q 26/30 |  prt_cas_q 132/56 |  prt_cas_q 130/32,,https://irowiki.org/wiki/The_Royal_Banquet,https://www.inven.co.kr/board/ro/5124/2334
+Q0271,수호기사 찾기,해외 공략 지점,6,, prt_cas_q 132/79 | Isenhonor Walther prt_cas_q 14/183 |  alberta 48/30 | Guardian Knight alberta 187/147 |  prt_pri00 55/119 |  veins 156/160,,https://irowiki.org/wiki/The_Royal_Banquet,https://www.inven.co.kr/board/ro/5124/2331
+Q0272,사라진 상자의 행방,해외 공략 지점,8,,Katrin Wigner prt_cas_q 97/7 | Maid prt_cas 322/216 |  prt_cas 336/212 |  prt_cas 336/197 |  prt_cas 309/214 | Furniture Deliveryman prontera 68/68 | Jurgen Wigner prt_cas_q 95/9 |  lighthalzen 113/46,,https://irowiki.org/wiki/The_Royal_Banquet,https://www.inven.co.kr/board/ro/5124/2336
+Q0273,무사수행,해외 공략 지점,1,, prt_cas_q 80/80,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2337
+Q0274,사업 계획,해외 공략 지점,10,,Wolf Roegenburg prt_cas_q 96/186 |  prt_cas_q 151/119 | Isaac Wigner prt_cas_q 93/7 |  prt_cas_q 151/191 | Kiddos prontera 267/69 |  prt_cas 127/217 | Uptight Librarian prt_cas 343/66 |  prt_cas_q 94/7 |  prt_cas_q 90/187 | Helmut Roegenburg yuno_fild01 242/175,,https://irowiki.org/wiki/The_Royal_Banquet,https://www.inven.co.kr/board/ro/5124/2338
+Q0275,연회 준비,해외 공략 지점,15,,Royal Chef prt_cas 213/176 |  prt_cas 41/272 | Royal Head Chef prt_cas 308/200 |  prt_cas 318/211 |  prt_cas 303/214 |  prt_cas 306/195 |  prt_cas 337/206 |  prt_cas 329/209 |  prt_cas 314/199 |  prt_cas 57/217 |  prt_cas 361/124 | Tamarin prt_cas 361/142 | Dyu Rianne prt_cas 110/235 | Mark Ishar prt_cas 82/267 | Dishwasher prt_cas 302/204,,https://irowiki.org/wiki/The_Royal_Banquet,https://www.inven.co.kr/board/ro/5124/2339
+Q0276,출입 금지 구역,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2340
+Q0277,오늘 소스 제작,해외 공략 지점,6,, prt_cas 41/272 | Royal Sauce Master prt_cas 319/211 |  prt_cas 303/214 |  prt_cas 306/195 |  prt_cas 337/206 |  prt_cas 329/209,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2341
+Q0278,오늘 통구이 제작,해외 공략 지점,5,, prt_cas 41/272 | Royal Head Chef prt_cas 308/200 |  prt_cas 314/199 |  prt_cas 57/217 |  prt_cas 361/124,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2342
+Q0279,오늘 접시 수거,해외 공략 지점,3,, prt_cas 41/272 | Dishwasher prt_cas 302/204 |  prt_cas 57/217,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2343
+Q0280,메모리얼 던전『놓을 수 없는 희망』,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2344
+Q0281,아직 만드는 중,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2345
+Q0282,오늘도 내 마음은,해외 공략 지점,2,,Jurgen Wigner prt_cas_q 94/10 |  prt_cas 322/216,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2346
+Q0283,경비대장의 부탁,해외 공략 지점,13,,Chief Guard Spiegel prt_q 156/326 | Village Lad prt_q 221/194 |  prt_q 79/100 |  prt_q 180/184 | Soldier prt_q 141/304 |  prt_q 67/335 |  prt_q 80/103 | Eryus prt_q 39/260 |  prt_q 230/309 |  prt_q 109/163 | Girl prt_q 274/242 |  prt_q 228/317 |  prt_q 57/345,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2347
+Q0284,소중한 동료에게,해외 공략 지점,6,,Drake prt_prison 245/255 |  prt_prison 167/81 |  prt_prison 203/213 |  prt_prison 161/224 |  prt_prison 153/173 |  prt_prison 205/138,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2348
+Q0285,보는 눈이 없군,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2349
+Q0286,청결한 생활,해외 공략 지점,1,,Moonlight Flower prt_prison 255/155,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2350
+Q0287,어둠을 억누르는,해외 공략 지점,1,,Dark Lord prt_prison 95/215,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2351
+Q0288,상쾌한 감옥 생활,해외 공략 지점,1,,Mistress prt_prison 105/190,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2352
+Q0289,작은데 신경 쓰여,해외 공략 지점,1,,Stormy Knight prt_prison 55/125,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2353
+Q0290,어둡다 인간,해외 공략 지점,2,,Baphomet prt_prison 105/75 |  prt_prison 57/124,,https://irowiki.org/wiki/Royal_Banquet_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2354
+Q0291,메모리얼 던전『공중요새 침공』,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2374
+Q0292,테라 글로리아,해외 공략 지점,36,,Prontera Castle prt_cas 153/163 | Nihil prt_cas_q 21/39 |  prt_cas_q 23/36 | Crux lhz_airport 189/39 |  lighthalzen 184/292 |  lighthalzen 202/167 |  lighthalzen 267/200 |  lighthalzen 309/263 |  prt_cas_q 21/38 | Crux y_airport 168/41 |  lighthalzen 159/133 |  lhz_in02 238/149 | Philopontess lhz_in02 239/148 |  einbroch 239/269 | Lazy einbroch 270/268 | Lazy einbech 46/208 |  einbech 76/131 |  einbech 217/82 | Lazy rebel_in 21/45 | Lazy rebel_in 86/61 | Elena Bolkova rebel_in 70/78 |  rebel_in 122/71 |  rebel_in 125/41 |  rebel_in 164/88 |  rebel_in 210/89 |  rebel_in 65/46 |  einbroch 256/199 | Philopontess ein_in01 274/243 | Julian ein_fild04 281/337 |  1@swat 58/59 |  1@swat 147/119 |  1@swat 165/56 | Rookie ein_fild04 284/332 | Rookie slabw01 236/91 | Rookie que_swat 150/58 | Philopontess que_swat 145/57,,https://irowiki.org/wiki/Terra_Gloria,https://www.inven.co.kr/board/ro/5124/2355
+Q0293,유품 전달,해외 공략 지점,5,, prt_in 177/26 |  prt_monk 93/254 |  payon 187/233 |  yuno_in01 163/31 |  que_job01 89/91,,https://irowiki.org/wiki/Terra_Gloria,https://www.inven.co.kr/board/ro/5124/2356
+Q0294,차별화된 광고전략,해외 공략 지점,4,, rebel_in 19/48 |  einbech 170/143 |  einbech 71/168 |  einbech 79/100,,https://irowiki.org/wiki/Terra_Gloria_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2357
+Q0295,골칫덩어리 쌍둥이 (6종),해외 공략 지점,7,, rebel_in 109/54 |  rebel_in 108/27 |  rebel_in 70/77 | Ericsson Adler rebel_in 91/66 |  rebel_in 88/51 |  rebel_in 19/48 |  prt_in 165/89,,https://irowiki.org/wiki/Terra_Gloria_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2358
+Q0296,노장의 작은 추모 의식,해외 공략 지점,3,,Ericsson Adler rebel_in 91/66 |  einbroch 168/160 |  einbroch 163/152,,https://irowiki.org/wiki/Terra_Gloria_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2359
+Q0297,수사 : 산책냥 포획 작전,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2360
+Q0298,배달하기 : 폭발물질 리볼버,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2361
+Q0299,리벨리온 경비대장 퀘스트 (3종),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2362
+Q0300,갑자기 맡게된 일,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2363
+Q0301,루키 퀘스트 (3종),미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2364
+Q0302,부서진 총의 원한,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2365
+Q0303,전쟁광의 언어는 전투,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2366
+Q0304,원로님께 다과를,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2368
+Q0305,메모리얼 던전『하트헌터 기지 외곽』,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2369
+Q0306,키메라에게 안식을,해외 공략 지점,1,,Yuslan que_swat 161/53,,https://irowiki.org/wiki/Terra_Gloria_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2355
+Q0307,숨어있는 연구원,해외 공략 지점,6,, que_swat 145/57 |  slabw01 178/56 |  slabw01 245/35 |  slabw01 253/64 |  slabw01 228/125 |  slabw01 252/130,,https://irowiki.org/wiki/Terra_Gloria_Daily_Quests,https://www.inven.co.kr/board/ro/5124/2355
+Q0308,잔당 소탕,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2355
+Q0309,메모리얼 던전『중추실』,연결 던전 입구,0,/navi slabw01 236/91,,/navi slabw01 236/91,,https://www.inven.co.kr/board/ro/5124/2355
+Q0310,그대에게 마지막 평온을,해외 공략 지점,5,, prt_cas_q 21/39 | Rebellion Member einbech 218/80 |  einbroch 302/328 | Philopontes pub_cat 93/105 |  ein_fild05 156/288,,https://irowiki.org/wiki/Illusion,https://www.inven.co.kr/board/ro/5124/2361
+Q0311,새로운 작전지 루두스,해외 공략 지점,7,,Elena Volkova sp_rudus 184/360 | Rookie sp_rudus 193/284 |  sp_rudus 304/266 |  sp_rudus 121/286 |  sp_rudus 27/300 | Philopontes pub_cat 93/105 |  pub_cat 94/43,,https://irowiki.org/wiki/Illusion,https://www.inven.co.kr/board/ro/1951/4842
+Q0312,기업의 위기 레겐쉬름 탈환 작전,해외 공략 지점,6,/navi lighthalzen 55/278, pub_cat 104/106 | Republic Guard lighthalzen 56/270 | Rekenber Guard Oscar lighthalzen 55/278 |  1@rgsr 235/44 |  1@rgsr 125/157 | Philopontes pub_cat 93/105,/navi lighthalzen 55/278,https://irowiki.org/wiki/Illusion,https://ro.gnjoy.com/news/update/View.asp?curpage=1&search=TITLE&seq=224&srhval=epi
+Q0313,오래된 추억,해외 공략 지점,7,/navi ein_fild03 278/269,Philopontes pub_cat 93/105 |  ein_fild03 278/269 | Rebellion Member einbech 218/80 | Nemi rebel_in 24/46 |  rebel_in 68/41 |  rebel_in 160/89 | Dien sp_os 252/358,/navi ein_fild03 278/269,https://irowiki.org/wiki/Illusion,https://ro.gnjoy.com/news/update/View.asp?curpage=1&search=TITLE&seq=224&srhval=epi
+Q0314,오스 점령 작전,해외 공략 지점,1,/navi sp_cor 163/56,Erst sp_cor 164/56,/navi sp_cor 163/56,https://irowiki.org/wiki/Illusion,https://www.inven.co.kr/board/ro/1952/295924
+Q0315,우물에서 바라보는 하늘,미확인,0,,,,,https://ro.gnjoy.com/news/update/View.asp?curpage=1&search=TITLE&seq=224&srhval=epi
+Q0316,엘류미나 확보 작전,해외 공략 지점,5,/navi sp_cor 113/130, sp_cor 109/130 | Elena sp_cor 179/169 |  1@cor 165/225 | Goni sp_cor 137/210 | Rookie sp_cor 255/284,/navi sp_cor 113/130,https://irowiki.org/wiki/Illusion,https://ro.gnjoy.com/news/update/View.asp?curpage=1&search=TITLE&seq=224&srhval=epi
+Q0317,순수한 악동,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4932
+Q0318,취업 로드 직원 A씨의 자취를 찾아서 1부,해외 공략 지점,12,,Kaya Tos sp_cor 136/146 |  sp_cor 224/77 |  sp_cor 151/180 |  sp_cor 70/263 |  ein_fild05 156/288 |  sp_rudus 15/280 |  sp_rudus 55/137 |  sp_rudus 36/46 |  sp_rudus 221/165 |  sp_rudus 124/195 |  sp_rudus 332/235 |  sp_rudus 364/134,,https://irowiki.org/wiki/Illusion,https://m.inven.co.kr/board/ro/1951/4498?p=1&stype=subject&svalue=17.1
+Q0319,취업 로드 직원 A씨의 자취를 찾아서 2부,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/4498?p=1&stype=subject&svalue=17.1
+Q0320,아침이 이야기,해외 공략 지점,1,,Morning sp_rudus 130/200,,https://irowiki.org/wiki/Illusion_Daily_Quests,https://m.inven.co.kr/board/ro/1951/4498?p=1&stype=subject&svalue=17.1
+Q0321,농장의 일손,해외 공략 지점,2,,Farmhand sp_cor 246/97 |  sp_cor 165/132,,https://irowiki.org/wiki/Illusion_Daily_Quests,https://www.inven.co.kr/board/ro/1951/4498
+Q0322,오스 2차 수색,해외 공략 지점,1,/navi sp_cor 160/55, sp_cor 160/55,/navi sp_cor 160/55,https://irowiki.org/wiki/Illusion_Daily_Quests,https://www.inven.co.kr/board/ro/1951/4498
+Q0323,코르 메모리얼,해외 공략 지점,1,/navi sp_cor 113/130, sp_cor 113/130,/navi sp_cor 113/130,https://irowiki.org/wiki/Illusion_Daily_Quests,https://m.inven.co.kr/board/ro/1951/4588
+Q0324,저택의 개구멍,해외 공략 지점,2,/navi ba_pw02 93/92,루키 sp_cor 255/285 | 듀리안 ba_pw02 93/92,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4783
+Q0325,하수관의 낙오자,해외 공략 지점,1,,쓰러진 동료 ba_pw02 93/92,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0326,타마린과 대화,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4782
+Q0327,저택의 손님,해외 공략 지점,1,/navi ba_maison 74/150,저택관리자 ba_maison 74/150,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0328,중계기 확인(식당),해외 공략 지점,1,/navi ba_maison 146/109,맛짱 ba_maison 146/109,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0329,중계기의 부품,해외 공략 지점,1,/navi ba_maison 146/109,맛짱 ba_maison 146/109,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0330,중계기 확인(정자),해외 공략 지점,1,/navi ba_maison 333/143,중계기 ba_maison 333/143,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0331,지정지점으로,해외 공략 지점,1,, ba_maison 246/206,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0332,뜻밖의 월척,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4782
+Q0333,일루시온 추적기,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/279962
+Q0334,작전 회의,해외 공략 지점,8,,Teahouse ba_maison 102/65 | Junas ba_maison 188/56 | Adoren ba_maison 247/161 |  ba_maison 357/290 | Skippy ba_maison 319/169 | High High ba_maison 232/310 | Rookie ba_in01 203/108 |  ba_maison 103/92,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://m.inven.co.kr/board/ro/1951/4782
+Q0335,해충 박멸 작전,해외 공략 지점,5,,Servant's Quarters ba_maison 101/321 | Rebellion ba_in01 35/142 | Elena Volkava ba_in01 20/145 |  ba_maison 15/146 | Est ba_in01 51/157,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4783
+Q0336,헤이! 스위티,해외 공략 지점,1,/navi ba_in01 32/250,Almond ba_in01 28/255,/navi ba_in01 32/250,https://irowiki.org/wiki/Legacy_of_the_Wise_One_Daily_Quests,https://www.inven.co.kr/board/ro/1951/4783
+Q0337,코어 수집,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/4782
+Q0338,예비 부품 수급,해외 공략 지점,1,,Alpha ba_maison 73/150,,https://irowiki.org/wiki/Legacy_of_the_Wise_One_Daily_Quests,https://www.inven.co.kr/board/ro/1951/4782
+Q0339,도서관에서는 조용히!,해외 공략 지점,9,,Tamarin ba_maison 71/145 |  ba_maison 83/111 |  ba_maison 197/103 |  ba_lib 157/18 |  ba_lib 84/84 |  ba_lib 97/207 |  ba_lib 112/265 |  ba_lib 198/234 |  ba_lib 292/234,,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0340,어스름밤의 정원,해외 공략 지점,7,/navi ba_in01 51/157, 1@bamn 211/282 |  1@bamn 333/141 |  1@bamn 257/84 |  1@bamn 33/221 | Servant's Quarters ba_maison 101/321 | Airship Depot ba_maison 33/222 | Smart Elly ba_in01 27/266,/navi ba_in01 51/157,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0341,꼬리 회수,해외 공략 지점,1,,Ruinan ba_maison 311/206,/navi ba_maison 311/206,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0342,비밀의 화원,해외 공략 지점,1,/navi ba_maison 120/321, ba_maison 119/319,/navi ba_maison 120/321,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/6649
+Q0343,수상정원,해외 공략 지점,3,/navi ba_maison 238/44,Renshiz ba_pw02 41/267 | Need ba_maison 170/270 | Sayhue ba_maison 239/47,/navi ba_maison 238/44,https://irowiki.org/wiki/Legacy_of_the_Wise_One,https://www.inven.co.kr/board/ro/1951/4782
+Q0344,교국으로,해외 공략 지점,10,,Smart Elly ba_in01 26/266 |  pub_cat 86/105 | Masked Person rachel 182/176 | Nervous Priest ra_temple 72/54 | Nervous Priest ra_temple 30/142 |  moc_para 13/28 |  ra_san01 139/139 | Eridanus ra_temple 168/168 | Nemma ra_temin 116/174 | Guard Neil ra_temin 173/40,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0345,싸움을 말려 주세요,해외 공략 지점,6,,Niren ra_temin 213/87 | Guard Neil ra_temin 173/40 |  rachel 137/135 |  rachel 105/134 |  rachel 69/117 | Maram rachel 70/147,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0346,회색의 아이들,해외 공략 지점,11,, rachel 87/122 |  rachel 107/102 |  rachel 137/85 |  rachel 108/73 |  rachel 122/120 | Maram rachel 70/147 |  rachel 40/132 | Merchant ra_fld11 354/235 | Merchant ra_fld10 179/176 | Maram gw_fild01 35/102 |  wolfvill 167/135,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0347,회색늑대 숲의 대회의,해외 공략 지점,2,,Village Boy wolfvill 180/179 |  wolfvill 144/151,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0348,양속의 늑대,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/309305
+Q0349,기도의 방향,해외 공략 지점,2,, ra_temin 254/117 |  wolfvill 167/135,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5139
+Q0350,오즈의 미로와 행상인,해외 공략 지점,10,,Imril wolfvill 143/113 |  oz_dun01 26/184 | Box oz_dun01 68/284 |  oz_dun01 65/189 |  oz_dun01 111/96 |  oz_dun01 100/92 |  oz_dun01 134/56 |  oz_dun01 110/37 |  oz_dun01 152/276 | Old Man oz_dun02 143/231,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0351,잠이 오지 않아요.,해외 공략 지점,2,,Ahir wolfvill 147/97 |  gw_fild02 122/385,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0352,세상에 나쁜 짐승은 없다.,해외 공략 지점,2,,Scania wolfvill 117/119 | Aisha wolfvill 99/178,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0353,여긴 그곳이 아니에요.,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5131
+Q0354,이야기를 모아 주세요.,해외 공략 지점,4,,Folklorist Gudra wolfvill 61/170 | Dinar wolfvill 106/224 |  wolfvill 180/204 | Shanina wolfvill 154/184,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0355,상단의 고난,해외 공략 지점,8,,Hazar wolfvill 50/234 |  gw_fild01 115/130 |  gw_fild01 205/103 |  wolfvill 75/214 |  gw_fild01 230/52 |  gw_fild01 347/194 |  gw_fild01 242/325 |  gw_fild01 89/211,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0356,깨끗한 물 조달,해외 공략 지점,3,,Budan wolfvill 103/230 | Salesman rachel 103/141 |  wolfvill 104/235,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5115
+Q0357,나의 집은 어디인가,해외 공략 지점,2,,Ezekiel wolfvill 171/253 | Old Man wolfvill 176/111,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5131
+Q0358,오늘도 감사한 일용할 양식,해외 공략 지점,2,,Eruin wolfvill 202/166 |  gw_fild01 93/111,,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1951/5120
+Q0359,친구의 안부,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5120
+Q0360,분위기 살피기,해외 공략 지점,7,,Junok rachel 155/236 | Rohi rachel 100/72 | Skuain rachel 159/173 | Senado rachel 190/30 | Isira rachel 88/151 | Dina rachel 240/182 | Hari rachel 212/52,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://m.inven.co.kr/board/ro/1951/5120
+Q0361,플라워룸의 업무,해외 공략 지점,5,,Mejai rachel 70/135 |  rachel 55/106 |  rachel 163/196 |  wolfvill 90/261 |  veins 192/345,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5140
+Q0362,소탕작전,연결 던전 입구,0,/navi rachel 169/245,,/navi rachel 169/245,,https://www.inven.co.kr/board/ro/1951/5140
+Q0363,오즈의 미로,해외 공략 지점,1,,Imril wolfvill 143/113,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5120
+Q0364,잠이 오지 않아요.,해외 공략 지점,1,,Ahir wolfvill 147/97,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5120
+Q0365,뜻밖의 양치기,해외 공략 지점,2,,Scania wolfvill 117/119 |  gw_fild01 138/105,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://m.inven.co.kr/board/ro/1951/5115
+Q0366,이야기를 모아주세요.,해외 공략 지점,4,,Folklorist Gura wolfvill 61/170 | Dinar wolfvill 106/224 | Amira wolfvill 180/204 | Shanina wolfvill 154/184,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5120
+Q0367,깨끗한 물 조달,해외 공략 지점,3,,Budan wolfvill 103/230 | Salesman rachel 103/141 |  wolfvill 104/235,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5115
+Q0368,물자부족,해외 공략 지점,1,,Ezekiel wolfvill 171/253,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5115
+Q0369,오늘의 일용할 양식,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5140
+Q0370,회색늑대의 숲을 더 안전하게,해외 공략 지점,1,,Camper gw_fild01 32/101,,https://irowiki.org/wiki/Direction_of_Prayer_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5140
+Q0371,기만의 별장,해외 공략 지점,1,/navi wolfvill 77/257, oz_dun01 223/115,/navi wolfvill 77/257,https://irowiki.org/wiki/Direction_of_Prayer,https://www.inven.co.kr/board/ro/1952/301514
+Q0372,북풍을 타고 온 손님,해외 공략 지점,11,/navi ba_in01 384/114 | /navi ba_in01 386/110 | /navi prt_cas 320/270,엘리 ba_in01 384/114 | 크룩스 ba_in01 386/110 | 크룩스 prt_cas 320/270 | Nyhill prt_cas 331/343 |  ba_maison 186/251 | Navigator Ginger ba_in01 30/264 | Navigator Ginger air_if 46/71 |  air_if 32/63 |  jor_tail 221/53 | Lehar icas_in 141/216 | Guardian Leon icas_in 138/220,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://www.inven.co.kr/board/ro/1952/324832
+Q0373,독수리 순찰대,해외 공략 지점,1,, icecastle 23/115,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://m.inven.co.kr/board/ro/1951/5277
+Q0374,뱀의 둥지 1부 잠입,해외 공략 지점,17,,Mysterious Young Man jor_back2 250/30 | Horuru icecastle 27/126 | Horuru jor_back3 99/317 | Miriam jor_dun02 263/170 |  jor_nest 185/49 |  jor_nest 196/202 | Bishop Rgan jor_nest 115/187 | Rgan Bishop jor_nest 53/244 | Juncea jor_nest 22/141 |  jor_nest 23/58 | Bagot jor_nest 26/142 |  jor_nest 87/164 | Lazy jor_nest 24/252 | Rgan Guard jor_dun02 153/239 | Miriam jor_dun02 150/269 | Aurelie Petit icas_in 34/189 |  icecastle 55/124,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://www.inven.co.kr/board/ro/1951/5424
+Q0375,뱀의 둥지 2부 취약점 조사,해외 공략 지점,9,, jor_nest 127/207 |  jor_nest 53/156 |  jor_nest 19/141 |  jor_nest 21/195 |  jor_nest 66/260 |  jor_dun03 74/71 |  jor_dun03 49/80 |  jor_nest 181/173 |  jor_nest 173/177,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://www.inven.co.kr/board/ro/1951/5424
+Q0376,뱀의 둥지 3부 사라져버린 자들,해외 공략 지점,25,,Juncea jor_nest 31/140 | Lazy icas_in 245/197 | Miriam icas_in 249/199 |  jor_nest 19/190 |  jor_nest 20/194 | Rgan jor_nest 24/185 |  jor_nest 66/260 | Juncea jor_dun03 57/63 | Horuru icecastle 27/126 |  icecastle 62/134 |  icas_in 247/116 |  icas_in 244/117 | Juncea icas_in 243/120 | Aurelie icas_in 249/113 |  jor_dun01 8/238 |  jor_que 271/88 | Miriam jor_que 144/253 | Midrange Rgan jor_que 131/148 |  jor_que 32/37 |  1@jorchs 261/34 |  1@jorchs 249/79 |  1@jorchs 114/20 |  1@jorchs 219/147 |  1@jorchs 191/203 | Aurelie Petit icas_in 34/189,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://www.inven.co.kr/board/ro/1951/5424
+Q0377,지상에서 지하 은신처 찾기,해외 공략 지점,13,/navi icecastle 27/126,호르르 icas_in 32/184 | 출발 지점 icecastle 27/124 | 동선 A 1 jor_back2 308/99 | 동선 A 2 jor_back2 222/123 | 동선 A 3 jor_back2 279/307 | 동선 A 4 jor_back2 113/235 | 동선 A 5 jor_back2 49/175 | 동선 B 1 jor_back3 328/277 | 동선 B 2 jor_back3 264/133 | 동선 B 3 jor_back3 128/138 | 동선 B 4 jor_back3 46/324 | 동선 B 5 jor_back3 152/359 | 호르르 icecastle 27/126,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://m.inven.co.kr/board/ro/1951/5277
+Q0378,정화의 성녀,해외 공략 지점,12,,Voglinde icas_in 162/224 |  icas_in 130/201 |  icas_in 136/197 | Hellock jor_tail 211/63 | Hellock aldebaran 102/103 | Acolyte Officer prontera 254/309 |  prt_cas 20/32 | Saintess Friederike prt_cas 18/32 | Alice prt_cas 21/31 |  icecastle 23/123 |  icecastle 59/212 | Lehar icas_in 35/118,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://www.inven.co.kr/board/ro/1951/5277
+Q0379,얼어붙은 바다,해외 공략 지점,13,,Surr icas_in 27/116 | Tamarin icas_in 27/122 |  jor_back1 300/272 |  jor_back2 346/203 |  jor_back2 260/294 | Surr jor_back2 255/312 | Friederike icas_in 32/123 |  jor_back2 258/315 | Alf jor_ab01 115/14 |  jor_ab01 223/107 |  jor_ab01 104/270 |  jor_ab01 8/238 |  jor_ab02 28/254,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers,https://www.inven.co.kr/board/ro/1951/6649
+Q0380,레온의 이야기,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/5277
+Q0381,일을 시키는 르간,기존 르간 좌표,0,/navi jor_nest 240/244,,,,https://www.inven.co.kr/board/ro/1951/5261
+Q0382,우리들의 소중한 양식,기존 르간 좌표,0,/navi jor_nest 34/80,,,,https://www.inven.co.kr/board/ro/1951/5261
+Q0383,기품어린 취미생활,기존 르간 좌표,0,/navi jor_nest 37/75,,,,https://www.inven.co.kr/board/ro/1951/5261
+Q0384,사제님 자비를??,기존 르간 좌표,0,/navi jor_nest 235/57,,,,https://www.inven.co.kr/board/ro/1951/5261
+Q0385,안전한 노동을 위해,기존 르간 좌표,0,/navi jor_nest 257/26,,,,https://www.inven.co.kr/board/ro/1951/5261
+Q0386,비공정 파괴작전,연결 던전 입구,0,/navi jor_nest 21/258,,/navi jor_nest 21/258,,https://www.inven.co.kr/board/ro/1951/5261
+Q0387,시뮬레이션 전투,연결 던전 입구,0,/navi jor_nest 66/260,,/navi jor_nest 66/260,,https://m.inven.co.kr/board/ro/1951/5261
+Q0388,모랴라의 낚시 돕기,해외 공략 지점,1,,모랴라 jor_tail 48/241,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5277
+Q0389,조난자 수색,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5263
+Q0390,조랴라와 즐거운 점심 시간,해외 공략 지점,2,,건물 입구 icecastle 123/171 | 조랴라 icas_in 241/66,,https://irowiki.org/wiki/Issgard_Land_of_Snow_Flowers_Daily_Quests,https://www.inven.co.kr/board/ro/1951/5261
+Q0391,새로운 탐색지,해외 공략 지점,2,/navi icecastle 27/126 | /navi icas_in 262/202,호르르 icecastle 27/126 | 레온 icas_in 262/202,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0392,탐사 범위 확대,해외 공략 지점,1,/navi jor_back5 350/75,레하르 jor_back5 350/75,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0393,고대 얼음 협곡 탐사,해외 공략 지점,1,/navi jor_back5 353/357,미리암 jor_back5 353/357,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0394,증거물과 귀환,해외 공략 지점,1,/navi icas_in 262/202,레온 icas_in 262/202,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0395,수상한 낌새,해외 공략 지점,4,/navi icas_in 259/219 | /navi icas_in 259/219,호르르 icas_in 259/219 | 뒷골목 icecastle 209/241 | 토르르 icas_in 113/41 | 차르르 icas_in 92/113,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0396,은신처 잠입 보고,해외 공략 지점,1,/navi icas_in 226/255,레하르 icas_in 226/255,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0397,태고의 깊은 바다,해외 공략 지점,1,/navi icecastle 141/212,잠수 아윈 icecastle 141/212,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0398,얼마나 깊든 찾을 수 있어 1,해외 공략 지점,1,/navi icecastle 141/212,잠수 아윈 · 보고 icecastle 141/212,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0399,얼마나 깊든 찾을 수 있어 2,해외 공략 지점,1,/navi icecastle 141/212,잠수 아윈 · 보고 icecastle 141/212,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0400,얼음 사이 숨겨져 있는 것,해외 공략 지점,4,/navi jor_twice 238/330 | /navi jor_twice 158/243,꼬로로 jor_safty1 195/155 | 꼬로로 jor_twice 235/111 | 레온 jor_twice 238/330 | 레온 jor_twice 158/243,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0401,작은 가지의 둥지,해외 공략 지점,2,,Lehar jor_twice 164/244 | Leon 1@twig 119/149,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0402,빙산 넘고 빙해 넘어,해외 공략 지점,2,,오렐리 jor_safy1 328/150 | 오렐리 jor_twice 161/243,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0403,뱀의 미로,해외 공략 지점,14,/navi jor_maze 142/70,레하르 jor_maze 142/70 |  jor_maze 155/241 |  jor_maze 281/189 |  jor_maze 54/239 | Miriam jor_maze 150/33 | Miriam jor_maze 197/34 | Nyar jor_back1 364/222 | Leon icas_in 111/228 | Mark jor_root1 32/75 | Lehar jor_safty2 75/258 |  jor_root1 254/66 |  jor_root1 34/211 |  jor_root1 69/128 | Mark jor_sanct 133/86,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/5445
+Q0404,죽지 않는 자,해외 공략 지점,3,,Bishop jor_sanct 150/207 | White Cat jor_twig 187/198 |  jor_twig 180/123,,https://irowiki.org/wiki/Undying,https://www.inven.co.kr/board/ro/1951/7057
+Q0405,꼬뽀의 비밀기지,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5445
+Q0406,에스카르고,연결 던전 입구,0,/navi icecastle 67/218,,/navi icecastle 67/218,,https://www.inven.co.kr/board/ro/1951/5445
+Q0407,죽지 않는 자 무력화,연결 던전 입구,0,/navi jor_twig 116/148,,/navi jor_twig 116/148,,https://www.inven.co.kr/board/ro/1951/5445
+Q0408,기믈레 잠입,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/335199
+Q0409,정체불명의 유령선,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/338353
+Q0410,비밀 제단,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/4751
+Q0411,최후의 전투,연결 던전 입구,0,/navi jor_raise1 128/326,,/navi jor_raise1 128/326,,https://www.inven.co.kr/board/ro/1951/6649
+Q0412,고요한 성소,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/4751
+Q0413,알베상담,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0414,타블렛,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0415,요른빌,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0416,낚시 또는 채집,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0417,대지 북부 300마리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0418,대지 남부 300마리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/7209
+Q0419,용병모집,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0420,지느러미·속살 10개 수집,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0421,다리비 50마리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0422,벨레링 50마리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0423,기믈레 1층 300마리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/7209
+Q0424,기믈레 2층 300마리,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/7209
+Q0425,보급품,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0426,선장,연결 던전 입구,0,/navi jor_albe 195/179,,/navi jor_albe 195/179,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0427,탄,연결 던전 입구,0,/navi jor_raise1 128/326,,/navi jor_raise1 128/326,,https://www.inven.co.kr/board/ro/1951/5938?vtype=pc
+Q0428,세계수의 부름(1),미확인,0,,,,,https://www.divine-pride.net/database/quest/18368
+Q0429,미지의 위협,미확인,0,,,,,https://www.inven.co.kr/board/ro/1951/6649
+Q0430,마법사 교수님의 부름,연결 던전 입구,0,/navi hem_dun01 208/246,,/navi hem_dun01 208/246,,https://www.inven.co.kr/board/ro/1951/6649
+Q0431,뿌리 금화 수급,미확인,0,,,,,https://m.inven.co.kr/board/ro/1951/7104?my=chu&stype=subjcont&svalue=%EC%97%B0%ED%95%A9
+Q0432,벨레도르로,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0433,실마리를 찾아서,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0434,용지락의 좋은 소식,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0435,용지락의 기쁜 소식,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0436,용지락의 따스한 소식,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0437,열기의 씨앗,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0438,"모험가, 할 일 생겼다",미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0439,찬 바람을 향해서,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0440,부품 재료 수집,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0441,얼어붙은 재료들,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0442,얼어붙은 재료들,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0443,얼어붙은 재료들,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0444,크리스탈 조사,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0445,납품 준비 완료!,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0446,잔여 마력 조사,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0447,잔여 마력 압축,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0448,쉘터에 남는 이,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0449,부품과 함께 귀환,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0450,열교환 프로젝트,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0451,온기 확인,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0452,새로운 불꽃 확인,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0453,새로운 불꽃 탄생,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0454,기쁨 어린 소식,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0455,따스한 소식,미확인,0,,,,,https://www.divine-pride.net/database/quest/26060
+Q0456,일그러진 라그스루트,미확인,0,,,,,https://www.inven.co.kr/board/ro/1952/348183
+Q0457,불꽃 금화 수급,미확인,0,,,,,https://m.inven.co.kr/board/ro/1952/348324?my=post&p=65
+Q0458,낙원단 사냥 퀘스트,해외 공략 지점,29,,Sprakki moc_para01 35/39 | Spikle moc_para01 37/39 |  moc_para01 39/39 |  pay_fild07 82/89 |  moc_ruins 173/55 |  prt_fild03 30/253 |  xmas_fild01 92/57 |  aldebaran 223/222 |  payon 179/66 | Rakkis moc_para01 41/39 | Sparkle moc_para01 43/39 |  morocc 35/174 |  geffen 146/132 |  aldebaran 144/230 |  aldebaran 105/116 |  alberta 215/111 |  moc_paraup 48/175 |  moc_paraup 48/177 | Gelkah moc_para01 37/95 | Rohtert moc_para01 42/95 | Mingmin moc_para01 18/95 |  moc_para01 48/39 |  moc_para01 18/77 |  moc_para01 44/81 |  abyss_03 101/139 |  ra_san05 265/69 |  abbey02 155/290 | Ragi moc_para01 42/76 |  moc_para01 133/170,,https://irowiki.org/wiki/Eden_Group_Leveling_Quests,https://www.inven.co.kr/board/ro/5124/239
+Q0459,낙원단 납품 퀘스트,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/239
+Q0460,낙원단 장비 퀘스트,해외 공략 지점,21,, moc_para01 47/39 |  moc_para01 112/95 |  moc_fild11 180/253 |  prt_sewb1 131/262 |  prontera 45/346 | Recruiter prt_in 88/105 |  prt_fild05 270/212 |  pay_arche 41/136 |  anthell01 29/264 |  in_orcs01 38/171 |  iz_dun04 43/46 |  gef_fild10 63/337 |  comodo 174/354 |  um_fild01 35/280 | Blacksmith Thorn moc_para01 111/83 |  glast_01 196/131 |  ein_fild08 171/359 |  ice_dun01 155/13 |  mid_camp 211/229 | Dispatched Instructor man_fild01 42/234 |  moc_para01 112/46,,https://irowiki.org/wiki/EEQ,https://www.inven.co.kr/board/ro/5124/239
+Q0461,토마스씨의 고충 & 말랑도의 정기 집회,해외 공략 지점,25,,건물 입구 malangdo 162/163 | 토마스 mal_in02 22/62 |  mal_in02 182/61 | Brie mal_in02 181/55 | Rican mal_in01 114/169 |  malangdo 116/196 |  malangdo 135/122 |  malangdo 141/120 |  malangdo 150/195 |  malangdo 153/143 |  malangdo 191/223 |  malangdo 207/174 |  malangdo 221/139 |  malangdo 242/175 |  mal_in02 179/57 | Bob mal_in02 140/94 |  malangdo 114/157 |  malangdo 134/150 |  malangdo 138/239 |  malangdo 162/183 |  malangdo 173/199 |  malangdo 221/155 |  malangdo 234/197 |  malangdo 239/157 |  malangdo 284/237,,https://irowiki.org/wiki/Malangdo_Island,https://www.inven.co.kr/board/ro/5124/2443
+Q0462,이그드라실 열매,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2444
+Q0463,세상에서 가장 말랑말랑 쫀득쫀득한,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2445
+Q0464,교차하지 않는 노력의 길,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2446
+Q0465,별사탕을 위하여,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2447
+Q0466,벌레 발생의 근원지,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2448
+Q0467,위기에 처한 불량 고양이들을 도와라!,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2449
+Q0468,냥이 게이머즈 가위 바위 보 게임 참참참 게임 깃발 흔들기 게임 꽁냥꽁 게임,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2446
+Q0469,말랑말랑 젤리,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2635
+Q0470,고양이 건빵을 찾아라!,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2636
+Q0471,식재료 납품 약속,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2637
+Q0472,메모리얼 던전『지하 배수로』,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2446
+Q0473,몬스터 퇴치 의뢰,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2446
+Q0474,메모리얼 던전『문어 동굴』,미확인,0,,,,,https://www.inven.co.kr/board/ro/5124/2446
+Q0475,메모리얼 던전『사라의 기억』,연결 던전 입구,0,/navi dali 130/107,,/navi dali 130/107,,https://www.inven.co.kr/board/ro/1951/3292
+Q0476,메모리얼 던전『페이스 웜의 둥지』,연결 던전 입구,0,/navi dali 80/60,,/navi dali 80/60,,https://www.inven.co.kr/board/ro/1951/6649
+Q0477,메모리얼 던전『망령의 왕궁 (저주의 검사)』,연결 던전 입구,0,/navi dali02 43/129,,/navi dali02 43/129,,https://m.inven.co.kr/board/ro/1951/3292
+Q0478,메모리얼 던전『게펜 마법 대회』,연결 던전 입구,0,/navi dali 98/141,,/navi dali 98/141,,https://www.inven.co.kr/board/ro/1951/3292
+Q0479,메모리얼 던전『마신의 탑』,연결 던전 입구,0,/navi dali02 134/119,,/navi dali02 134/119,,https://www.inven.co.kr/board/ro/1951/3292
+Q0480,메모리얼 던전『비공정 습격』,연결 던전 입구,0,/navi dali02 136/79,,/navi dali02 136/79,,https://www.inven.co.kr/board/ro/1951/6649
+Q0481,메모리얼 던전『펜릴과 사라』,연결 던전 입구,0,/navi dali02 97/142,,/navi dali02 97/142,,https://www.inven.co.kr/board/ro/1951/6649

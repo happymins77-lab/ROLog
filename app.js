@@ -1,0 +1,224 @@
+const $=x=>document.querySelector(x),main=$('main'),dlg=$('dialog'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key=location.protocol==='file:'?'rolog09':'rolog:'+new URL('./',location.href).pathname,now=()=>Date.now(),day=86400000,epoch=t=>Math.floor((t+5*3600000)/day)*day-5*3600000,fmt=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}),db=Object.fromEntries(D.map(d=>[d[9],d])),quests=Object.fromEntries(Q.map(q=>[q[0],q])),mk=(name,lv,job,ids=[])=>({name,lv,job,ids,custom:{},log:[],notes:{},budget:60}),daily='매일 04시'
+let S={i:0,dark:false,chars:[mk('모험가',1,'노비스')]},page=0,c,timer
+try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{$('#error').textContent='저장 공간에 접근할 수 없어요. 설정에서 백업하세요.'}}
+const names=['🏠 홈','🧑 캐릭터','📋 오늘의 숙제','🏰 던전','📜 퀘스트','📊 기록','⚙ 설정'],get=id=>db[id]||c.custom[id],last=id=>c.log.find(l=>l.id===id),period=id=>get(id)[4]
+function msg(s,pet=false){clearTimeout(timer);$('#toast').innerHTML=(pet?'<img src=crown.png>':'')+esc(s);timer=setTimeout(()=>$('#toast').innerHTML='',2000)}
+function go(i){if(i===0){tab='전체';offset=0};page=i;dlg.close();render();scrollTo(0,0)}
+function baseRender(){c=S.chars[S.i];document.body.className=S.dark?'dark':'';$('#theme').textContent=S.dark?'🌙 다크 ▾':'☀️ 라이트 ▾';$('#profile').innerHTML=S.chars.map((x,i)=>'<option value="'+i+'" '+(i==S.i?'selected':'')+'>'+esc(x.name)+'　Lv.'+x.lv+' · '+esc(x.job)+'　| 바포메트</option>').join('');$('#menu').innerHTML=names.map((n,i)=>'<button class="'+(i===page?'sel':'')+'" onclick="go('+i+')">'+n+'</button>').join('');main.innerHTML=[home,chars,taskList,dungeons,questPage,historyPage,settings][page]();if(page===3||page===4)filter()}
+const changeProfile=e=>{S.i=+e.target.value;save();go(0)}
+function modal(title,html){dlg.innerHTML='<div class="bar"><h2 class=grow>'+esc(title)+'</h2><button onclick="dlg.close()">닫기</button></div>'+html;dlg.showModal();dlg.scrollTop=0}
+function toggle(id){if(block(id)==='완료')c.log.splice(c.log.indexOf(last(id)),1);else if(!block(id)){record(id,now());msg('대장, 하나 끝났다!',true)}refresh()}
+const icons={MD034:'💗',MD002:'💀',MD028:'💎',MD057:'🚀',MD016:'📕',MD014:'🏆'},mins=id=>c.times?.[id]||({MD034:6,MD002:12,MD028:10,MD057:9,MD016:8,MD014:12}[id]||15)
+function route(){let left=c.budget,r=[];for(let id of c.ids.filter(x=>!block(x)&&(!hold.has(x)||pref(x).p)).sort((x,y)=>Number(!!pickFor(y))-Number(!!pickFor(x))||mins(x)-mins(y)))if(mins(id)<=left){r.push(id);left-=mins(id)}return r}
+function course(){let r=route();modal('오늘의 추천 코스',`<form onsubmit="event.preventDefault();c.budget=+this.b.value;save();render();course()"><div class=bar>가능 시간 <input name=b style="width:90px" type=number required min=1 max=1440 value=${c.budget}>분 <button>재계산</button></div></form><p>추천 숙제부터 담고, 같은 그룹에서는 예상 시간이 짧은 순으로 골랐어. 주기 확인이 필요한 인던은 직접 주기를 설정하기 전까지 제외해. 선행 조건은 던전에서 확인해 줘.</p>`+r.map(i=>`<button class=wide onclick="detail('${i}')">${pickFor(i)?loot(pickFor(i)[3]):""} ${esc(get(i)[0])} · ${mins(i)}분</button>`).join('')+(r.length?'':'시간에 맞는 숙제가 없어.'))}
+const link=(v,n)=>/^https?:/.test(v)?'<a target=_blank rel=noopener href="'+esc(v)+'">'+n+' ↗</a> ':''
+function guide(id){let d=get(id),r=R.find(x=>x[0]===id),b=B.find(x=>x[0]===id),p=d[4],t=until(id);modal(d[0],(r?`<h3>입장 · ${esc(d[6])}</h3><p>${esc(d[10])}</p><p>${esc(d[8])}</p><input class=wide readonly onclick="this.select()" value="${esc(d[7])}"><button onclick="copyNav(this)">이동 명령 복사</button>${npcMap(d[7],d[6])}<h3>보상</h3>${esc(r.slice(3,7).concat(r[8]).filter(v=>v&&v!=='—').join(' · '))}${dungeonInfo(id)}<h3>전투 정보</h3><p>${esc(b.slice(2,7).join(' · '))}</p>${link(d[14], '인벤')+link(d[15],'라그마야')}` :''))}
+async function copyNav(el){let a=el.previousElementSibling;a.select();try{await navigator.clipboard.writeText(a.value);el.textContent='복사 완료'}catch{el.textContent='선택된 내용을 복사하세요'}}
+function chars(){return '<section><h2>캐릭터 · 바포메트</h2>'+S.chars.map((x,i)=>`<div class=row><button class="plain grow" onclick="S.i=${i};save();go(0)">${i===S.i?'★ ':''}${esc(x.name)} · Lv.${x.lv} ${esc(x.job)}</button><button onclick="edit(${i})">수정</button></div>`).join('')+'<button onclick="edit(-1)">＋ 캐릭터 추가</button></section>'}
+function edit(i){let x=S.chars[i]||mk('',1,'');modal('캐릭터 정보',`<form onsubmit="event.preventDefault();let v={name:this.n.value,job:this.j.value,lv:+this.l.value};if(i<0)S.i=S.chars.push(mk(v.name,v.lv,v.job))-1;else Object.assign(S.chars[i],v);save();go(1)"><input name=n placeholder=캐릭터명 required maxlength=20 value="${esc(x.name)}"><input required name=j placeholder=직업 value="${esc(x.job)}"><label>레벨 <input required name=l type=number min=1 max=999 value=${x.lv}></label><button class=cta>저장</button></form>`.replaceAll('i<0',i+'<0').replace('chars[i]','chars['+i+']'))}
+function catalog(h,opts){return `<section><h2>${h}</h2>${page===4?'<button class=cta onclick="scan()">스크린샷 분석</button>':''}<div class=bar><input class=grow id=find placeholder="이름, NPC, 키워드" oninput="filter()"><select id=kind onchange="filter()">${opts.map(o=>'<option>'+o+'</option>').join('')}</select></div><p id=count></p><div class=list id=result></div></section>`}
+function dungeons(){return catalog('던전 · 보상 도감',['전체','내부 공략','레벨 충족','숙제 등록','매일 04시','3일','7일'])}
+function questPage(){return catalog('퀘스트 · 이어하기',['전체','행동 안내','공략 좌표','시작 위치','관련 글','단계 미등록','내 기록','진행중','중단','완료','메인','서브','일일','반복',...E.map(e=>e[0])])}
+const norm=v=>String(v).toLowerCase().replace(/\s/g,''),index=D.map((d,i)=>norm([...d,...R[i],...I.filter(x=>x[0]===d[9]).flat()].join(' ')))
+function matches(s){return [D.filter((d,i)=>index[i].includes(norm(s))||norm(moreText[d[9]]||'').includes(norm(s))),Q.filter(q=>norm(q.join(' ')+' '+(moreText[q[0]]||'')).includes(norm(s))).sort((a,b)=>Number(norm(b[3])===norm(s))-Number(norm(a[3])===norm(s)))]}
+function listing(ds,qs){return ds.map(d=>`<div class=row><button class="plain grow" onclick="detail('${d[9]}')">${c.ids.includes(d[9])?'★ ':''}${esc(d[0])}</button><small>Lv.${d[1]} · ${esc(d[4])}</small><span class=tag>${block(d[9])||'상세'}</span></div>`).join('')+qs.map(q=>`<div class=row><button class="plain grow" onclick="quest('${q[0]}')">${esc(q[3])} <small>${esc(q[10])}</small></button><small>${q[1]} · ${q[2]} · ${typeof questCoverage==='function'?questCoverage(q):q[0]}</small><b>${esc(c.notes[q[0]]?.status)}</b></div>`).join('')}
+function filter(){let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k)}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');$('#result').innerHTML=listing(ds,qs)}
+function lookup(s){let a=matches(s);modal('꾸꾸 검색 · '+s,listing(...a)||'등록된 결과가 없어. 다른 단어로 찾아봐.')}
+function quest(id,hint){let q=quests[id],e=E.find(x=>x[0]===q[1]),m=c.notes[id]||{};modal(q[3],`<p>${q[1]} · ${esc(e[1])} · ${q[2]} · ${id} ${esc(q[10])}</p><article id=directions aria-live=polite></article>${questExtras(id)}<form id=noteform><select name=st>${['진행중','중단','완료'].map(x=>'<option '+(x===m.status?'selected':'')+'>'+x+'</option>').join('')}</select><textarea name=note placeholder="다음 NPC, 좌표, 필요한 재료를 적어 둬.">${esc(m.note)}</textarea><button class=cta>진행 저장</button></form><details><summary>에피소드 시작 정보</summary><p>${esc(e.slice(2,6).filter(Boolean).join(' · ')||'미등록')}<br><small>현재 단계의 다음 NPC와 다를 수 있어요.</small></p></details>${link(q[11],'원문')}${db[q[9]]?'<button onclick="detail(\''+q[9]+'\')">연결 던전</button>':''}`);routePanel(id,hint);showPoints(id);if(q[2]!=='구자료'){let btn=document.createElement('button');btn.textContent='＋ 숙제로 등록';btn.onclick=()=>addTask(id);dlg.append(btn)}
+ $('#noteform').onsubmit=ev=>{ev.preventDefault();delete c.notes[id];c.notes[id]={status:ev.target.st.value,step:Number(ev.target.dataset.step),note:ev.target.note.value};save();dlg.close();if(page===4)filter();else render();msg('진행 기록 저장 완료')}}
+function historyPage(){return '<section><h2>숙제 완료 기록</h2>'+ (c.log.map(l=>'<div class=row><b class=grow>'+esc(l.n)+'</b>'+fmt(l.t)+'</div>').join('')||'아직 완료한 숙제가 없어.')+'</section>'}
+function settings(){return `<section><h2>설정 · ROLog 0.10.0</h2>${installation()}<button class=cta onclick="openData()">통합 자료실 · R2</button><p>퀘스트 481건 중 행동 안내 132건(부분 포함) · 인던 70건 중 내부 공략 6건</p><p><button onclick="manage()">숙제 관리</button><button onclick="go(2)">주기별 숙제</button></p><p>기록은 현재 기기의 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p><button class=cta onclick="backup()">전체 백업 저장</button><h3>백업 복원</h3><input type=file accept=".json" onchange="restore(this.files[0])"><p>일일 기준은 한국 시각 04시입니다. 예상 시간과 기본 숙제는 편집용 예시입니다. 꾸꾸 검색은 내장 DB에서 찾습니다.</p></section>`}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='ROLog-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+async function restore(f){if(!f)return;try{let a=JSON.parse(await f.text());if(!Array.isArray(a.chars)||!a.chars.every(x=>[...(x.hidden||[]),...Object.keys(x.prefs||{})].every(k=>Object.hasOwn(db,k)||/^T\d+$/.test(k)&&Array.isArray(x.custom[k])&&options.includes(x.custom[k][4])))||!a.chars?.[a.i]||!a.chars.every(x=>Number.isInteger(x.lv)&&Number.isInteger(x.budget)&&Array.isArray(x.log)&&x.log.every(l=>Number.isFinite(l.t)&&(l.end==null||Number.isFinite(l.end)))&&Object.keys(x.notes).every(k=>Object.hasOwn(quests,k))&&x.ids.every(k=>Object.hasOwn(db,k)||/^T\d+$/.test(k)&&Array.isArray(x.custom[k])&&options.includes(x.custom[k][4]))&&Object.values(x.times||{}).every(Number.isInteger)))throw Error();if(confirm('현재 전체 기록을 이 백업으로 교체할까?')){S=a;save();go(0)}}catch{msg('백업 형식을 확인해 줘')}}
+function art(x,y,w,h,cls=''){
+ return `<svg aria-hidden="true" class="sprite ${cls}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"><image href="${S.dark?'night':'day'}.png" width="1585" height="992"/></svg>`
+}
+function render(){
+ c=S.chars[S.i];prepare()
+ $('#hero').innerHTML=`<div class=skyline>${art(335,0,1250,120)}${art(991,119,594,73,'shore')}</div>
+ <img src=logo.png alt=ROLog><div class=identity>${art(54,111,128,115,'avatar')}<strong>${esc(c.name)}</strong><b>Lv.${c.lv}</b>${art(508,146,45,42,'sigil')}<span>${esc(c.job)}</span><i></i>${art(762,146,55,42,'sigil')}<span>바포메트</span><em>▾</em><select id=profile aria-label="캐릭터 선택"></select></div><button id=theme aria-label="테마 전환"></button>`
+ baseRender();updateStatus()
+ $('#profile').onchange=changeProfile
+ $('#theme').onclick=()=>{S.dark=!S.dark;save();render()}
+ $('#theme').innerHTML=S.dark?'☀︎ <b>☾</b>':'<b>☀︎</b> ☾'
+ document.querySelectorAll('#menu button').forEach((b,i)=>{b.innerHTML=art(17,[251,337,421,506,590,675,759][i],65,64,'navicon')+'<span>'+(i===2?'<span class=navLong>오늘의 </span>숙제':names[i].split(' ').slice(1).join(' '))+'</span>'})
+}
+function home(){
+ let q=Object.keys(c.notes).reverse().find(k=>c.notes[k].status!=='완료'),r=route(),done=c.ids.filter(id=>block(id)==='완료').length
+ return `${c.name==='모험가'&&c.lv===1&&S.chars.length===1?'<section class=welcome><b>내 캐릭터로 시작하기</b><div class=tools><button class=cta onclick="edit(0)">캐릭터 설정</button><button onclick="go(6)">설치 · 백업 복원</button></div></section>':''}<div class=grid><div>${board()}<section class=trip>${art(271,780,260,167,'woods')}${art(270,780,38,167,'trees')}<div class=duration><b>⭐ 오늘의 추천 코스</b><div><strong>${r.reduce((s,i)=>s+mins(i),0)}분</strong> / ${c.budget}분</div></div><button class=cta onclick="course()">코스 보기 ▶</button></section>${calendar()}</div>
+ <div><section class=resume><div class=headline>${art(1126,228,79,65,'scroll')}퀘스트 이어하기</div><div class=scenery>
+ ${art(1108,402,455,134,'castle')}${art(1108,536,181,74,'paw')}
+ ${art(1110,305,130,97,"cloud")}${art(1435,305,127,97,"cloud right")}<div class=qname><small>${q?esc(quests[q][1])+' · '+esc(c.notes[q].status):'QUEST LOG'}</small><strong>${q?esc(quests[q][3]):'어디까지 했더라?'}</strong></div>
+ <button class="cta scanBtn" onclick="scan()">스크린샷 분석</button><button class="cta resumeBtn" onclick="${q?"quest('"+q+"')":"go(4)"}">${q?'이어서 보기':'퀘스트 찾기'} ▶</button></div></section>
+ <section class=helper><div class=headline>✦　꾸꾸 도우미　✦</div><div class=ask>${art(1116,721,160,219,"wizard")}<div><b>대장, 뭘 찾을까?</b><form onsubmit="event.preventDefault();lookup(this.term.value)"><input name=term required placeholder="던전·퀘스트 검색"><button aria-label="검색">▶</button></form></div></div></section></div></div>`
+}
+const weekDays='일월화수목금토', options=[daily,'3일','7일',...[...weekDays].map(d=>'매주 '+d+' 04시'),'1시간','3시간','12시간','24시간','반복 불가'], groups=['전체','추천','일일','3일','주간','기타','즐겨찾기']
+let tab='전체',offset=0
+function prepare(){
+ c.prefs??={};c.hidden??=[]
+ let auto=D.filter(d=>d[1]<=c.lv&&!(d[9]==='MD004'&&c.lv>60)&&!['제거 공지','반복 불가'].includes(d[4])).map(d=>d[9])
+ c.ids=[...new Set([...c.ids,...auto])].filter(id=>!c.hidden.includes(id)&&get(id)&&get(id)[4]!=='제거 공지'&&(!db[id]||auto.includes(id)||get(id)[4]==='반복 불가'&&get(id)[1]<=c.lv))
+}
+const pref=id=>c.prefs[id]||{},rule=id=>options.includes(pref(id).p)?pref(id).p:period(id)
+function group(id){let p=rule(id);return p==='7일'||p.startsWith('매주')?'주간':p==='3일'?'3일':[daily,'1일','24시간'].includes(p)?'일일':'기타'}
+function nextReset(t,p){
+ if(p==='반복 불가')return Infinity
+ if(p.startsWith('매주'))return epoch(t)+day*((weekDays.indexOf(p[3])-new Date(epoch(t)+32400000).getUTCDay()+7)%7||7)
+ if(p==='3일'||p==='7일')return t+parseInt(p)*day
+ if(/^\d+시간$/.test(p))return t+parseInt(p)*3600000
+ if(p==='금요일 한정'||p==='토·일 한정'){let a=epoch(t)+day;while(!openDay(p,a))a+=day;return a}
+ return epoch(t)+day
+}
+function openDay(p,t){let n=new Date(epoch(t)+32400000).getUTCDay();return p==='금요일 한정'?n===5:p==='토·일 한정'?[0,6].includes(n):true}
+function until(id){let x=last(id);return x?x.end??nextReset(x.t,rule(id)):0}
+const reqMap={MD027:'오스 점령 작전',MD034:'해충 박멸 작전',MD035:'저택의 손님',MD036:'저택의 손님',MD051:'기도의 방향',MD052:'양속의 늑대',MD058:'미지의 위협',MD062:'죽지 않는 자',MD064:'일그러진 라그스루트',MD066:'죽지 않는 자'}
+const reqQ=id=>Q.find(q=>q[3]===reqMap[id]),needs=id=>db[id]&&!/^없음/.test(db[id][10]||'')
+function locked(id){return pref(id).lock??!!(needs(id)&&!last(id)&&c.notes[reqQ(id)?.[0]]?.status!=='완료')}
+function block(id){let d=get(id);return d[4]==='제거 공지'?'제거 공지':id==='MD004'&&c.lv>60?'상한 확인':d[1]>c.lv?'Lv.'+d[1]:until(id)>now()?'완료':locked(id)?'🔒 선행 확인':!openDay(rule(id),now())?'요일 제한':''}
+function record(id,t,end){c.log.unshift({id,t,n:get(id)[0],end});c.log.sort((a,b)=>b.t-a.t)}
+function remain(t){let m=Math.ceil((t-now())/60000);return t===Infinity?'완료':m>=1440?Math.floor(m/1440)+'일 '+Math.floor(m%1440/60)+'시간':m>=60?Math.floor(m/60)+'시간 '+m%60+'분':m+'분'}
+function matchesTab(id,g){return g==='전체'||(g==='추천'&&!!pickFor(id))||(g==='즐겨찾기'?pref(id).star:group(id)===g)}
+function refresh(){let y=$('.missions')?.scrollTop||0;save();dlg.close();render();if($('.missions'))$('.missions').scrollTop=y}
+function choose(g){tab=g;render()}
+function star(id){c.prefs[id]={...pref(id),star:!pref(id).star};refresh()}
+function pin(id){let on=c.ids.includes(id);c.hidden=c.hidden.filter(k=>k!==id);if(on){c.hidden.push(id);c.ids=c.ids.filter(k=>k!==id)}else c.ids.push(id);refresh();msg(on?'숨겼어 · 관리에서 복원 가능':'목록에 추가했어')}
+function categoryLabel(id){let p=rule(id);return p==='7일'?'주간·7일':p==='1일'||p===daily?'일일':p==='목 04시 ↔ 3일'?'주기 확인':p}
+const pickLabel={wing:'핵심',cup:'제니',book:'경험치',gem:'희귀',skull:'파티',lock:'선행',done:'완료'}
+function loot(k){
+ const frames={wing:[372,334,92,63],cup:[369,670,97,61],book:[372,603,92,61],gem:[373,468,92,61],skull:[373,400,92,63],done:[290,249,60,65]}
+ if(k==='lock')return '<svg class="loot lock" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#231331" d="M5 9V4H7V2H13V4H15V9H18V18H16V19H4V18H2V9Z"/><path fill="#e6dafa" d="M7 9V4H13V9H11V6H9V9Z"/><path fill="#ce6626" d="M4 10H16V17H4Z"/><path fill="#ffcf53" d="M4 10H15V15H4Z"/><path fill="#fff6b9" d="M4 10H15V11H6V14H4Z"/><path fill="#391b37" d="M8 12H12V14H11V16H9V14H8Z"/></svg>'
+ return art(...frames[k],'loot '+k)
+}
+const farmPicks={
+ MD061:['핵심 파밍','달팽이 · EP20 진행 후 골드 다이아와 장비 인챈트 재료를 노리는 코스',7104,'wing'],
+ MD034:['빠른 파밍','스위티 · 짧은 일일 파밍 코스. 처치 후 의뢰 완료까지 확인하세요.',7104,'wing'],
+ MD035:['빠른 파밍','야옹이 · 스위티와 함께 도는 바르문트 코스',7104,'wing'],
+ MD027:['코르 파밍','오스 2차 수색과 코르 메모리얼을 연달아 진행하고 물 주기 의뢰도 확인하세요.',7104,'wing'],
+ MD028:['코르 파밍','코르 지역 일일 의뢰와 다이아 드롭을 함께 노리는 코스',7104,'wing'],
+ MD047:['파티 파밍','상고 · 오염된 마력을 노리는 3일 파티 코스. 파티 구성에 따라 효율이 달라요.',7104,'skull'],
+ MD059:['경험치','제한 시간 동안 사냥과 보고를 반복하는 육성 코스. 최소 레벨 자료가 달라 215부터 추천합니다.',6649,'book'],
+ MD054:['제니 파밍','생던 EDDA · 무기상자와 퓨어 다이아 드롭 후보',7104,'cup'],
+ MD039:['제니 파밍','고성 EDDA · 퓨어 다이아와 유물 파밍. 난이도를 확인하세요.',7104,'cup'],
+ MD042:['제니 파밍','장던 · 피묻은 코인과 셀린느 장비를 노리는 코스. 여유가 있을 때 추천합니다.',7104,'cup'],
+ MD036:['제니 파밍','레드페퍼 · 일반 난이도 기준. 상급은 추가 기믹에 유의하세요.',7104,'cup'],
+ MD063:['희귀 보상','회한의 유물과 사크라이 카드 등을 노리는 확률형 파밍',6649,'gem'],
+ MD002:['제니 파밍','일고 · 유물과 다이아 드롭 후보',6953,'cup'],
+ MD016:['경험치','초반 경험치 획득용. 130레벨 미만만 추천 표시',6649,'book']
+}
+const extras=[
+ ['코르 · 콩밭에 물 주기',/콩밭|농장의일손|코르.*물주기/],
+ ['환상총서 · 생던밥',/생던밥|생체.*밥/],
+ ['환상총서 · 관상용 식물',/관상용식물|식물재배/]
+]
+function extraId(n){return Object.keys(c.custom).find(i=>extras[n][1].test(String(get(i)[0]).replace(/\s/g,'')))}
+function addExtra(n){
+ let id=extraId(n)
+ if(!id){
+  id='T'+now()
+  c.custom[id]=[extras[n][0],1,null,null,daily]
+  c.prefs[id]={type:'일일 퀘스트'}
+ }
+ if(!c.ids.includes(id))c.ids.push(id)
+ c.hidden=c.hidden.filter(i=>i!==id);tab='추천';refresh()
+}
+function pickFor(id){
+ if(id==='MD016'&&c.lv>=130||id==='MD059'&&c.lv<215)return null
+ if(farmPicks[id])return farmPicks[id]
+ if(c.custom[id]&&extras.some(e=>e[1].test(String(get(id)[0]).replace(/\s/g,''))))return ['추가 파밍','선택 등록한 일일 의뢰입니다. 주기와 진행 가능 여부를 확인하세요.',7104,'cup']
+}
+function board(){
+ let ids=c.ids.filter(i=>matchesTab(i,tab)),done=ids.filter(i=>block(i)==='완료').length
+ const order=Object.keys(farmPicks)
+ const rank=i=>block(i)==='완료'?5:block(i)?(pickFor(i)?3:4):pickFor(i)?0:pref(i).star?1:2
+ ids.sort((a,b)=>rank(a)-rank(b)||(rank(a)===5?until(a)-until(b):pickFor(a)&&pickFor(b)?Number(!!pref(b).star)-Number(!!pref(a).star)||(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99):0))
+ return `<section class=board><div class=topline>${art(288,247,61,64,'clip')}<strong>오늘의 숙제</strong><b>${done}/${ids.length}</b><progress max="${ids.length||1}" value="${done}"></progress><button class=tag onclick="manage()">⚙ 관리</button></div>
+ <div class=tabs>${groups.map(g=>`<button aria-pressed="${g===tab}" onclick="choose('${g}')">${g} ${c.ids.filter(i=>matchesTab(i,g)).length}</button>`).join('')}</div>
+ ${tab==='추천'?'<div class="pickLegend">'+Object.keys(pickLabel).map(k=>'<span>'+loot(k)+pickLabel[k]+'</span>').join('')+'</div>':''}<div class=missions>${ids.map(id=>{let d=get(id),b=block(id),ok=b==='완료',pick=pickFor(id),j=['MD034','MD002','MD028','MD057','MD016','MD014'].indexOf(id)
+ return `<div class="mission ${ok?'finished':''}"><input class=check type=checkbox aria-label="${esc(d[0])} 완료" ${ok?'checked':b?'disabled':''} onchange="toggle('${id}')"><button class=star aria-label="즐겨찾기 ${esc(d[0])}" aria-pressed="${!!pref(id).star}" onclick="star('${id}')">${pref(id).star?'★':'☆'}</button>${pick?`<span class="farmIcon" title="추천 · ${pick[0]}" role="img" aria-label="추천 · ${pick[0]}">${loot(ok?"done":pick[3])}</span>`:j<0?art(18,509,62,60,'item'):art(363,335+66.7*j,96,62,'item')}<button class="plain taskname" onclick="detail('${id}')">${esc(d[0])}<small>${pick?'<b class="farmLabel">'+pick[0]+'</b> · ':''}${esc(categoryLabel(id))} ${ok&&until(id)!==Infinity?'· '+fmt(until(id)):''}</small></button><button class=tag onclick="detail('${id}')">${ok?remain(until(id)):b.startsWith('🔒')?loot('lock')+'선행 확인':b||mins(id)+'분'}</button></div>`}).join('')||'<p>표시할 숙제가 없어. 관리에서 추가해 봐.</p>'}</div></section>`
+}
+function calendar(){
+ let start=epoch(now())+offset*7*day,days=Array.from({length:7},(_,i)=>start+i*day),events=c.ids.map(id=>[id,until(id)]).filter(([id,t])=>t>now()&&t>=start&&t<start+7*day).sort((a,b)=>a[1]-b[1])
+ return `<section class=calendar><div class=bar><b class=grow>재입장 예정 · 한국 시각</b><button onclick="offset--;render()" ${offset?'':'disabled'}>‹</button><button onclick="offset=0;render()">오늘</button><button onclick="offset++;render()">›</button></div><div class=week>${days.map(t=>{let a=new Date(t+32400000);return '<span>'+weekDays[a.getUTCDay()]+' '+(a.getMonth()+1)+'/'+a.getDate()+'<b>'+events.filter(x=>epoch(x[1])===t).length+'</b></span>'}).join('')}</div><div class=agenda>${events.map(([id,t])=>`<button class="plain wide" onclick="detail('${id}')">${fmt(t)} · ${esc(get(id)[0])}</button>`).join('')||'이 기간에 대기 중인 숙제가 없어.'}</div><small>완료 기록 기준 · 3일과 7일은 경과 시간 추정 · 일일 기본 04시</small></section>`
+}
+function taskList(){return board()+calendar()}
+function manage(){modal('숙제 관리 · '+c.name,`<p>레벨에 맞는 반복 인던을 자동 표시해. 별은 즐겨찾기, 항목 이름은 주기·선행·대기 설정이야.</p><div class=bar><button class=cta onclick="addTask()">＋ 직접 등록</button><button onclick="go(3)">던전</button><button onclick="go(4);$('#kind').value='일일';filter()">일일 퀘스트</button></div><h3>추천 일일 의뢰</h3><small>진행 가능한 의뢰만 추가하세요. 기본 초기화는 04시이며 변경할 수 있어요.</small>${extras.map(([name],n)=>`<button class=wide onclick="addExtra(${n})" ${c.ids.includes(extraId(n))?'disabled':''}>${c.ids.includes(extraId(n))?'등록됨':'＋'} · ${name}</button>`).join('')}<h3>숨긴 숙제</h3>${c.hidden.map(i=>`<button onclick="pin('${i}')">${esc(get(i)[0])} 복원</button>`).join('')||'없음'}<h3>등록 목록</h3>${c.ids.map(i=>`<div class=row><button class="plain grow" onclick="detail('${i}')">${esc(get(i)[0])}</button><button onclick="pin('${i}')">숨기기</button></div>`).join('')}`)}
+function opts(p){return options.map(x=>'<option '+(x===p?'selected':'')+'>'+x+'</option>').join('')}
+function addTask(qid=''){let q=quests[qid];modal('숙제 등록',`<form id=newtask><select name=type><option>직접 등록</option><option>일일 퀘스트</option><option>주간 퀘스트</option><option>이벤트</option><option>요르스칼프 주간 2종</option></select><input name=title required maxlength=90 placeholder="숙제 이름" value="${esc(q?.[3])}"><select name=cycle>${opts(q?.[2]==='일일'?daily:'')}</select><small>매주 지정 요일은 한국 시각 04시, 3일·7일은 완료 후 72·168시간. 요르스칼프 주간 2종은 금요일 04시 기본값.</small>${link('https://ro.gnjoy.com/news/notice/View.asp?BBSMode=10001&seq=7976','공식 변경 공지')}<button class=cta>등록</button></form>`)
+ let f=$('#newtask'),v=f.elements;v.type.selectedIndex=q?.[2]==='일일'?1:0
+ v.type.onchange=()=>{let k=v.type.selectedIndex;v.cycle.value=k===4?'매주 금 04시':k===2?'7일':daily;if(k===4)v.title.value='요르스칼프 주간 2종'}
+ f.onsubmit=e=>{e.preventDefault();let id='T'+now(),p=v.cycle.value;c.custom[id]=[v.title.value,1,null,null,p,null,null,null,null,null,null,null,null,null,null,null,null,null];c.prefs[id]={p,type:v.type.value,qid};c.ids.push(id);tab=group(id);save();go(2)}}
+function prereq(id){
+ let q=reqQ(id)
+ if(q)return quest(q[0])
+ if(id==='MD047'||id==='MD070')return detail(id==='MD047'?'MD002':'MD067')
+ let s=get(id)[10];modal('선행 조건 · '+get(id)[0],'<p>'+esc(s)+'</p>'+link(get(id)[14],'입장 가이드')+'<button onclick="go(4)">퀘스트 도감 열기</button>'+listing([],Q.filter(x=>norm(x[3]).length>3&&norm(s).includes(norm(x[3]))).slice(0,6)))
+}
+function detail(id){
+ let d=get(id),p=rule(id),t=until(id),a=pref(id),q=Object.hasOwn(quests,a.qid)?quests[a.qid]:null,x=last(id)
+ if(d[4]==='제거 공지')return modal(d[0],'제거 공지 · 숙제 제외')
+ let direct=c.ids.includes(id),can=d[1]<=c.lv&&!(id==='MD004'&&c.lv>60)
+ let date=new Date((x?.t||now())+32400000).toISOString().slice(0,16)
+ modal(d[0],`<p>${esc(a.type||'던전')} · ${esc(p)} · ${block(id).startsWith('🔒')?loot('lock')+'선행 확인':block(id)||'대기 없음'} ${t>now()&&isFinite(t)?'<br>다음 표시 '+fmt(t):''}</p>
+ ${dungeonInfo(id)}${pickFor(id)?`<p>${loot(pickFor(id)[3])} <strong>${pickFor(id)[0]}</strong> · ${pickFor(id)[1]} <a target="_blank" rel="noopener noreferrer" href="https://www.inven.co.kr/board/ro/1951/${pickFor(id)[2]}">인벤 공략 ↗</a></p>`:''}
+ ${needs(id)?'<p>선행 · '+esc(d[10])+'</p><button id=pre>선행 퀘스트 보기 ↗</button>':''}
+ ${q?`<button onclick="quest('${q[0]}')">퀘스트 기록</button>`:''}
+ ${id==='MD069'?'보상은 입장과 별개 · 월요일 초기화, 계정당 주 1회 '+link('https://ro.gnjoy.com/news/devnote/View.asp?category=1&seq=4174299','공식 자료'):''}
+ <form id=cycleform>
+ <label>선행 조건 <select name=lock><option value=auto>자동 판단</option><option value=yes>미완료</option><option value=no>충족 · 잠금 해제</option></select></label>
+ <label>주기 <select name=p><option value="">기본 · ${esc(d[4])}</option>${opts('')}</select></label>
+ <small>한국 시각 · 3일/7일은 완료 후 72/168시간 추정. 미확인·충돌·요일 한정은 기타에 표시하고 임시로 04시에 체크 해제. 요일 제한은 별도 적용.</small>
+ <label>예상 시간 <input style="width:90px" name=minutes type=number required min=1 max=1440 value=${mins(id)}>분</label>
+ <select name=mode><option>기록 유지</option><option>마지막 완료 시각 입력·수정</option><option>남은 시간 입력</option><option>현재 대기 해제</option></select>
+ <label hidden>완료 시각 (한국) <input type=datetime-local name=stamp value="${date}"></label>
+ <label hidden>남은 시간 <input type=number name=hr min=0 max=8760 value=0 style="width:90px">시간 <input type=number name=mi min=0 max=59 value=0 style="width:70px">분</label>
+ <small>남은 시간은 이번 대기에만 적용해. 이후부터 선택한 주기로 계산해.</small>
+ <button class=cta>설정 저장</button></form>
+ <button class=wide onclick="pin('${id}')" ${can||direct?'':'disabled'}>${direct?'목록에서 숨기기':'숙제에 추가'}</button>
+ ${db[id]?'<button class=wide id=more>입장 정보 · 보상 · 전투 가이드</button>':''}`)
+ if($('#pre'))$('#pre').onclick=()=>prereq(id)
+ if($('#more'))$('#more').onclick=()=>guide(id)
+ let f=$('#cycleform'),v=f.elements
+ v.lock.value=a.lock==null?'auto':a.lock?'yes':'no';v.p.value=a.p||''
+ v.mode.onchange=()=>{v.stamp.parentElement.hidden=v.mode.selectedIndex!==1;v.hr.parentElement.hidden=v.mode.selectedIndex!==2}
+ f.onsubmit=e=>{
+ e.preventDefault();let mode=v.mode.selectedIndex,ts=Date.parse(v.stamp.value+':00+09:00'),span=(+v.hr.value*60 + +v.mi.value)*60000
+ if(mode===1&&(!Number.isFinite(ts)||ts>now()))return alert('한국 시각으로 현재 이전의 시간을 입력해 줘.')
+ if(mode===2&&!(span>0))return alert('남은 시간을 입력해 줘.')
+ c.prefs[id]={...a,p:v.p.value,lock:v.lock.value==='auto'?null:v.lock.value==='yes'}
+ ;(c.times??={})[id]=+v.minutes.value
+ if(mode===1||mode===2){
+ let entry={id,n:d[0],t:mode===1?ts:now(),end:mode===2?now()+span:undefined}
+ if(mode===1&&x&&c.log.filter(l=>l.id===id).slice(1).some(l=>l.t>ts))return alert('기존 이전 회차보다 늦은 시각을 입력해 줘.')
+ if(x&&(mode===1||until(id)>now()))c.log.splice(c.log.indexOf(x),1)
+ c.log.push(entry);c.log.sort((a,b)=>b.t-a.t)
+ }
+ if(mode===3&&x)x.end=now()
+ if(!mode&&x&&(a.p||"")!==v.p.value&&x.end>now())delete x.end
+ refresh();msg('설정 저장 완료')
+ }
+}
+
+render()
+setInterval(()=>{if(!dlg.open&&[0,2].includes(page)&&!document.querySelector('input:focus,select:focus')){let y=$('.missions')?.scrollTop||0;let a=$('.agenda')?.scrollTop||0;$('.board').outerHTML=board();$('.calendar').outerHTML=calendar();$('.missions').scrollTop=y;$('.agenda').scrollTop=a}},30000)
+
+function npcMap(cmd,name){
+ const m=/^\/navi (\w+) (\d+)\/(\d+)$/.exec(cmd)
+ if(!m)return ''
+ const [,map,x,y]=m
+ return `<section class="npcMap"><div class="bar"><strong>${esc(name)}</strong><code>${map} · ${x} / ${y}</code></div>
+ <div class="mapFrame"><img alt="${map} 위치 지도" referrerpolicy="no-referrer" onload="placeNpc(this,${+x},${+y})" onerror="mapUnavailable(this)" src="https://www.divine-pride.net/img/map/raw/${map}"><i hidden></i></div>
+ <small>지도 불러오는 중…</small> <a target="_blank" rel="noopener noreferrer" href="https://www.divine-pride.net/database/map/${map}?x=${x}&amp;y=${y}">Divine Pride ↗</a></section>`
+}
+function mapUnavailable(img){
+ img.parentElement.hidden=true
+ img.parentElement.nextElementSibling.textContent='지도를 불러오지 못했어. 위 이동 명령을 사용해 줘.'
+}
+function placeNpc(img,x,y){
+ const w=img.naturalWidth,h=img.naturalHeight,pin=img.nextElementSibling,label=img.parentElement.nextElementSibling
+ if(x>=w||y>=h||w<20||h<20)return mapUnavailable(img)
+ pin.style.left=(x+.5)*100/w+'%'
+ pin.style.top=(h-y-.5)*100/h+'%'
+ pin.hidden=false
+ label.textContent='빨간 점은 목표 위치 · 원본 지도 픽셀 기준'
+}
