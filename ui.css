@@ -189,3 +189,12 @@ dialog h3{margin-top:14px}
  #toast{bottom:90px}
  dialog input,dialog select{max-width:100%}
 }
+
+.epPanel .tools button{flex:1}
+.epPanel button[aria-pressed=true]{background:#6a309b;color:white}
+.epPanel select{width:auto;min-width:0}
+.epPanel .bar{margin:8px 0}
+.epPanel small{line-height:1.5;overflow-wrap:anywhere}
+.epPanel .picklist{max-height:40dvh;margin:8px 0}
+#saveEp{width:100%;margin-top:6px}
+@media(max-width:480px){.pickActions small{flex-basis:100%}.pickActions button{flex:1;white-space:nowrap}.charRow .tools{flex-wrap:wrap}}
