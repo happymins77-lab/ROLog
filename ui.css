@@ -143,3 +143,49 @@ dialog h3{margin-top:14px}
 .installBox,.welcome{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);border:1px solid #b590ce;border-radius:14px;padding:14px;margin:8px 0 14px}
 .installBox img{border-radius:14px}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.tools button{min-height:42px}
 @media(max-width:600px){.tools{width:100%}.tools button{flex:1;font-size:13px;padding:6px}.installBox small{font-size:12px}input,textarea,select{font-size:16px}main{padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+#mobileMore{display:none}
+.pickActions,.charRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+.charRow{border-bottom:1px solid var(--line);margin-bottom:10px}
+.charRow .grow{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.pickActions small{margin-right:auto;font-weight:700}
+.pickActions button,.tools button{font-size:14px;min-height:36px;padding:6px 10px}
+.picklist{max-height:44dvh;overflow:auto;margin:12px 0;overscroll-behavior:contain}
+.picklist label{display:flex;gap:8px;align-items:center;padding:10px 4px;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere}
+.picklist label:has(:checked){background:#a56cdd1a}
+.picklist span{flex:1}
+.picklist small{display:block;font-size:13px;line-height:1.45}
+.picklist input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#8338af}
+#pickSearch,#ep{width:100%;margin:8px 0}
+#saveLocks{width:100%}
+.identity strong,.identity span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summaryBoard .wide{margin:4px 0;width:100%;font-size:14px}
+@media(min-width:801px){
+ body{width:min(100%,1440px)}
+ .fullBoard .missions{max-height:68vh}
+ .fullBoard .missions .mission{min-height:43px;padding:2px 10px;gap:12px}
+ .fullBoard .missions .mission button{font-size:16px}
+ .fullBoard .mission small{display:inline;margin-left:12px}
+ .fullBoard .missions .mission .star{width:36px;min-height:36px}
+ .grid .summaryBoard .missions{max-height:none}
+}
+@media(max-width:800px){
+ .layout nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:12;border:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ nav #menu{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #menu button:nth-child(2),#menu button:nth-child(6),#menu button:nth-child(7){display:none}
+ #menu button:nth-child(5){order:2}
+ #menu button:nth-child(4){order:3}
+ #menu #mobileMore{display:flex;order:4}
+ .layout main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ #hero{position:sticky;top:0;z-index:9}
+ .fullBoard .missions,.summaryBoard .missions{max-height:none;overflow:visible}
+ .board .missions .mission{gap:4px;padding:4px 1px;min-height:60px}
+ .missions .mission .star{min-width:32px;min-height:44px}
+ .missions .mission .check{width:26px;height:26px;margin:0 2px 0 4px;flex:none}
+ .missions .mission .taskname{min-width:0;overflow-wrap:anywhere}
+ .pickActions{gap:4px}.pickActions small{font-size:12px}
+ .pickActions button{padding:5px 7px;font-size:13px;min-height:40px}
+ .charRow .tools button{flex:auto;white-space:nowrap}
+ .tools button{min-height:42px;flex:auto}
+ #toast{bottom:90px}
+ dialog input,dialog select{max-width:100%}
+}
