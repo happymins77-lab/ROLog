@@ -22,7 +22,7 @@ function dungeonInfo(id){
 }
 const titles='인던 연결후보 검토사항 보상후보 아이템 전투정보 기존보상 NPC 조사단계 맵 위치분류 해외지점 기존안내 퀘스트 안내누락 반복주기 인던단계 보상대조 기존시작점 좌표비교 출처'.split(' ')
 function openData(){
- modal('통합 자료실 · R2',`<p>2026.12.17 기준 · 부분 안내 포함 · 실측 전</p><div class=bar><select id=tableKey aria-label="자료 종류">${Object.keys(roDB).map((k,i)=>'<option value="'+k+'">'+titles[i]+' ('+roDB[k].length+')</option>').join('')}</select><input id=localQuery placeholder="이름·좌표·ID 검색"></div><div id=dataList></div><button id=loadRows>더 보기</button>`)
+ modal('통합 자료실 · R2',`<p>2026.12.20 EP17.1 보강 · 부분 안내 포함 · 실측 전</p><div class=bar><select id=tableKey aria-label="자료 종류">${Object.keys(roDB).map((k,i)=>'<option value="'+k+'">'+titles[i]+' ('+roDB[k].length+')</option>').join('')}</select><input id=localQuery placeholder="이름·좌표·ID 검색"></div><div id=dataList></div><button id=loadRows>더 보기</button>`)
  const box=$('#dataList'),more=$('#loadRows')
  let matches,n
  function next(){

@@ -32,7 +32,7 @@ function candidates(text){
 }
 function showMatches(){
  let text=$('#ocrtext').value.trim(),list=candidates(text).filter(x=>!$('#ocrtext').dataset.auto||(x.exact?cleanOCR(x.q[3]).length>=3||cleanOCR(text)===cleanOCR(x.q[3]):x.score>=48&&/[가-힣]{3}/.test(cleanOCR(text)))),out=$('#possibles')
- out.innerHTML=!text?'':!list.length?'<p>일치하는 항목을 찾지 못했어. 제목만 남겨 보거나 오타를 고쳐 줘.</p><button onclick="go(4)">전체 퀘스트 찾기</button>':'<b>후보 '+list.length+'개 · 퀘스트 제목을 확인해 줘</b>'+list.map(({q,exact,hint,hits},i)=>`<article><small>${esc(q[1])} · ${q[2]} · ${esc(q[10]||q[0])} · ${exact?'제목 일치':'부분 일치'}</small><h3>${esc(q[3])}</h3>${hits.length===1?'<small>인식 단서 · '+esc(hits[0][0])+'</small>':''}<p>${esc(hint||(q[0]==='Q0160'?'밴 · 아엘로 대화 여부로 다음 위치 확인':c.notes[q[0]]?.note||(routes[q[0]]?'진행 단서를 선택해 다음 행동을 확인해.':q[9]?'연결 던전 입구 확인 가능':starts[q[0]]?'시작 NPC 확인 가능':''))||(guides[q[0]]?'여러 단계가 있어. 설명의 NPC 이름을 확인해 줘.':'단계별 안내 미등록 · 검색과 메모 가능'))}</p><div class=bar><button class=cta data-choice="${i}">${guides[q[0]]||routes[q[0]]||q[0]==='Q0160'?'다음 행동 보기':q[9]||starts[q[0]]?'시작 위치 보기':'자료 및 메모'}</button>${link(q[11],'원문 보기')}</div></article>`).join('')
+ out.innerHTML=!text?'':!list.length?'<p>일치하는 항목을 찾지 못했어. 제목만 남겨 보거나 오타를 고쳐 줘.</p><button onclick="go(4)">전체 퀘스트 찾기</button>':'<b>후보 '+list.length+'개 · 퀘스트 제목을 확인해 줘</b>'+list.map(({q,exact,hint,hits},i)=>`<article><small>${esc(q[1])} · ${q[2]} · ${esc(q[10]||q[0])} · ${exact?'제목 일치':'부분 일치'}</small><h3>${esc(q[3])}</h3>${hits.length===1?'<small>인식 단서 · '+esc(hits[0][0])+'</small>':''}<p>${esc(hint||(q[0]==='Q0160'?'밴 · 아엘로 대화 여부로 다음 위치 확인':c.notes[q[0]]?.note||((routes[q[0]]||rowsBy('Research',q[0]).length)?'진행 단서를 선택해 다음 행동을 확인해.':q[9]?'연결 던전 입구 확인 가능':starts[q[0]]?'시작 NPC 확인 가능':''))||(guides[q[0]]?'여러 단계가 있어. 설명의 NPC 이름을 확인해 줘.':'단계별 안내 미등록 · 검색과 메모 가능'))}</p><div class=bar><button class=cta data-choice="${i}">${guides[q[0]]||routes[q[0]]||rowsBy('Research',q[0]).length||q[0]==='Q0160'?'다음 행동 보기':q[9]||starts[q[0]]?'시작 위치 보기':'자료 및 메모'}</button>${link(q[11],'원문 보기')}</div></article>`).join('')
  out.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
  let {q,hint}=list[+b.dataset.choice],id=q[0]
  stopScan();quest(id,hint)
@@ -158,7 +158,7 @@ function routePanel(id,hint){
  let point=points[id],target=point?.[1][stepPoint[id]?.[i]],extra=!r2&&!special&&id!=="Q0382"&&!cmd&&target
  if(extra)cmd='/navi '+target
  form.dataset.step=String(i)
- panel.innerHTML=(r2?'<b>부분 안내 · '+(i+1)+' / '+rows.length+'</b><p>'+esc(extraRows[i].status)+' '+link(extraRows[i].url,'조사 출처')+'</p>':special||local.length?' <small>'+esc(local[special?i:0]?.status)+' '+link(local[special?i:0]?.url,'위치 자료')+'</small>':'')+(special?'<b>엘 디카스테스 입장 안내</b><p>밴과 대화한 뒤부터는 연계 퀘스트야. 진행 상황에 맞춰 단계를 바꿀 수 있어.</p>':'')+
+ panel.innerHTML=(r2?'<b>'+(ep171IDs.has(id)?'EP17.1 단계 안내':'부분 안내')+' · '+(i+1)+' / '+rows.length+'</b><p>'+esc(extraRows[i].status)+' '+link(extraRows[i].url,'조사 출처')+'</p>':special||local.length?' <small>'+esc(local[special?i:0]?.status)+' '+link(local[special?i:0]?.url,'위치 자료')+'</small>':'')+(special?'<b>엘 디카스테스 입장 안내</b><p>밴과 대화한 뒤부터는 연계 퀘스트야. 진행 상황에 맞춰 단계를 바꿀 수 있어.</p>':'')+
  (rows.length>1?'<select id=checkpoint aria-label="진행 단서">'+(ordered?'':'<option value="-1">퀘스트창에 나온 단어 선택</option>')+rows.map(([label],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select>':'')+
  (row?'<h3>'+(entry?'시작 위치 · 진행 단계 미확인':'다음 행동')+(ordered||entry?' · '+row[1]:'')+'</h3><p>'+esc(row[2])+'</p>'+
  (extra?'<small>iRO 공략 기준 · 한국 서버 차이 가능</small>':'')+(cmd?'<div class=bar><code>'+cmd+'</code><button id=navcopy>좌표 복사</button></div><small>게임 채팅창에 붙여넣고 Enter</small>'+npcMap(cmd,row[1]):'<small>이 단계의 좌표는 미등록 상태야.</small>')+
@@ -188,7 +188,7 @@ function showPoints(id){
  const [url,coords,names]=data
  const box=document.createElement('details')
  box.open=!rowsBy('Research',id).length&&!routes[id]&&!guides[id]&&id!=='Q0160'
- box.innerHTML='<summary>공략 위치 '+coords.length+'곳 · 지도 및 복사</summary><p>해외 서버 참고용입니다. NPC 외에 입구와 조사 지점이 포함되며, 한국 서버 위치와 다를 수 있습니다. @가 들어간 인스턴스 내부 좌표는 위치 참고용입니다.</p>'+link(url,'iRO Wiki 원문')+'<select aria-label="공략 위치"><option value="">지도를 볼 위치 선택</option>'+coords.map((v,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(names[i]||'지점')+' · '+esc(v)+'</option>').join('')+'</select><div></div>'
+ box.innerHTML='<summary>공략 위치 '+coords.length+'곳 · 지도 및 복사</summary><p>해외 서버 참고용입니다. NPC 외에 입구와 조사 지점이 포함되며, 한국 서버 위치와 다를 수 있습니다. @가 들어간 인스턴스 내부 좌표는 위치 참고용입니다.</p>'+link(url,'해외 좌표 참고 자료')+'<select aria-label="공략 위치"><option value="">지도를 볼 위치 선택</option>'+coords.map((v,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(names[i]||'지점')+' · '+esc(v)+'</option>').join('')+'</select><div></div>'
  $('#directions').after(box)
  const sel=box.querySelector('select'),out=box.lastElementChild
  sel.onchange=()=>{
