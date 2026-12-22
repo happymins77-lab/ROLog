@@ -170,11 +170,12 @@ dialog h3{margin-top:14px}
 }
 @media(max-width:800px){
  .layout nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:12;border:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
- nav #menu{grid-template-columns:repeat(5,minmax(0,1fr))}
+ nav #menu{grid-template-columns:repeat(6,minmax(0,1fr))}
  #menu button:nth-child(2),#menu button:nth-child(6),#menu button:nth-child(7){display:none}
  #menu button:nth-child(5){order:2}
  #menu button:nth-child(4){order:3}
- #menu #mobileMore{display:flex;order:4}
+ #menu button:nth-child(8){order:4;font-size:clamp(10px,2.8vw,14px);white-space:nowrap}
+ #menu #mobileMore{display:flex;order:5}
  .layout main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
  #hero{position:sticky;top:0;z-index:9}
  .fullBoard .missions,.summaryBoard .missions{max-height:none;overflow:visible}
@@ -198,3 +199,14 @@ dialog h3{margin-top:14px}
 .epPanel .picklist{max-height:40dvh;margin:8px 0}
 #saveEp{width:100%;margin-top:6px}
 @media(max-width:480px){.pickActions small{flex-basis:100%}.pickActions button{flex:1;white-space:nowrap}.charRow .tools{flex-wrap:wrap}}
+
+#menu span.navicon{display:inline-grid;place-items:center;font-size:1.2em}
+.lootPage{max-width:780px;margin:auto;overflow-wrap:anywhere}
+.lootPage section{padding:clamp(13px,2vw,23px);margin:0 0 12px}
+.lootPage input{display:block;width:100%;min-width:0;box-sizing:border-box;font-size:16px;margin:7px 0}
+.lootPage h2,.lootPage p{margin:6px 0 12px}
+.lootPage button,.lootPage a{display:inline-block;margin:4px 6px 3px 0;font-size:14px}
+.lootPage strong{display:inline-block;border-radius:12px;background:#d5f3eb;color:#14564e;padding:4px 12px}
+.lootPage strong.wait{background:#ffe9bb;color:#693b10}
+.lootPage summary{cursor:pointer;font-weight:bold}
+.lootPage output{display:block;margin-top:8px;font-weight:bold}
