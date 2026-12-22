@@ -171,10 +171,8 @@ dialog h3{margin-top:14px}
 @media(max-width:800px){
  .layout nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:12;border:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  nav #menu{grid-template-columns:repeat(6,minmax(0,1fr))}
- #menu button:nth-child(2),#menu button:nth-child(6),#menu button:nth-child(7){display:none}
- #menu button:nth-child(5){order:2}
- #menu button:nth-child(4){order:3}
- #menu button:nth-child(8){order:4;font-size:clamp(10px,2.8vw,14px);white-space:nowrap}
+ #menu button:nth-child(2),#menu button[data-page="5"],#menu button[data-page="6"]{display:none}
+ #menu button[data-page="7"]{font-size:clamp(10px,2.8vw,14px);white-space:nowrap}
  #menu #mobileMore{display:flex;order:5}
  .layout main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
  #hero{position:sticky;top:0;z-index:9}

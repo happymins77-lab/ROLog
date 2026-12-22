@@ -1,6 +1,12 @@
-# ROLog 0.10.8 · GitHub Pages & PWA
+# ROLog 0.10.9 · GitHub Pages & PWA
 
 2026.12.22 8차 누적 DB를 반영한 설치형 웹앱입니다.
+
+## 0.10.9 용지락
+
+퀘스트 다음에 잡템 판별을 배치했습니다. 용지락 또는 태초의 불꽃으로 검색하거나 층별 버튼을 선택하세요. 2026.12.22 외부 kRO 자료 기준이며 바포메트 미실측입니다. 모르방은 드롭 미확인으로 제외했습니다.
+
+[1층](https://ragnaplace.com/ko/ro/kr/map/mu_dun01/1) · [2층](https://ragnaplace.com/ko/kro/map/mu_dun02/2) · [국내 사냥터 안내](https://www.inven.co.kr/board/ro/1942/43490?p=6)
 
 ## 0.10.8 고레벨 사냥터
 

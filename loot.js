@@ -48,6 +48,30 @@ const huntMobs={
  "20943": [
   "죽음의 대마녀",
   "https://ragnaplace.com/ko/ro/kr/mob/20943/20943"
+ ],
+ "22690": [
+  "나믄이",
+  "https://ragnaplace.com/ko/kro/mob/22690"
+ ],
+ "22691": [
+  "두들손",
+  "https://ragnaplace.com/ko/kro/mob/22691"
+ ],
+ "22692": [
+  "가락손",
+  "https://ragnaplace.com/ko/kro/mob/22692"
+ ],
+ "22693": [
+  "뚝딱손",
+  "https://ragnaplace.com/zh-t/kro/mob/22693"
+ ],
+ "22694": [
+  "빠르손",
+  "https://ragnaplace.com/en/kro/mob/22694/22694"
+ ],
+ "22696": [
+  "파이어클로",
+  "https://ragnaplace.com/ko/kro/mob/22696"
  ]
 }
 const huntItems={
@@ -129,6 +153,12 @@ const huntItems={
     "20940",
     "20941",
     "20943"
+   ],
+   "용지락 1층": [
+    "22693"
+   ],
+   "용지락 2층": [
+    "22693"
    ]
   },
   "notes": [
@@ -161,6 +191,14 @@ const huntItems={
     "20941",
     "20942",
     "20943"
+   ],
+   "용지락 1층": [
+    "22690",
+    "22691",
+    "22693"
+   ],
+   "용지락 2층": [
+    "22693"
    ]
   },
   "notes": [
@@ -1000,9 +1038,104 @@ const huntItems={
     "https://m.inven.co.kr/board/ro/1951/5261?p=13&stype=%EC%9B%90%ED%94%BC%EC%8A%A4+%ED%95%B4%EC%A0%81%EA%B8%B0+%EB%A7%A4%ED%8A%B8"
    ]
   ]
+ },
+ "검은색 할": {
+  "places": {
+   "용지락 1층": [
+    "22690",
+    "22691"
+   ]
+  },
+  "notes": []
+ },
+ "나믄재": {
+  "places": {
+   "용지락 1층": [
+    "22690"
+   ]
+  },
+  "notes": []
+ },
+ "단단한 망치": {
+  "places": {
+   "용지락 1층": [
+    "22691"
+   ]
+  },
+  "notes": []
+ },
+ "보라색 할": {
+  "places": {
+   "용지락 1층": [
+    "22692"
+   ]
+  },
+  "notes": []
+ },
+ "단단한 숟가락": {
+  "places": {
+   "용지락 1층": [
+    "22692"
+   ]
+  },
+  "notes": []
+ },
+ "하늘색 할": {
+  "places": {
+   "용지락 1층": [
+    "22693"
+   ],
+   "용지락 2층": [
+    "22693"
+   ]
+  },
+  "notes": []
+ },
+ "단단한 전립투": {
+  "places": {
+   "용지락 1층": [
+    "22693"
+   ],
+   "용지락 2층": [
+    "22693"
+   ]
+  },
+  "notes": []
+ },
+ "연황색 할": {
+  "places": {
+   "용지락 2층": [
+    "22694"
+   ]
+  },
+  "notes": []
+ },
+ "단단한 빠루": {
+  "places": {
+   "용지락 2층": [
+    "22694"
+   ]
+  },
+  "notes": []
+ },
+ "선홍색 할": {
+  "places": {
+   "용지락 2층": [
+    "22696"
+   ]
+  },
+  "notes": []
+ },
+ "단단한 돌상자": {
+  "places": {
+   "용지락 2층": [
+    "22696"
+   ]
+  },
+  "notes": []
  }
 }
-const huntZones=['아미키티아 2층','시계탑 미지의 지하층','니플헤임 2층','바르문트','이스가르드']
+const huntZones=['용지락 1층','용지락 2층','아미키티아 2층','시계탑 미지의 지하층','니플헤임 2층','바르문트','이스가르드']
 const huntNames=Object.keys(huntItems)
 const huntKey=s=>lootNorm(s).replace(/의/g,'')
 function huntMatch(s){
@@ -1241,9 +1374,10 @@ function draw(){
   return
  }
  if(!x&&!h&&t){
-  const matches=huntNames.filter(v=>Object.entries(huntItems[v].places).some(([z,ids])=>zone?z===zone:key(z+' '+(huntItems[v].area||'')).includes(t)||ids.some(id=>key(huntMobs[id][0]).includes(t))))
+  const matches=huntNames.filter(v=>Object.entries(huntItems[v].places).some(([z,ids])=>zone?z===zone:(z.startsWith('용지락')&&key(z.replace('용지락','태초의 불꽃')).includes(t))||key(z+' '+(huntItems[v].area||'')).includes(t)||ids.some(id=>key(huntMobs[id][0]).includes(t))))
   if(matches.length&&!rewards.some(a=>norm(a[0])===norm(n))){
     put(p,'h2',s)
+    if(matches.some(v=>Object.keys(huntItems[v].places).some(z=>z.startsWith('용지락')))&&/용지락|태초|불꽃/.test(t))put(p,'p','용지락 · 태초의 불꽃에서 확인한 일부 품목입니다. 모르방 드롭은 미확인입니다.')
     put(p,'small','공통 드롭 포함 · 바포메트 미실측 · 2026.12.22')
     group('보관 권장',matches.filter(v=>huntItems[v].notes.length||find(v)))
     group('용도 미확인 · 판매 보류',matches.filter(v=>!huntItems[v].notes.length&&!find(v)))
@@ -1263,7 +1397,7 @@ function draw(){
   if(h.market){put(p,'p','바포메트 노점 등록 사례가 있습니다. 실제 판매 빈도는 미확인입니다.');url(p,'거래 목록 ↗',h.market)}
   for(const [zone,ids] of Object.entries(h.places)){
     if(!ids.length)continue
-    put(p,'h3',zone)
+    put(p,'h3',zone.startsWith('용지락')?zone.replace('용지락','용지락 · 태초의 불꽃'):zone)
     ids.forEach(mid=>url(p,huntMobs[mid][0]+' ↗',huntMobs[mid][1]))
   }
   put(p,'p','2026.12.22 확인 · 외부 kRO 드롭 자료와 공략은 바포메트 미실측')
