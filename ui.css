@@ -208,3 +208,7 @@ dialog h3{margin-top:14px}
 .lootPage strong.wait{background:#ffe9bb;color:#693b10}
 .lootPage summary{cursor:pointer;font-weight:bold}
 .lootPage output{display:block;margin-top:8px;font-weight:bold}
+#loot-filters button[aria-pressed=true]{background:#553186;color:white;box-shadow:inset 0 0 0 2px #d9b4ff}
+#loot-chips{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.lootPage .loot-label{display:block;font-size:12px;font-weight:500;margin-top:2px}
+.lootPage strong{margin-right:5px}

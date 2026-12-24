@@ -1,4 +1,4 @@
-const prefix='rolog:'+self.registration.scope+':', version=prefix+'0.10.9-kindlbrk'
+const prefix='rolog:'+self.registration.scope+':', version=prefix+'0.10.10-loot'
 const files=['./','index.html','manifest.webmanifest','ui.css','data.js','library.js','database.js','ep171.js','loot.js','app.js','install.js','research.js','points.js','scan.js','app-192.png','app-512.png','app-180.png','icon.png','day.png','night.png','logo.png','crown.png','mage.png','detective.png','explorer.png','ocr/bundle.js','ocr/tesseract.min.js']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}))))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
