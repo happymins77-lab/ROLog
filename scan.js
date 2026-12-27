@@ -137,7 +137,7 @@ const campRoute=[
 function routePanel(id,hint){
  const extraRows=rowsBy('Research',id),r2=extraRows.length>0,local=rowsBy('NPC',id)
  const special=id==='Q0160',ordered=r2||special||!!routes[id],q=quests[id],d=db[q[9]],start=starts[id]
- const rows=r2?extraRows.map((x,j)=>[(j+1)+' · '+(x.npc||x.action.slice(0,30)),x.npc||'진행 목표',x.action,x.map&&x.x&&x.y&&!/충돌|보류/.test(x.status)?x.map+' '+x.x+'/'+x.y:'']):special?campRoute.map((r,j)=>[...r.slice(0,3),local[j]?local[j].map+' '+local[j].x+'/'+local[j].y:r[3]]):routes[id]?routes[id].split(';').map(x=>x.split('|')):(guides[id]||[]).map(([key,action])=>[key,key,action])
+ const rows=r2?extraRows.map((x,j)=>[(j+1)+' · '+x.action.slice(0,54)+(x.npc?' · '+x.npc:''),x.npc||'진행 목표',x.action,x.map&&x.x&&x.y&&!/충돌|보류/.test(x.status)?x.map+' '+x.x+'/'+x.y:'']):special?campRoute.map((r,j)=>[...r.slice(0,3),local[j]?local[j].map+' '+local[j].x+'/'+local[j].y:r[3]]):routes[id]?routes[id].split(';').map(x=>x.split('|')):(guides[id]||[]).map(([key,action])=>[key,key,action])
  if(!rows.length&&d)rows.push(['입구',d[6],'연결 던전 입구 · '+d[0],d[7]?.replace('/navi ','')])
  if(!rows.length&&start)rows.push(['시작',start[1],start[0]+'에서 시작해.'])
  const entry=!ordered&&!guides[id], src=special?inv(4007):routes[id]?guideSource(id):guides[id]?q[11]:d?d[14]:related[id]
@@ -145,7 +145,7 @@ function routePanel(id,hint){
  if(/^Q038[1345]$/.test(id))rows[0][3]='jor_nest '+q[10].match(/\d+\/\d+/)[0]
 
  const panel=$('#directions'),form=$('#noteform'), fields=form.elements
- if(!rows.length&&points[id]){panel.innerHTML='<b>해외 공략 위치만 등록됨</b><p>아래 목록에서 경유지를 선택하세요. 현재 단계와 국내 NPC 좌표는 미확인입니다.</p>'+refs;return}
+ if(!rows.length&&(points[id]||rowsBy('Foreign',id).length)){panel.innerHTML='<b>해외 공략 위치만 등록됨</b><p>아래 목록에서 경유지를 선택하세요. 현재 단계와 국내 NPC 좌표는 미확인입니다.</p>'+refs;return}
  if(!rows.length){
  panel.innerHTML=refs+'<p></p><b>단계별 안내 미등록</b><p>퀘스트 제목과 설명을 다시 확인해 줘. 아래에서 제목으로 진행 방법을 찾거나 다른 후보를 선택할 수 있어.</p>'+link('https://www.google.com/search?q='+encodeURIComponent('라그나로크 "'+quests[id][3]+'" 인벤 퀘스트'),'이 퀘스트 검색')+link(quests[id][11],'원문')+'<button onclick="scan()">다시 분석</button>'
  return
@@ -179,24 +179,35 @@ function routePanel(id,hint){
 function questCoverage(q){
  let id=q[0]
  if(q[2]==='구자료')return '구자료'
- return rowsBy('Research',id).length||routes[id]||guides[id]||id==='Q0160'?'행동 안내':points[id]?'공략 좌표':q[9]||starts[id]?'시작 위치':related[id]?'관련 글':'단계 미등록'
+ return rowsBy('Research',id).length||routes[id]||guides[id]||id==='Q0160'?'행동 안내':(points[id]||rowsBy('Foreign',id).length)?'공략 좌표':q[9]||starts[id]?'시작 위치':related[id]?'관련 글':'단계 미등록'
 }
 
 function showPoints(id){
- const data=points[id]
- if(!data)return
- const [url,coords,names]=data
+ const legacy=points[id], seen=new Set(), records=[]
+ function add(pos,name,url,status){if(!pos||seen.has(pos)||!/^[-@a-zA-Z0-9_]+ \d+\/\d+$/.test(pos))return;seen.add(pos);records.push({pos,name,url,status})}
+ const compare=rowsBy('Compare',id)
+ for(const row of rowsBy('Foreign',id)){
+  const ref=compare.find(x=>x.해외지점===row.참고지점),i=legacy?.[1].indexOf(row.참고지점)
+  add(row.참고지점,ref?.동일좌표대상||(i>=0?legacy[2][i]:'')||'참고 지점',row.해외출처,ref?.판정||'해외 참고 · 국내 미확인')
+ }
+ if(legacy)legacy[1].forEach((pos,i)=>add(pos,legacy[2][i]||'참고 지점',legacy[0],'해외 참고 · 국내 미확인'))
+ if(!records.length)return
+ const coords=records.map(x=>x.pos),names=records.map(x=>x.name)
  const box=document.createElement('details')
  box.open=!rowsBy('Research',id).length&&!routes[id]&&!guides[id]&&id!=='Q0160'
- box.innerHTML='<summary>공략 위치 '+coords.length+'곳 · 지도 및 복사</summary><p>해외 서버 참고용입니다. NPC 외에 입구와 조사 지점이 포함되며, 한국 서버 위치와 다를 수 있습니다. @가 들어간 인스턴스 내부 좌표는 위치 참고용입니다.</p>'+link(url,'해외 좌표 참고 자료')+'<select aria-label="공략 위치"><option value="">지도를 볼 위치 선택</option>'+coords.map((v,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(names[i]||'지점')+' · '+esc(v)+'</option>').join('')+'</select><div></div>'
+ box.innerHTML='<summary>공략 위치 '+coords.length+'곳 · 지도 및 복사</summary><p>해외 서버 참고용입니다. NPC 외에 입구와 조사 지점이 포함되며, 한국 서버 위치와 다를 수 있습니다. @가 들어간 인스턴스 내부 좌표는 위치 참고용입니다.</p>'+'<select aria-label="공략 위치"><option value="">지도를 볼 위치 선택</option>'+coords.map((v,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(names[i]||'지점')+' · '+esc(v)+'</option>').join('')+'</select><div></div>'
  $('#directions').after(box)
  const sel=box.querySelector('select'),out=box.lastElementChild
  sel.onchange=()=>{
  if(!sel.value){out.innerHTML='';return}
  const pos=coords[+sel.value],cmd='/navi '+pos
- out.innerHTML='<div class=bar><code>'+esc(cmd)+'</code><button type=button>좌표 복사</button></div>'+npcMap(cmd,names[+sel.value]||'공략 지점')
+ out.innerHTML='<div class=bar><code>'+esc(cmd)+'</code><button type=button>좌표 복사</button></div><small>'+esc(records[+sel.value].status)+' '+link(records[+sel.value].url,'해외 참고 자료')+'</small>'+npcMap(cmd,names[+sel.value]||'공략 지점')
  const btn=out.querySelector('button')
  btn.onclick=async()=>{try{await navigator.clipboard.writeText(cmd);btn.textContent='복사 완료'}catch{btn.textContent='명령어를 직접 복사해 주세요'}}
  }
  if(coords.length===1){sel.value='0';sel.onchange()}
 }
+
+// Existing progress is remapped by identical action text; ambiguous/unmatched step numbers alone are cleared.
+const round14StepMap={"Q0405":[],"Q0406":[null],"Q0407":[null],"Q0408":[1],"Q0410":[],"Q0411":[null],"Q0412":[],"Q0413":[],"Q0414":[],"Q0415":[],"Q0416":[1],"Q0417":[1],"Q0418":[1],"Q0419":[],"Q0420":[],"Q0421":[1],"Q0422":[1],"Q0423":[1],"Q0424":[1],"Q0425":[],"Q0426":[null],"Q0427":[null],"Q0428":[],"Q0429":[],"Q0430":[null],"Q0432":[],"Q0433":[],"Q0434":[],"Q0435":[],"Q0436":[],"Q0437":[],"Q0438":[],"Q0439":[],"Q0440":[],"Q0441":[],"Q0442":[],"Q0443":[],"Q0444":[],"Q0445":[],"Q0446":[],"Q0447":[],"Q0448":[],"Q0449":[],"Q0450":[],"Q0451":[],"Q0452":[],"Q0453":[],"Q0454":[],"Q0455":[],"Q0456":[],"Q0457":[]};
+function migrateRound14(s){if(!s||Number(s.rologDataRevision||0)>=14)return false;for(const ch of s.chars||[]){for(const [id,map] of Object.entries(round14StepMap)){const note=ch.notes?.[id];if(!note||!Number.isInteger(note.step))continue;const n=map[note.step];if(Number.isInteger(n))note.step=n;else delete note.step;}}s.rologDataRevision=14;return true;}
