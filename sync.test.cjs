@@ -5,7 +5,7 @@ const source=files.map(name=>fs.readFileSync(name+'.js','utf8')).join('\n;\n')
 let record
 function device(enabled=true){
  const events={},storage=new Map(),buttons={}
- const element=()=>({style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
+ const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
  const nodes={},document={addEventListener(){},body:element(),getElementById:()=>nodes.cloud??=element(),createElement:element,
  querySelector:s=>s.includes(':focus')?null:nodes[s]??=element(),querySelectorAll:()=>[]}
  const snapshot=()=>({metadata:{},exists:()=>!!record,data:()=>record})
@@ -25,6 +25,19 @@ function device(enabled=true){
   edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
 }
 async function test(){
+ const questApp=device(false)
+ const qrun=questApp.run
+ qrun("quest('Q0491');$('#noteform').elements.note.value='리드쉬 확인';$('#forward').onclick();$('#forward').onclick()")
+ assert.equal(qrun('c.notes.Q0491.step'),2)
+ assert.equal(qrun('c.notes.Q0491.note'),'리드쉬 확인')
+ assert.match(qrun("$('#directions').innerHTML"),/후보 좌표/)
+ assert.match(qrun("$('#directions').innerHTML"),/\/navi ba_in01 208\/110/)
+ qrun("go(0);quest('Q0491')")
+ assert.equal(qrun("$('#noteform').dataset.step"),'2')
+ qrun("$('#backStep').onclick()")
+ assert.doesNotMatch(qrun("$('#directions').innerHTML"),/ba_in01 208\/110/)
+ qrun("for(const q of Q){quest(q[0])}")
+ console.log('PASS quest pages',qrun('Q.length'),'resume, navigation, candidate position')
  const dash=device(false)
  dash.run("go(0);c.ids=[];c.hidden=[];c.personal=true")
  for(const [n,cycle] of ['매일 04시','3일','7일'].entries()){

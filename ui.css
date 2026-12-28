@@ -301,3 +301,61 @@ main button:focus-visible,nav button:focus-visible{outline:3px solid #eb9c39;out
  .board .mission .check{width:26px;height:26px}
 }
 @media(max-width:380px){.board .farmIcon,.board .clip{display:none}.journal .bar button{padding:5px}.quick button{font-size:13px}}
+
+/* Quest workspace */
+.qpage{overflow-wrap:anywhere}
+.qheading,.qmove,.qpage h2,.qpage #noteform{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.qheading{margin-bottom:14px;flex-wrap:wrap}
+.qheading small,.qgoal>div>small,.qsteps a{color:var(--accent);font-weight:800}
+.qheading h1{margin:0;font-size:clamp(22px,2.3vw,30px);line-height:1.4}
+.qpage h2{padding-bottom:10px;border-bottom:1px solid var(--line);justify-content:flex-start;gap:5px}
+.qpage h2 small{margin-left:auto}
+.qheading h1 small,.qgoal>div>small,.qpage h2 small,.qplace>small{display:inline-block;background:var(--soft);border-radius:18px;padding:3px 10px;vertical-align:middle;font-size:13px}
+.qpage #directions{border:none;padding:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1.27fr);gap:12px;scroll-margin-top:12px}
+.qpage #directions>section{margin:0;padding:14px;min-width:0;display:flex;flex-direction:column}
+.qpage #directions:not(:has(.qsteps)){display:block;background:var(--paper);padding:16px}
+.qrail{position:relative;overflow:auto;max-height:390px;margin:0 -5px 12px;scrollbar-width:thin}
+#directions .qrail button{display:flex;align-items:center;text-align:left;position:relative;gap:9px;width:100%;border:0;background:none;padding:9px 5px;margin:0;min-height:52px;font-size:14px}
+.qrail button b{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:var(--soft);color:var(--accent);outline:2px solid var(--line)}
+.qrail button:not(:last-child):after{content:'';position:absolute;left:16px;top:calc(50% + 14px);height:calc(100% - 27px);width:3px;background:var(--line)}
+#directions .qrail .past b{background:#16846e;color:white}
+#directions .qrail button[aria-current=step]{color:var(--accent);background:var(--soft)}
+.qrail [aria-current=step] b{background:#783bbe;color:white}
+.qsteps a{margin-top:auto;text-align:center;font-size:14px}
+.qgoal h3{font-size:21px;margin:6px 0}
+.qgoal p{margin:6px 0 15px;white-space:pre-line}
+.qgoal figure{margin:0 0 8px;text-align:center;font-size:12px;color:var(--muted)}
+.qgoal img{width:100%;display:block;border-radius:10px}
+.qmove{margin-top:auto}
+.qmove button{flex:1;padding:9px 3px;font-size:14px}
+.qgoal>small{font-size:12px;color:var(--muted)}
+.qplace>small{background:#ffedca;color:#75440a;align-self:start;font-weight:700}
+.qplace .npcMap{padding:0;background:none;box-shadow:none;color:inherit;border:none;margin:0}
+.qplace .npcMap .bar{font-size:13px}
+.qplace .mapFrame{max-width:260px}
+.qplace>code{display:block;background:var(--soft);border-radius:8px;text-align:center;padding:9px 3px;margin:12px 0 4px;font-weight:bold}
+.qplace>a{font-size:13px;text-align:center;margin-top:8px}
+.qpage #noteform,.qpage>details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.qpage #noteform img{width:76px;height:76px;object-fit:contain}
+.qpage #noteform textarea{flex:1;background:var(--bg);resize:vertical}
+.qpage #noteform select{width:auto}
+.qpage summary{cursor:pointer;font-weight:bold}
+@media(max-width:1100px){
+ .qpage #directions{grid-template-columns:1fr 1fr}
+ .qpage .qsteps{grid-column:1/-1}
+ .qrail{display:flex;margin:0;gap:6px}
+ #directions .qrail button{width:auto;flex:none;max-width:210px;min-height:44px;padding:5px 9px}
+ .qrail button:after{display:none}
+ .qsteps a{align-self:flex-end}
+ .qpage #noteform{flex-wrap:wrap}
+}
+@media(max-width:700px){
+ .qpage #directions{grid-template-columns:100%}
+ .qpage #noteform img{width:48px;height:48px}
+ .qpage #noteform textarea,.qpage #noteform .cta{flex:1 0 100%}
+ .qpage #noteform b{flex:1}
+ .qpage h2{font-size:17px}
+ .qpage #noteform{gap:6px}
+ .qheading .tools{display:flex;width:100%}
+ .qpage .qplace .mapFrame{max-width:220px}
+}

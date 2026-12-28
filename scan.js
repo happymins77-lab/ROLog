@@ -154,25 +154,61 @@ function routePanel(id,hint){
  let i=hint&&rows.some(r=>r[2]===hint)?rows.findIndex(r=>r[2]===hint):Number.isInteger(saved)&&rows[saved]?saved:rows.length===1?0:rows.findIndex(r=>r[2]===hint)
  if(i<0 && ordered)i=0
  function draw(){
- let row=rows[i],cmd=row?.[3]?'/navi '+row[3]:''
- let point=points[id],target=point?.[1][stepPoint[id]?.[i]],extra=!r2&&!special&&id!=="Q0382"&&!cmd&&target
- if(extra)cmd='/navi '+target
- form.dataset.step=String(i)
- panel.innerHTML=(r2?'<b>'+(ep171IDs.has(id)?'EP17.1 단계 안내':'부분 안내')+' · '+(i+1)+' / '+rows.length+'</b><p>'+esc(extraRows[i].status)+' '+link(extraRows[i].url,'조사 출처')+'</p>':special||local.length?' <small>'+esc(local[special?i:0]?.status)+' '+link(local[special?i:0]?.url,'위치 자료')+'</small>':'')+(special?'<b>엘 디카스테스 입장 안내</b><p>밴과 대화한 뒤부터는 연계 퀘스트야. 진행 상황에 맞춰 단계를 바꿀 수 있어.</p>':'')+
- (rows.length>1?'<select id=checkpoint aria-label="진행 단서">'+(ordered?'':'<option value="-1">퀘스트창에 나온 단어 선택</option>')+rows.map(([label],j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select>':'')+
- (row?'<h3>'+(entry?'시작 위치 · 진행 단계 미확인':'다음 행동')+(ordered||entry?' · '+row[1]:'')+'</h3><p>'+esc(row[2])+'</p>'+
- (extra?'<small>iRO 공략 기준 · 한국 서버 차이 가능</small>':'')+(cmd?'<div class=bar><code>'+cmd+'</code><button id=navcopy>좌표 복사</button></div><small>게임 채팅창에 붙여넣고 Enter</small>'+npcMap(cmd,row[1]):'<small>이 단계의 좌표는 미등록 상태야.</small>')+
- '<div class=bar><button id=pinStep>여기서 이어하기 저장</button>'+(ordered&&i>0?'<button id=backStep>이전 단계</button>':'')+(ordered&&i<rows.length-1?'<button class=cta id=forward>완료 → 다음 안내</button>':'')+'</div>':
- (special?'<p>처음이라면 사령실 앞 <b>원정대원 밴</b>부터 확인해. 이미 대화했다면 위에서 해당 항목을 골라 줘.</p>':'<p>위 목록에서 마지막으로 한 일이나 퀘스트 단서를 골라 줘.</p>'))+
- refs+'<button onclick="scan()">다시 분석</button>'
- if(rows.length>1)$('#checkpoint').onchange=e=>{i=+e.target.value;draw()}
- if(cmd)$('#navcopy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(cmd);b.textContent='복사 완료'}catch{b.textContent='왼쪽 명령어를 직접 복사해 줘'}}
- function pin(){
- delete c.notes[id];c.notes[id]={status:'진행중',step:i,note:fields.note.value};fields.st.value='진행중';save();if(page===4)filter();else render();msg('현재 단계 저장 완료')
- }
- if(row)$('#pinStep').onclick=pin
- if($('#backStep'))$('#backStep').onclick=()=>{i--;draw();pin()}
- if(row&&ordered&&i<rows.length-1)$('#forward').onclick=()=>{i++;draw();pin();dlg.scrollTop=0}
+  const row=rows[i],research=extraRows[i]
+  let pos=row?.[3],status=research?.status||'',srcUrl=research?.url
+  if(!pos&&research?.npc&&!/충돌|보류/.test(status)){
+   const matches=local.filter(x=>x.npc===research.npc&&x.map&&x.x&&x.y&&!/충돌|보류/.test(x.status))
+   if(matches.length===1){
+    const n=matches[0]
+    pos=n.map+' '+n.x+'/'+n.y;status='후보 좌표 · 미실측 · '+n.status;srcUrl=n.url
+   }
+  }
+  if(!r2&&!special&&id!=='Q0382'&&!pos){
+   pos=points[id]?.[1]?.[stepPoint[id]?.[i]]
+   if(pos)status='해외 참고 · 국내 미확인'
+  }
+  if(special){status=local[i]?.status;srcUrl=local[i]?.url}
+  const cmd=/^[-@a-zA-Z0-9_]+ \d+\/\d+$/.test(pos)?'/navi '+pos:''
+  form.dataset.step=String(i)
+  const steps=rows.map(([label,name,action],j)=>{
+   const title=id==='Q0491'?['디엔과 대화','관리자 4명 조사','리드쉬와 대화','카야에게 이동','타티오와 대화','루키에게 의뢰 받기'][j]:null
+   const caption=title||(r2?((extraRows[j].npc?extraRows[j].npc+' · ':'')+action.slice(0,28)):label)
+   return `<button data-stage="${j}" aria-current="${j===i?'step':'false'}" class="${ordered&&j<i?'past':''}" title="${esc(action)}"><b>${ordered&&j<i?'✓':j+1}</b><span>${esc(caption)}</span></button>`
+  }).join('')
+  panel.innerHTML=`<section class=qsteps><h2>📋 ${ordered?'진행 단계':'진행 단서'} <small>${i+1} / ${rows.length}</small></h2>
+  <div class=qrail>${steps}</div>${link(research?.url,'공략 출처')||refs}</section>
+  <section class=qgoal aria-live=polite><h2>📜 현재 목표</h2>
+  <div>${row?`<small>${ordered?'STEP '+String(i+1).padStart(2,'0'):entry?'시작 위치 · 단계 미확인':'진행 단서'}</small>
+  <h3>${esc(row[1])}</h3><p>${esc(row[2])}</p>`:'<p>현재 퀘스트창과 일치하는 단서를 선택하세요.</p>'}
+  ${special?'<small>밴과 대화한 뒤부터는 연계 퀘스트입니다.</small>':''}</div>
+  ${id==='Q0491'?'<figure><img src="quest-library.webp" alt="저택 서재 일러스트"><figcaption>장면 예시</figcaption></figure>':''}
+  ${ordered?`<div class=qmove><button id=backStep ${i<=0?'disabled':''}>‹ 이전 단계</button><button class=cta id=forward ${i===rows.length-1?'disabled':''}>다음 단계 ›</button></div><small>단계 이동 시 진행 중으로 자동 저장됩니다.</small>`:''}
+  </section>
+  <section class=qplace><h2>📍 NPC 위치</h2>
+  <small>${esc(status||'국내 실측 여부 미확인')}</small>
+  ${cmd?npcMap(cmd,row?.[1]||'목표')+'<code>'+esc(cmd)+'</code><button id=navcopy>좌표 복사</button>':'<p>이 단계에 연결된 좌표가 없습니다.</p>'}
+  ${link(srcUrl,'위치 자료')}${research?refs:''}</section>`
+  const active=panel.querySelector('[aria-current="step"]')
+  if(active){
+   const rail=active.parentElement
+   rail.scrollTop=active.offsetTop-rail.clientHeight/3
+   rail.scrollLeft=active.offsetLeft-12
+  }
+  function move(j){
+   if(!rows[j]||j===i)return
+   i=j;draw();fields.st.value='진행중';saveQuest(id)
+   if(window.innerWidth<=800)panel.scrollIntoView({block:'start'})
+  }
+  panel.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>move(+b.dataset.stage))
+  if(ordered){
+   $('#backStep').onclick=()=>move(i-1)
+   $('#forward').onclick=()=>move(i+1)
+  }
+  if(cmd)$('#navcopy').onclick=async e=>{
+   const b=e.currentTarget
+   try{await navigator.clipboard.writeText(cmd);b.textContent='복사 완료'}
+   catch{b.textContent='위 명령어를 직접 복사하세요'}
+  }
  }
  draw()
 }

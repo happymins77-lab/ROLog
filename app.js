@@ -4,8 +4,8 @@ try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(S));ROCloud.changed()}catch{$('#error').textContent='저장 공간에 접근할 수 없어요. 설정에서 백업하세요.'}}
 const names=['🏠 홈','🧑 캐릭터','📋 오늘의 숙제','🏰 던전','📜 퀘스트','📊 기록','⚙ 설정','🎒 잡템 판별'],get=id=>db[id]||c.custom[id],last=id=>c.log.find(l=>l.id===id),period=id=>get(id)[4]
 function msg(s,pet=false){clearTimeout(timer);$('#toast').innerHTML=(pet?'<img src=crown.png>':'')+esc(s);timer=setTimeout(()=>$('#toast').innerHTML='',2000)}
-function go(i){if(i===0||i===2&&page!==2){tab='전체';offset=0};page=i;dlg.close();render();scrollTo(0,0)}
-function baseRender(){c=S.chars[S.i];document.body.className=S.dark?'dark':'';$('#theme').textContent=S.dark?'🌙 다크 ▾':'☀️ 라이트 ▾';$('#profile').innerHTML=S.chars.map((x,i)=>'<option value="'+i+'" '+(i==S.i?'selected':'')+'>'+esc(x.name)+'　Lv.'+x.lv+' · '+esc(x.job)+'　| 바포메트</option>').join('');$('#menu').innerHTML=[0,1,2,3,4,7,5,6].map(i=>'<button data-page="'+i+'" class="'+(i===page?'sel':'')+'" onclick="go('+i+')">'+names[i]+'</button>').join('');main.innerHTML=[home,chars,taskList,dungeons,questPage,historyPage,settings,lootPage][page]();if(page===7)mountLoot();if(page===3||page===4)filter()}
+function go(i){questView=null;if(i===0||i===2&&page!==2){tab='전체';offset=0};page=i;dlg.close();render();scrollTo(0,0)}
+function baseRender(){c=S.chars[S.i];document.body.className=S.dark?'dark':'';$('#theme').textContent=S.dark?'🌙 다크 ▾':'☀️ 라이트 ▾';$('#profile').innerHTML=S.chars.map((x,i)=>'<option value="'+i+'" '+(i==S.i?'selected':'')+'>'+esc(x.name)+'　Lv.'+x.lv+' · '+esc(x.job)+'　| 바포메트</option>').join('');$('#menu').innerHTML=[0,1,2,3,4,7,5,6].map(i=>'<button data-page="'+i+'" class="'+(i===page?'sel':'')+'" onclick="go('+i+')">'+names[i]+'</button>').join('');if(page===4&&questView)return showQuest();main.innerHTML=[home,chars,taskList,dungeons,questPage,historyPage,settings,lootPage][page]();if(page===7)mountLoot();if(page===3||page===4)filter()}
 const changeProfile=e=>{S.i=+e.target.value;save();go(0)}
 function modal(title,html){dlg.innerHTML='<div class="bar"><h2 class=grow>'+esc(title)+'</h2><button onclick="dlg.close()">닫기</button></div>'+html;dlg.showModal();dlg.scrollTop=0}
 function toggle(id){if(block(id)==='완료')c.log.splice(c.log.indexOf(last(id)),1);else if(!block(id)){record(id,now());msg('대장, 하나 끝났다!',true)}refresh()}
@@ -119,15 +119,54 @@ const norm=v=>String(v).toLowerCase().replace(/\s/g,''),index=D.map((d,i)=>norm(
 function matches(s){return [D.filter((d,i)=>index[i].includes(norm(s))||norm(moreText[d[9]]||'').includes(norm(s))),Q.filter(q=>norm(q.join(' ')+' '+(moreText[q[0]]||'')).includes(norm(s))).sort((a,b)=>Number(norm(b[3])===norm(s))-Number(norm(a[3])===norm(s)))]}
 function listing(ds,qs){return ds.map(d=>`<div class=row><button class="plain grow" onclick="detail('${d[9]}')">${c.ids.includes(d[9])?'★ ':''}${esc(d[0])}</button><small>Lv.${d[1]} · ${esc(d[4])}</small><span class=tag>${block(d[9])||'상세'}</span></div>`).join('')+qs.map(q=>`<div class=row><button class="plain grow" onclick="quest('${q[0]}')">${esc(q[3])} <small>${esc(q[10])}</small></button><small>${q[1]} · ${q[2]} · ${typeof questCoverage==='function'?questCoverage(q):q[0]}</small><b>${esc(c.notes[q[0]]?.status)}</b></div>`).join('')}
 const ch2Rank=q=>Number(q[10]?.match(/CH2 메인 순서 후보 (\d+)/)?.[1]||999);
-function filter(){let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k);if(k==='CH2')qs.sort((a,b)=>ch2Rank(a)-ch2Rank(b)||a[0].localeCompare(b[0]))}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');$('#result').innerHTML=listing(ds,qs)}
+function filter(){if(page===4&&questView)return;let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k);if(k==='CH2')qs.sort((a,b)=>ch2Rank(a)-ch2Rank(b)||a[0].localeCompare(b[0]))}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');$('#result').innerHTML=listing(ds,qs)}
 function lookup(s){
  if(lootExact(s)){lootTerm=s;go(7);return}
  const a=matches(s)
  modal('꾸꾸 검색 · '+esc(s),'<button id="searchLoot">잡템 판별에서 검색</button>'+listing(...a))
  $('#searchLoot').onclick=()=>{lootTerm=s;go(7)}
 }
-function quest(id,hint){let q=quests[id],e=E.find(x=>x[0]===q[1]),m=c.notes[id]||{};modal(q[3],`<p>${q[1]} · ${esc(e[1])} · ${q[2]} · ${id} ${esc(q[10])}</p><article id=directions aria-live=polite></article>${questExtras(id)}<form id=noteform><select name=st>${['진행중','중단','완료'].map(x=>'<option '+(x===m.status?'selected':'')+'>'+x+'</option>').join('')}</select><textarea name=note placeholder="다음 NPC, 좌표, 필요한 재료를 적어 둬.">${esc(m.note)}</textarea><button class=cta>진행 저장</button></form><details><summary>에피소드 시작 정보</summary><p>${esc(e.slice(2,6).filter(Boolean).join(' · ')||'미등록')}<br><small>현재 단계의 다음 NPC와 다를 수 있어요.</small></p></details>${link(q[11],'원문')}${db[q[9]]?'<button onclick="detail(\''+q[9]+'\')">연결 던전</button>':''}`);routePanel(id,hint);showPoints(id);if(q[2]!=='구자료'){let btn=document.createElement('button');btn.textContent='＋ 숙제로 등록';btn.onclick=()=>addTask(id);dlg.append(btn)}
- $('#noteform').onsubmit=ev=>{ev.preventDefault();delete c.notes[id];c.notes[id]={status:ev.target.st.value,step:Number(ev.target.dataset.step),note:ev.target.note.value};save();dlg.close();if(page===4)filter();else render();msg('진행 기록 저장 완료')}}
+let questView=null
+function quest(id,hint){
+ if(!Object.hasOwn(quests,id))return
+ const list=questView?questView.list:(page===4?[$('#find').value,$('#kind').value]:null)
+ questView={id,hint,list}
+ page=4;dlg.close();render();scrollTo(0,0)
+}
+function questList(){
+ const list=questView?.list
+ go(4)
+ if(list){$('#find').value=list[0];$('#kind').value=list[1];filter()}
+}
+function showQuest(){
+ const {id,hint}=questView,q=quests[id],e=E.find(x=>x[0]===q[1])||[],m=c.notes[id]||{}
+ main.innerHTML=`<div class=qpage>
+ <div class=qheading><div><small>퀘스트 › ${esc(q[1])} › ${esc(e[1])}</small>
+ <h1>${esc(q[3])} <small id=qstatus>${esc(m.status||'시작 전')}</small></h1></div>
+ <div class=tools><button onclick="scan()">📷 스크린샷 분석</button><button onclick="questList()">목록으로</button></div></div>
+ <div id=directions></div>
+ <form id=noteform><img src="mage.png" alt="마법사 꾸꾸"><b>진행 메모</b>
+ <select name=st aria-label="진행 상태">${['진행중','중단','완료'].map(x=>'<option '+(x===m.status?'selected':'')+'>'+x+'</option>').join('')}</select>
+ <textarea rows=2 name=note aria-label="진행 메모" placeholder="다음 NPC, 좌표, 필요한 재료를 적어 두세요">${esc(m.note)}</textarea>
+ <button class=cta>진행 저장</button></form>
+ <div class=tools>${q[2]!=='구자료'?'<button id=qtask>＋ 숙제로 등록</button>':''}${db[q[9]]?'<button id=qdungeon>연결 던전</button>':''}${link(q[11],'원문')}</div>
+ <details class=qmore><summary>보상 · 조사 자료 · 에피소드 시작 정보</summary>
+ <p>${esc(q[2])} · ${esc(id)} · ${esc(q[10])}</p>${questExtras(id)}
+ <p>${esc(e.slice(2,6).filter(Boolean).join(' · ')||'미등록')}<br><small>에피소드 시작 위치는 현재 단계의 NPC와 다를 수 있습니다.</small></p></details></div>`
+ const form=$('#noteform')
+ if(q[2]!=='구자료')$('#qtask').onclick=()=>addTask(id)
+ if(db[q[9]])$('#qdungeon').onclick=()=>detail(q[9])
+ form.onsubmit=ev=>{ev.preventDefault();saveQuest(id)}
+ routePanel(id,hint);showPoints(id)
+}
+function saveQuest(id){
+ const f=$('#noteform'),step=Number(f.dataset.step),status=f.elements.st.value
+ delete c.notes[id]
+ c.notes[id]={status,note:f.elements.note.value,...(Number.isInteger(step)&&step>=0?{step}:{})}
+ $('#qstatus').textContent=status
+ questView.hint=null
+ save();msg('진행 기록 저장 완료')
+}
 function historyPage(){return '<section><h2>숙제 완료 기록</h2>'+ (c.log.map(l=>'<div class=row><b class=grow>'+esc(l.n)+'</b>'+fmt(l.t)+'</div>').join('')||'아직 완료한 숙제가 없어.')+'</section>'}
 function settings(){return `<section><h2>설정 · ROLog 2.0 미리보기</h2><p>2026.12.27 · 14차 누적 DB · 바포메트 미실측</p>${installation()}<div id="cloudPanel"></div><button class=cta onclick="openData()">통합 자료실 · 14차</button><p>퀘스트 ${Q.length}건 중 행동 안내 ${Q.filter(q=>questCoverage(q)==='행동 안내').length}건(부분 포함) · 인던 ${D.length}건 중 내부 공략 ${new Set(roDB.DungeonStep.map(x=>x.dungeon_id)).size}건</p><p><button onclick="manage()">숙제 관리</button><button onclick="go(2)">주기별 숙제</button></p><p>클라우드 연결 전에는 이 브라우저에만 저장됩니다. 로그아웃 후에도 이 기기에 기록이 남습니다. 다른 기기로 옮기거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p><button class=cta onclick="backup()">전체 백업 저장</button><h3>백업 복원</h3><input type=file accept=".json" onchange="restore(this.files[0])"><p>일일 기준은 한국 시각 04시입니다. 예상 시간과 기본 숙제는 편집용 예시입니다. 꾸꾸 검색은 내장 DB에서 찾습니다.</p></section>`}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,removed:undefined})],{type:'application/json'}));a.download='ROLog-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
@@ -154,7 +193,7 @@ function render(){
  <img src=logo.png alt=ROLog><div class=identity>${art(54,111,128,115,'avatar')}<strong>${esc(c.name)}</strong><b>Lv.${c.lv}</b>${art(508,146,45,42,'sigil')}<span>${esc(c.job)}</span><i></i>${art(762,146,55,42,'sigil')}<span>바포메트</span><em>▾</em><select id=profile aria-label="캐릭터 선택"></select></div><button id=theme aria-label="테마 전환"></button>`
  baseRender();updateStatus();ROCloud.paint()
  $('#profile').onchange=changeProfile
- $('#theme').onclick=()=>{S.dark=!S.dark;save();render()}
+ $('#theme').onclick=()=>{S.dark=!S.dark;save();if(questView){document.body.className=S.dark?'dark':'';$('#theme').innerHTML=S.dark?'☀︎ <b>☾</b>':'<b>☀︎</b> ☾'}else render()}
  $('#theme').innerHTML=S.dark?'☀︎ <b>☾</b>':'<b>☀︎</b> ☾'
  document.querySelectorAll('#menu button').forEach(b=>{const i=Number(b.dataset.page);b.innerHTML=(i===7?'<span class=navicon aria-hidden=true>🎒</span>':art(17,[251,337,421,506,590,675,759][i],65,64,'navicon'))+'<span>'+(i===2?'<span class=navLong>오늘의 </span>숙제':names[i].split(' ').slice(1).join(' '))+'</span>'})
  $('#menu').insertAdjacentHTML('beforeend','<button id="mobileMore" class="'+([1,5,6].includes(page)?'sel':'')+'" onclick="moreMenu()">'+art(17,759,65,64,'navicon')+'<span>더보기</span></button>')
@@ -446,7 +485,7 @@ function npcMap(cmd,name){
 }
 function mapUnavailable(img){
  img.parentElement.hidden=true
- img.parentElement.nextElementSibling.textContent='지도를 불러오지 못했어. 위 이동 명령을 사용해 줘.'
+ img.parentElement.nextElementSibling.textContent='지도를 불러오지 못했어. 이동 명령을 사용해 줘.'
 }
 function placeNpc(img,x,y){
  const w=img.naturalWidth,h=img.naturalHeight,pin=img.nextElementSibling,label=img.parentElement.nextElementSibling
