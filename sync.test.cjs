@@ -25,6 +25,30 @@ function device(enabled=true){
   edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
 }
 async function test(){
+ const dash=device(false)
+ dash.run("go(0);c.ids=[];c.hidden=[];c.personal=true")
+ for(const [n,cycle] of ['매일 04시','3일','7일'].entries()){
+  dash.run(`c.custom.T${n}=['숙제${n}',1,null,null,'${cycle}'];c.ids.push('T${n}')`)
+ }
+ dash.run("record('T1',now());render()")
+ assert.equal(dash.run("cycleSummary().includes('1<small> / 1')"),true)
+ for(const [n,cycle] of ['일일','3일','주간'].entries()){
+  dash.run(`openCycle('${cycle}')`)
+  assert.equal(dash.run("page"),2)
+  assert.equal(dash.run("c.ids.filter(id=>matchesTab(id,tab)).join()"),'T'+n)
+ }
+ dash.run("choose('가능')")
+ assert.equal(dash.run("c.ids.filter(id=>matchesTab(id,tab)).join()"),'T0,T2')
+ dash.run("go(0);c.notes.Q0311={status:'진행중',step:2,note:'<test>'};render()")
+ assert.match(dash.run('recentQuests()'),/3단계/)
+ assert.match(dash.run('recentQuests()'),/&#60;test&#62;/)
+ dash.run("c.notes.Q0311.status='완료'")
+ assert.doesNotMatch(dash.run('recentQuests()'),/3단계/)
+ dash.run("S.chars.push(mk('김잔영',110,'카게로우'));changeProfile({target:{value:'1'}})")
+ assert.equal(dash.run('c.name'),'김잔영')
+ assert.equal(dash.run('c.log.length'),0)
+ assert.equal(dash.run("nextReset(Date.parse('2026-12-27T18:59:59Z'),daily)"),Date.parse('2026-12-27T19:00:00Z'))
+ console.log('PASS cycles, availability, resume, escaping, character isolation, KST reset')
  const offline=device(false);await offline.start()
  offline.edit('김잔영')
  assert.equal(offline.run('readRecord(localStorage.getItem(key)).chars[0].name'),'김잔영')
