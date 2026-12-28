@@ -1144,11 +1144,21 @@ for(const [mid,id] of Object.entries({'22690':300767,'22691':300768,'22692':3007
  flameIds[name]=id
  huntItems[name]={places:{'용지락 1층':[mid]},notes:[['장비에 장착할 수 있는 카드입니다. 일반 잡템과 따로 보관하세요.',source]]}
 }
+const lootFacts=new Map(LootFeed.rows.map(x=>[x.name,x]))
+for(const item of lootFacts.values()){
+ const h=huntItems[item.name]??={places:{},notes:[]}
+ for(const drop of item.drops){
+  if(!huntZones.includes(drop.zone))huntZones.push(drop.zone)
+  huntMobs[drop.mob]??=[drop.name,drop.url]
+  const ids=h.places[drop.zone]??=[]
+  if(!ids.includes(drop.mob))ids.push(drop.mob)
+ }
+}
 const huntNames=Object.keys(huntItems)
 const huntKey=s=>lootNorm(s).replace(/의/g,'')
 function huntMatch(s){
  const t=huntKey(s)
- return t&&huntNames.find(n=>huntKey(n)===t||String(flameIds[n]||'')===t)
+ return t&&huntNames.find(n=>huntKey(n)===t||String(lootFacts.get(n)?.id||flameIds[n]||'')===t)
 }
 let lootTerm=''
 const lootItems=[
@@ -1340,7 +1350,10 @@ function lootFind(s){
  const t=lootNorm(s)
  return lootItems.find(x=>lootNorm(x[0])===t)||lootItems.slice(0,9).find(x=>lootNorm(x[0]).replace('의','')===t)
 }
-function lootExact(s){return huntMatch(s)||lootFind(s)||roDB.Reward.some(x=>lootNorm(x.item)===lootNorm(s))}
+function dailyLootMatch(v,t){
+ return !!t&&lootFacts.get(v)?.drops.some(d=>[d.map,d.zone,d.name].some(x=>huntKey(x).includes(t)))
+}
+function lootExact(s){return LootFeed.rows.some(x=>dailyLootMatch(x.name,huntKey(s)))||huntMatch(s)||lootFind(s)||roDB.Reward.some(x=>lootNorm(x.item)===lootNorm(s))}
 // Multiple uses can coexist. Market entries are listings, never completed trades.
 const lootKinds=['상점판매','유저판매','보관추천','제작재료','퀘스트용','미확인']
 const lootCatalog=[...new Set([...huntNames,...lootItems.map(a=>a[0])])]
@@ -1353,14 +1366,15 @@ function lootTags(n){
  if(craftNames.has(n))tags.push('제작재료')
  if(questNames.has(n))tags.push('퀘스트용')
  if(h?.notes.length&&!craftNames.has(n)&&!questNames.has(n))tags.push('보관추천')
- if(!tags.length&&h?.notice)tags.push('상점판매')
+ for(const use of lootFacts.get(n)?.uses||[])if(use.tag!=='상점판매'&&!tags.includes(use.tag))tags.push(use.tag)
+ if(!tags.length&&!n.endsWith(' 카드')&&(h?.notice||lootFacts.get(n)?.uses.some(u=>u.tag==='상점판매')))tags.push('상점판매')
  return tags.length?tags:['미확인']
 }
 function lootPage(){
- return `<div class="lootPage"><section><small>바포메트 · 아이템 용도 검색</small>
- <h2>잡템 판별</h2><input id="loot-q" type="search" maxlength="100" aria-label="아이템 이름" placeholder="아이템명 • 사냥터 • 몬스터 • 1층 아이템 번호" autocomplete="off">
+ return `<div class="lootPage"><section><small>바포메트 · 아이템 용도 검색 · <span data-loot-date>${LootFeed.info()}</span></small>
+ <h2>잡템 판별</h2><input id="loot-q" type="search" maxlength="100" aria-label="아이템 이름" placeholder="아이템명 • 사냥터 • 몬스터 • 아이템 번호" autocomplete="off">
  <div id="loot-filters" role="group" aria-label="잡템 분류"></div>
- <small>여분만 판매하세요. 유저판매는 바포메트 노점 등록 이력이 있는 후보입니다. 제작재료에는 제련·인챈트도 포함됩니다.</small>
+ <small>여분만 판매하세요. 유저판매는 거래 후보이며 실제 판매 여부는 미확인입니다. 제작재료에는 제련·인챈트도 포함됩니다.</small>
  <div id="loot-chips"></div></section>
  <div id="loot-results" aria-live="polite"></div>
  <section><details><summary>여분 판매가 비교</summary>
@@ -1398,6 +1412,7 @@ function draw(){
  }
  const zone=huntZones.find(z=>norm(z)===norm(s))
  function dropMatch(v){
+  if(!zone&&dailyLootMatch(v,t))return true
   return Object.entries(huntItems[v]?.places||{}).some(([z,ids])=>{
    if(zone)return zone===z
    const alias=z==='용지락 1층'?' 무스펠헤임 mu_dun01 태초의 불꽃 1층':z==='용지락 2층'?' 무스펠헤임 mu_dun02 태초의 불꽃 2층':''
@@ -1435,6 +1450,7 @@ function draw(){
   put(p,'h2','사냥터별 잡템')
   put(p,'small','품목을 선택하면 보관 이유와 근거를 볼 수 있습니다. 여러 사냥터의 공통 드롭은 각 목록에 표시됩니다.')
   for(const z of huntZones)group(z,huntNames.filter(v=>huntItems[v].places[z]))
+  group('기타 확인 품목',huntNames.filter(v=>!Object.keys(huntItems[v].places).length))
   group('기존 퀘스트 재료',items.filter(a=>!huntNames.includes(a[0])).map(a=>a[0]))
   return
  }
@@ -1442,8 +1458,8 @@ function draw(){
   const matches=huntNames.filter(dropMatch)
   if(matches.length&&!rewards.some(a=>norm(a[0])===norm(n))){
     put(p,'h2',s)
-    if(matches.some(v=>huntItems[v].places['용지락 1층']))firstFloor()
-    else put(p,'small','공통 드롭 포함 · 바포메트 미실측 · 2026.12.22')
+    if(['용지락1층','나믄이','두들손','가락손','뚝딱손','mu_dun01'].includes(norm(s)))firstFloor()
+    else put(p,'small','공통 드롭 포함 · 바포메트 미실측')
     group('일반 드롭',matches.filter(v=>!v.endsWith(' 카드')))
     group('카드',matches.filter(v=>v.endsWith(' 카드')))
     group('이름에 포함', [...new Set([...huntNames,...items.map(a=>a[0]),...rewards.map(a=>a[0])])].filter(v=>!matches.includes(v)&&key(v).includes(t)))
@@ -1453,10 +1469,19 @@ function draw(){
  let hits=rewards.filter(a=>norm(a[0])===norm(n)),more=[...new Set([...items,...rewards,...huntNames.map(v=>[v])].map(a=>a[0]).filter(a=>a!==n&&t&&key(a).includes(t)))]
  const tags=lootTags(n)
  for(const tag of tags)put(p,'strong',tag).className=tag==='미확인'?'wait':''
- if(tags.includes('상점판매'))put(p,'p','공식 가격 조정 목록에 있는 수집품입니다. 다른 용도를 확인한 뒤 여분만 상점에 판매하세요.')
+ if(tags.includes('상점판매'))put(p,'p','다른 용도를 확인한 뒤 여분만 상점에 판매하세요.')
  if(tags.includes('유저판매'))put(p,'p','필요한 수량을 남기고 구매 노점 단가와 상점가를 비교하세요. 현재 수요와 거래 성사 여부는 미확인입니다.')
  if(tags.includes('미확인'))put(p,'p',hits.length?'보상 기록만으로 용도를 알 수 없어 판매를 보류하세요.':'판매 보류 · 제작이나 교환에 쓰일 수 있습니다.')
  put(p,'h2',n)
+ const fact=lootFacts.get(n)
+ if(fact){
+  put(p,'small','아이템 '+fact.id+' · 자료 반영 '+fact.date)
+  for(const u of fact.uses){put(p,'p',u.tag+' · '+u.note+' · '+u.status);url(p,'용도 근거 ↗',u.url)}
+  for(const d of fact.drops){
+   put(p,'p',d.zone+' ('+d.map+') · '+d.name+' · '+d.status)
+   url(p,'드롭 근거 ↗',d.url)
+  }
+ }
  if(Object.hasOwn(flameIds,n)){
   url(p,'아이템 번호 '+flameIds[n]+' ↗','https://ragnaplace.com/ko/kro/item/'+flameIds[n])
   put(p,'p','태초의 불꽃 1층 · mu_dun01 · 2026.12.24 드롭 목록 대조')
@@ -1468,7 +1493,7 @@ function draw(){
   for(const [msg,src] of h.notes){put(p,'p',msg);url(p,src.includes('gnjoy.com')?'공식 근거 ↗':'참고 자료 ↗',src)}
   if(h.area)put(p,'p','공식 획득처 · '+h.area)
   if(h.notice){put(p,'p','가격 조정 공지에 등재된 수집품입니다. 현재 시세와 추가 용도는 미확인입니다.');url(p,'가격 조정 공지 ↗',h.notice)}
-  if(tags.includes('유저판매')){put(p,'p','바포메트 노점 등록 사례가 있습니다. 실제 판매 빈도는 미확인입니다.');url(p,'거래 목록 ↗',h.market||'https://ro.gnjoy.com/itemDeal/dealSearch.asp?svrID=-1&itemFullName='+encodeURIComponent(n))}
+  if(h.market||userListings.has(n)){put(p,'p','바포메트 노점 등록 사례가 있습니다. 실제 판매 빈도는 미확인입니다.');url(p,'거래 목록 ↗',h.market||'https://ro.gnjoy.com/itemDeal/dealSearch.asp?svrID=-1&itemFullName='+encodeURIComponent(n))}
   for(const [zone,ids] of Object.entries(h.places)){
     if(!ids.length)continue
     put(p,'h3',zone.startsWith('용지락')?zone.replace('용지락','용지락 · 태초의 불꽃'):zone)

@@ -15,3 +15,13 @@
 디자인, 코드, Firebase 공개 설정, 이미지가 바뀌면 `node assets.cjs`로 sw.js를 생성하고 `node sync.test.cjs`, `node update.test.cjs`를 실행하세요. 설치 시 이전 캐시의 동일 파일을 재사용합니다. 배포 도중 파일 내용이 맞지 않으면 새 서비스 워커가 활성화되지 않습니다. 서버가 JS를 자동 변환하지 않도록 하세요. 앱 코드 업데이트는 새 버전 적용 버튼 또는 기존 탭 종료 후 반영됩니다.
 
 OCR은 첫 스크린샷 인식 시 인터넷이 필요합니다. 서비스 워커가 제어하는 환경에서는 인식 파일 두 개를 별도 저장합니다. OCR 엔진 교체 시 sw.js의 ocrCache 버전도 올리세요. 지도는 외부 연결이 필요합니다. WebP와 아이콘만 실행 이미지에 포함하고 원본 PNG는 저장소에서 보존합니다.
+
+## 잡템 판별 자료
+
+공략과 독립적으로 updates/loot/latest.json의 버전 목록을 확인합니다. 브라우저는 아직 받지 않은 해시별 변경 파일만 순차 적용하고 검증한 마지막 자료를 보관합니다. 현재 버전 전체를 담은 updates/loot/current.json은 발행 작업에만 사용합니다. 기본 loot.js의 기존 사냥터와 용도는 유지합니다. 보완 자료에서 기존 사실과 충돌하는 경우 자동으로 덮어쓰지 말고 재검토 대상으로 보고하세요.
+
+- loot-feed.js, loot-publish.cjs, delta.js와 updates/loot/current.json, updates/loot/latest.json을 같은 커밋에서 준비합니다. 기존 등록 내용 대조에는 loot.js도 참고합니다.
+- changes.json은 추가 또는 수정한 품목만 포함하는 배열입니다. 각 원소는 current.json과 동일한 구조의 완전한 품목입니다. 기존 보완 자료에 들어간 드롭 및 용도 중 계속 유효한 내용은 모두 포함합니다. 공식 아이템 번호가 확인된 경우에만 등록하고, 동일 ID 또는 동일 이름의 충돌을 확인합니다.
+- id는 숫자, name은 한국어 정식 명칭, date는 YYYYMMDD 문자열입니다. drops는 mob(숫자 문자열), name(몬스터), zone(사냥터), map(맵 코드), url, status가 있는 객체 배열입니다. uses는 tag, note, url, status가 있는 객체 배열입니다. 근거 URL은 HTTPS입니다. 미확인 용도는 uses를 빈 배열로 둡니다. 상점판매는 다른 쓰임이 확인되지 않은 잉여 수집품에만 적용합니다. 제작재료, 퀘스트용, 보관추천, 유저판매는 근거를 명시합니다. 노점 등록 이력은 거래 성사나 실시간 수요로 해석하지 않습니다.
+- node loot-publish.cjs changes.json YYYYMMDD 실행 후 No changes이면 발행하지 않습니다. 변경 시 updates/loot/current.json, updates/loot/latest.json, updates/loot/새해시.json 세 파일만 같은 커밋으로 반영합니다. 과거 해시 파일은 유지합니다. 충돌 시 새 기준으로 재검증합니다. 앱 전체를 다시 빌드할 필요가 없습니다.
+- node loot.test.cjs로 배포 도구 및 브라우저 갱신 로직을 모의 검사할 수 있습니다.

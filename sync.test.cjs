@@ -1,6 +1,6 @@
 // node sync.test.cjs — actual ROLog scripts, fake DOM & Firebase transport.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const files=['data','database','delta','seed','feed','ep171','library','install','loot','cloud','app','research','points','scan']
+const files=['data','database','delta','seed','loot-feed','feed','ep171','library','install','loot','cloud','app','research','points','scan']
 const source=files.map(name=>fs.readFileSync(name+'.js','utf8')+(name==='feed'?'\n//BOOT_HERE':'')).join('\n;\n')
 let record
 async function device(enabled=true){
@@ -21,7 +21,7 @@ async function device(enabled=true){
  const run=s=>vm.runInContext(s,context)
  const [early,late]=source.replace("import(cdn+n+'.js')",'Promise.resolve(globalThis.api)').split('//BOOT_HERE')
  run(early)
- await run('ROFeed.boot()')
+ await run('Promise.all([ROFeed.boot(),LootFeed.boot()])')
  run(late)
  run('Object.assign(points,ep171Points);migrateEP171(S);migrateRound14(S);save();go(6)')
  return {run,buttons,start:()=>run('ROCloud.start()'),receive:()=>receive(),login:u=>callback(u),
@@ -39,6 +39,14 @@ async function test(){
  const manifest=fs.readFileSync('sw.js','utf8')
  assert.doesNotMatch(manifest,/quest-library|mage\.png|divine-pride/)
  console.log('PASS dungeon commands and step text',lean('D.length'),'lazy maps, cache exclusions')
+ assert.equal(lean('lootCatalog.length'),118)
+ assert.equal(lean("huntMatch('1002681')"),'오래된 간식')
+ assert.equal(lean("huntNames.filter(n=>dailyLootMatch(n,'로기도기')).length"),4)
+ assert.equal(lean("huntNames.filter(n=>dailyLootMatch(n,'mu_fild03')).length"),4)
+ assert.equal(lean("huntNames.filter(n=>dailyLootMatch(n,'나믄이')).length"),4)
+ assert.equal(lean("lootTags('오래된 간식').join()"),'미확인')
+ assert.equal(lean("lootTags('로기도기 카드').join()"),'보관추천')
+ assert.equal(lean("lootTags('쉐도우데오콘').includes('제작재료')"),true)
  const questApp=await device(false)
  const qrun=questApp.run
  qrun("quest('Q0491');$('#noteform').elements.note.value='리드쉬 확인';$('#forward').onclick();$('#forward').onclick()")
