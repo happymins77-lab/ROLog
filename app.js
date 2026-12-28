@@ -1,7 +1,7 @@
 const $=x=>document.querySelector(x),main=$('main'),dlg=$('dialog'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key=location.protocol==='file:'?'rolog09':'rolog:'+new URL('./',location.href).pathname,now=()=>Date.now(),day=86400000,epoch=t=>Math.floor((t+5*3600000)/day)*day-5*3600000,fmt=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}),db=Object.fromEntries(D.map(d=>[d[9],d])),quests=Object.fromEntries(Q.map(q=>[q[0],q])),mk=(name,lv,job,ids=[])=>({name,lv,job,ids,custom:{},log:[],notes:{},budget:60}),daily='매일 04시'
 let S={i:0,dark:false,chars:[mk('모험가',1,'노비스')]},page=0,c,timer
 try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{$('#error').textContent='저장 공간에 접근할 수 없어요. 설정에서 백업하세요.'}}
+function save(){try{localStorage.setItem(key,JSON.stringify(S));ROCloud.changed()}catch{$('#error').textContent='저장 공간에 접근할 수 없어요. 설정에서 백업하세요.'}}
 const names=['🏠 홈','🧑 캐릭터','📋 오늘의 숙제','🏰 던전','📜 퀘스트','📊 기록','⚙ 설정','🎒 잡템 판별'],get=id=>db[id]||c.custom[id],last=id=>c.log.find(l=>l.id===id),period=id=>get(id)[4]
 function msg(s,pet=false){clearTimeout(timer);$('#toast').innerHTML=(pet?'<img src=crown.png>':'')+esc(s);timer=setTimeout(()=>$('#toast').innerHTML='',2000)}
 function go(i){if(i===0||i===2&&page===0){tab='전체';offset=0};page=i;dlg.close();render();scrollTo(0,0)}
@@ -129,9 +129,22 @@ function lookup(s){
 function quest(id,hint){let q=quests[id],e=E.find(x=>x[0]===q[1]),m=c.notes[id]||{};modal(q[3],`<p>${q[1]} · ${esc(e[1])} · ${q[2]} · ${id} ${esc(q[10])}</p><article id=directions aria-live=polite></article>${questExtras(id)}<form id=noteform><select name=st>${['진행중','중단','완료'].map(x=>'<option '+(x===m.status?'selected':'')+'>'+x+'</option>').join('')}</select><textarea name=note placeholder="다음 NPC, 좌표, 필요한 재료를 적어 둬.">${esc(m.note)}</textarea><button class=cta>진행 저장</button></form><details><summary>에피소드 시작 정보</summary><p>${esc(e.slice(2,6).filter(Boolean).join(' · ')||'미등록')}<br><small>현재 단계의 다음 NPC와 다를 수 있어요.</small></p></details>${link(q[11],'원문')}${db[q[9]]?'<button onclick="detail(\''+q[9]+'\')">연결 던전</button>':''}`);routePanel(id,hint);showPoints(id);if(q[2]!=='구자료'){let btn=document.createElement('button');btn.textContent='＋ 숙제로 등록';btn.onclick=()=>addTask(id);dlg.append(btn)}
  $('#noteform').onsubmit=ev=>{ev.preventDefault();delete c.notes[id];c.notes[id]={status:ev.target.st.value,step:Number(ev.target.dataset.step),note:ev.target.note.value};save();dlg.close();if(page===4)filter();else render();msg('진행 기록 저장 완료')}}
 function historyPage(){return '<section><h2>숙제 완료 기록</h2>'+ (c.log.map(l=>'<div class=row><b class=grow>'+esc(l.n)+'</b>'+fmt(l.t)+'</div>').join('')||'아직 완료한 숙제가 없어.')+'</section>'}
-function settings(){return `<section><h2>설정 · ROLog 0.10.11</h2><p>2026.12.27 · 14차 누적 DB · 바포메트 미실측</p>${installation()}<button class=cta onclick="openData()">통합 자료실 · 14차</button><p>퀘스트 ${Q.length}건 중 행동 안내 ${Q.filter(q=>questCoverage(q)==='행동 안내').length}건(부분 포함) · 인던 ${D.length}건 중 내부 공략 ${new Set(roDB.DungeonStep.map(x=>x.dungeon_id)).size}건</p><p><button onclick="manage()">숙제 관리</button><button onclick="go(2)">주기별 숙제</button></p><p>기록은 현재 기기의 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p><button class=cta onclick="backup()">전체 백업 저장</button><h3>백업 복원</h3><input type=file accept=".json" onchange="restore(this.files[0])"><p>일일 기준은 한국 시각 04시입니다. 예상 시간과 기본 숙제는 편집용 예시입니다. 꾸꾸 검색은 내장 DB에서 찾습니다.</p></section>`}
+function settings(){return `<section><h2>설정 · ROLog 0.10.11</h2><p>2026.12.27 · 14차 누적 DB · 바포메트 미실측</p>${installation()}<div id="cloudPanel"></div><button class=cta onclick="openData()">통합 자료실 · 14차</button><p>퀘스트 ${Q.length}건 중 행동 안내 ${Q.filter(q=>questCoverage(q)==='행동 안내').length}건(부분 포함) · 인던 ${D.length}건 중 내부 공략 ${new Set(roDB.DungeonStep.map(x=>x.dungeon_id)).size}건</p><p><button onclick="manage()">숙제 관리</button><button onclick="go(2)">주기별 숙제</button></p><p>클라우드 연결 전에는 이 브라우저에만 저장됩니다. 로그아웃 후에도 이 기기에 기록이 남습니다. 다른 기기로 옮기거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p><button class=cta onclick="backup()">전체 백업 저장</button><h3>백업 복원</h3><input type=file accept=".json" onchange="restore(this.files[0])"><p>일일 기준은 한국 시각 04시입니다. 예상 시간과 기본 숙제는 편집용 예시입니다. 꾸꾸 검색은 내장 DB에서 찾습니다.</p></section>`}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,removed:undefined})],{type:'application/json'}));a.download='ROLog-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-async function restore(f){if(!f)return;try{let a=JSON.parse(await f.text());if(!Array.isArray(a.chars)||!a.chars.every(x=>x.progress==null||typeof x.progress==='object'&&!Array.isArray(x.progress)&&Object.values(x.progress).every(v=>typeof v==='boolean'))||!a.chars.every(x=>[...(x.hidden||[]),...Object.keys(x.prefs||{})].every(k=>Object.hasOwn(db,k)||/^T\d+$/.test(k)&&Array.isArray(x.custom[k])&&options.includes(x.custom[k][4])))||!a.chars?.[a.i]||!a.chars.every(x=>Number.isInteger(x.lv)&&Number.isInteger(x.budget)&&Array.isArray(x.log)&&x.log.every(l=>Number.isFinite(l.t)&&(l.end==null||Number.isFinite(l.end)))&&Object.keys(x.notes).every(k=>Object.hasOwn(quests,k))&&x.ids.every(k=>Object.hasOwn(db,k)||/^T\d+$/.test(k)&&Array.isArray(x.custom[k])&&options.includes(x.custom[k][4]))&&Object.values(x.times||{}).every(Number.isInteger)))throw Error();delete a.removed;if(confirm('현재 전체 기록을 이 백업으로 교체할까?')){S=a;migrateEP171(S);migrateRound14(S);save();go(0)}}catch{msg('백업 형식을 확인해 줘')}}
+function readRecord(raw){
+ const a=JSON.parse(raw)
+ if(!Number.isInteger(a.i)||!a.chars?.every(x=>typeof x.name==='string'&&typeof x.job==='string'&&Array.isArray(x.ids)&&x.custom&&typeof x.custom==='object'))throw Error()
+ if(!Array.isArray(a.chars)||!a.chars.every(x=>x.progress==null||typeof x.progress==='object'&&!Array.isArray(x.progress)&&Object.values(x.progress).every(v=>typeof v==='boolean'))||!a.chars.every(x=>[...(x.hidden||[]),...Object.keys(x.prefs||{})].every(k=>Object.hasOwn(db,k)||/^T\d+$/.test(k)&&Array.isArray(x.custom[k])&&options.includes(x.custom[k][4])))||!a.chars?.[a.i]||!a.chars.every(x=>Number.isInteger(x.lv)&&Number.isInteger(x.budget)&&Array.isArray(x.log)&&x.log.every(l=>Number.isFinite(l.t)&&(l.end==null||Number.isFinite(l.end)))&&Object.keys(x.notes).every(k=>Object.hasOwn(quests,k))&&x.ids.every(k=>Object.hasOwn(db,k)||/^T\d+$/.test(k)&&Array.isArray(x.custom[k])&&options.includes(x.custom[k][4]))&&Object.values(x.times||{}).every(Number.isInteger)))throw Error();delete a.removed;
+ migrateEP171(a);migrateRound14(a)
+ return a
+}
+async function restore(f){
+ if(!f)return
+ try{
+  const a=readRecord(await f.text())
+  if(confirm('현재 전체 기록을 이 백업으로 교체할까? 연결된 클라우드에도 반영됩니다.')){S=a;save();go(0)}
+ }catch{msg('백업 형식을 확인해 줘')}
+}
 function art(x,y,w,h,cls=''){
  return `<svg aria-hidden="true" class="sprite ${cls}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"><image href="${S.dark?'night':'day'}.png" width="1585" height="992"/></svg>`
 }
@@ -139,7 +152,7 @@ function render(){
  c=S.chars[S.i];prepare()
  $('#hero').innerHTML=`<div class=skyline>${art(335,0,1250,120)}${art(991,119,594,73,'shore')}</div>
  <img src=logo.png alt=ROLog><div class=identity>${art(54,111,128,115,'avatar')}<strong>${esc(c.name)}</strong><b>Lv.${c.lv}</b>${art(508,146,45,42,'sigil')}<span>${esc(c.job)}</span><i></i>${art(762,146,55,42,'sigil')}<span>바포메트</span><em>▾</em><select id=profile aria-label="캐릭터 선택"></select></div><button id=theme aria-label="테마 전환"></button>`
- baseRender();updateStatus()
+ baseRender();updateStatus();ROCloud.paint()
  $('#profile').onchange=changeProfile
  $('#theme').onclick=()=>{S.dark=!S.dark;save();render()}
  $('#theme').innerHTML=S.dark?'☀︎ <b>☾</b>':'<b>☀︎</b> ☾'

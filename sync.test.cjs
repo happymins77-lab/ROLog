@@ -1,0 +1,56 @@
+// node sync.test.cjs — actual ROLog scripts, fake DOM & Firebase transport.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const files=['data','database','ep171','library','install','loot','cloud','app','research','points','scan']
+const source=files.map(name=>fs.readFileSync(name+'.js','utf8')).join('\n;\n')
+let record
+function device(enabled=true){
+ const events={},storage=new Map(),buttons={}
+ const element=()=>({style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
+ const nodes={},document={addEventListener(){},body:element(),getElementById:()=>nodes.cloud??=element(),createElement:element,
+ querySelector:s=>s.includes(':focus')?null:nodes[s]??=element(),querySelectorAll:()=>[]}
+ const snapshot=()=>({metadata:{},exists:()=>!!record,data:()=>record})
+ let receive,callback
+ const api={initializeApp(){},getFirestore(){},getAuth:()=>({currentUser:{uid:'a',email:'a@example.org'}}),
+  onAuthStateChanged(a,fn){callback=fn;fn(a.currentUser)},doc:(_,path,uid)=>uid,
+  onSnapshot(ref,opts,fn){receive=()=>fn(snapshot());receive();return ()=>{}},
+  runTransaction:async(_,fn)=>fn({get:async()=>snapshot(),set:(_,value)=>{record=value}})}
+ const context=vm.createContext({api,document,window:{ROLOG_FIREBASE:enabled?{apiKey:'test',projectId:'test',authDomain:'test',appId:'test'}:null},
+ location:new URL('https://test.invalid/ROLog/'),navigator:{},matchMedia:()=>({matches:false}),
+ localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+ URL,Blob,console,confirm:()=>true,setTimeout:fn=>events.tick=fn,clearTimeout(){},setInterval(){},scrollTo(){},addEventListener:(k,fn)=>events[k]=fn})
+ const run=s=>vm.runInContext(s,context)
+ run(source.replace("import(cdn+n+'.js')",'Promise.resolve(globalThis.api)'))
+ run('Object.assign(points,ep171Points);migrateEP171(S);migrateRound14(S);save();go(6)')
+ return {run,buttons,start:()=>run('ROCloud.start()'),receive:()=>receive(),login:u=>callback(u),
+  edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
+}
+async function test(){
+ const offline=device(false);await offline.start()
+ offline.edit('김잔영')
+ assert.equal(offline.run('readRecord(localStorage.getItem(key)).chars[0].name'),'김잔영')
+ assert.throws(()=>offline.run('readRecord("{}")'))
+ const a=device(),b=device()
+ await a.start();a.edit('김집착')
+ assert.equal(record,undefined)
+ await a.click('이 기기 기록 사용')
+ assert.equal(record.revision,1)
+ await b.start();await b.click('클라우드 기록 사용')
+ assert.equal(b.run('S.chars[0].name'),'김집착')
+ a.run("S.chars[0].notes.Q0311={step:2,status:'진행중'}; S.chars[0].log.push({id:'MD034',t:Date.now()})")
+ a.edit('김잔영');await a.flush();b.receive()
+ assert.equal(b.run("S.chars[0].notes.Q0311.step"),2)
+ assert.equal(b.run("S.chars[0].log[0].id"),'MD034')
+ assert.equal(b.run('S.chars[0].name'),'김잔영')
+ b.edit('오프라인');a.edit('PC');await a.flush()
+ await b.flush() // stale revision must never overwrite PC
+ assert.equal(record.revision,3)
+ b.receive();assert.equal(b.run('S.chars[0].name'),'오프라인')
+ await b.click('클라우드 기록 사용')
+ assert.equal(b.run('S.chars[0].name'),'PC')
+ assert.ok(b.buttons['교체 전 JSON 저장'])
+ b.login({uid:'b'});b.edit('다른 계정')
+ assert.ok(b.buttons['이 기기 기록 사용'])
+ assert.equal(record.revision,3)
+ console.log('PASS local, import, enrollment, live sync, stale write, conflict recovery, account switch')
+}
+test().catch(e=>{console.error(e.stack.slice(-800));process.exitCode=1})

@@ -8,7 +8,7 @@ function updateStatus(){
  document.querySelectorAll('[data-status]').forEach(el=>el.textContent=(navigator.onLine?'온라인':'오프라인')+' · '+networkStatus)
  document.querySelectorAll('[data-update]').forEach(el=>el.textContent=worker?.waiting?'새 버전 적용':'업데이트 확인')
 }
-function installHelp(){modal('홈 화면에 설치',`<p><b>iPhone · Safari</b><br>공유 메뉴에서 ‘홈 화면에 추가’를 누르고 ‘웹 앱으로 열기’가 보이면 켜세요.</p><p><b>Android · Chrome</b><br>오른쪽 위 ⋮ → 홈 화면에 추가 → 설치를 선택하세요.</p><p>설치한 앱에서 설정 → 백업 복원으로 이전 기록을 가져오세요. 기기 간 자동 동기화는 지원하지 않습니다.</p><small>HTTPS로 배포한 주소에서 열어야 합니다.</small>`)}
+function installHelp(){modal('홈 화면에 설치',`<p><b>iPhone · Safari</b><br>공유 메뉴에서 ‘홈 화면에 추가’를 누르고 ‘웹 앱으로 열기’가 보이면 켜세요.</p><p><b>Android · Chrome</b><br>오른쪽 위 ⋮ → 홈 화면에 추가 → 설치를 선택하세요.</p><p>설치한 앱에서 설정 → 백업 복원으로 이전 기록을 가져오세요. 클라우드가 설정된 경우 설정에서 Google 계정을 연결할 수 있습니다.</p><small>HTTPS로 배포한 주소에서 열어야 합니다.</small>`)}
 async function installApp(){
  if(!installEvent)return installHelp()
  const e=installEvent;installEvent=null
