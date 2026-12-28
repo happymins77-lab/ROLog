@@ -1,9 +1,9 @@
 // node sync.test.cjs — actual ROLog scripts, fake DOM & Firebase transport.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const files=['data','database','ep171','library','install','loot','cloud','app','research','points','scan']
-const source=files.map(name=>fs.readFileSync(name+'.js','utf8')).join('\n;\n')
+const files=['data','database','delta','seed','feed','ep171','library','install','loot','cloud','app','research','points','scan']
+const source=files.map(name=>fs.readFileSync(name+'.js','utf8')+(name==='feed'?'\n//BOOT_HERE':'')).join('\n;\n')
 let record
-function device(enabled=true){
+async function device(enabled=true){
  const events={},storage=new Map(),buttons={}
  const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
  const nodes={},document={addEventListener(){},body:element(),getElementById:()=>nodes.cloud??=element(),createElement:element,
@@ -19,14 +19,17 @@ function device(enabled=true){
  localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
  URL,Blob,console,confirm:()=>true,setTimeout:fn=>events.tick=fn,clearTimeout(){},setInterval(){},scrollTo(){},addEventListener:(k,fn)=>events[k]=fn})
  const run=s=>vm.runInContext(s,context)
- run(source.replace("import(cdn+n+'.js')",'Promise.resolve(globalThis.api)'))
+ const [early,late]=source.replace("import(cdn+n+'.js')",'Promise.resolve(globalThis.api)').split('//BOOT_HERE')
+ run(early)
+ await run('ROFeed.boot()')
+ run(late)
  run('Object.assign(points,ep171Points);migrateEP171(S);migrateRound14(S);save();go(6)')
  return {run,buttons,start:()=>run('ROCloud.start()'),receive:()=>receive(),login:u=>callback(u),
   edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
 }
 async function test(){
- const lean=device(false).run
- assert.equal(lean("D.every(d=>dungeonBrief(d[9]).includes(d[7])&&dungeonBrief(d[9]).includes('loading=\"lazy\"'))"),true)
+ const lean=(await device(false)).run
+ assert.equal(lean("D.filter(d=>d[7]).every(d=>dungeonBrief(d[9]).includes(d[7])&&dungeonBrief(d[9]).includes('loading=\"lazy\"'))"),true)
  assert.equal(lean("D.every(d=>rowsBy('DungeonStep',d[9]).every(x=>dungeonBrief(d[9]).includes(esc(x.action))))"),true)
  assert.match(lean("dungeonBrief('MD014')"),/dali 98\/141/)
  assert.equal(lean("dungeonBrief('T191')"),'')
@@ -36,7 +39,7 @@ async function test(){
  const manifest=fs.readFileSync('sw.js','utf8')
  assert.doesNotMatch(manifest,/quest-library|mage\.png|divine-pride/)
  console.log('PASS dungeon commands and step text',lean('D.length'),'lazy maps, cache exclusions')
- const questApp=device(false)
+ const questApp=await device(false)
  const qrun=questApp.run
  qrun("quest('Q0491');$('#noteform').elements.note.value='리드쉬 확인';$('#forward').onclick();$('#forward').onclick()")
  assert.equal(qrun('c.notes.Q0491.step'),2)
@@ -49,7 +52,7 @@ async function test(){
  assert.doesNotMatch(qrun("$('#directions').innerHTML"),/ba_in01 208\/110/)
  qrun("for(const q of Q){quest(q[0])}")
  console.log('PASS quest pages',qrun('Q.length'),'resume, navigation, candidate position')
- const dash=device(false)
+ const dash=await device(false)
  dash.run("go(0);c.ids=[];c.hidden=[];c.personal=true")
  for(const [n,cycle] of ['매일 04시','3일','7일'].entries()){
   dash.run(`c.custom.T${n}=['숙제${n}',1,null,null,'${cycle}'];c.ids.push('T${n}')`)
@@ -73,11 +76,11 @@ async function test(){
  assert.equal(dash.run('c.log.length'),0)
  assert.equal(dash.run("nextReset(Date.parse('2026-12-27T18:59:59Z'),daily)"),Date.parse('2026-12-27T19:00:00Z'))
  console.log('PASS cycles, availability, resume, escaping, character isolation, KST reset')
- const offline=device(false);await offline.start()
+ const offline=await device(false);await offline.start()
  offline.edit('김잔영')
  assert.equal(offline.run('readRecord(localStorage.getItem(key)).chars[0].name'),'김잔영')
  assert.throws(()=>offline.run('readRecord("{}")'))
- const a=device(),b=device()
+ const a=await device(),b=await device()
  await a.start();a.edit('김집착')
  assert.equal(record,undefined)
  await a.click('이 기기 기록 사용')

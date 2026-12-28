@@ -1,0 +1,7 @@
+const fs=require('node:fs'),crypto=require('node:crypto')
+const hash=x=>crypto.createHash('sha256').update(x).digest('hex')
+const paths=fs.readFileSync('Dockerfile','utf8').split('\n').find(l=>l.startsWith('COPY index.html ')).split(' ').slice(1,-1)
+const files=Object.fromEntries(paths.filter(p=>p!=='sw.js').map(p=>[p,hash(fs.readFileSync(p))]))
+const template=fs.readFileSync('sw.js','utf8').replace(/^const assets=.*$/m,'const assets='+JSON.stringify(files)).replace(/^const revision=.*$/m,"const revision=''")
+fs.writeFileSync('sw.js',template.replace("const revision=''","const revision='"+hash(template)+"'"))
+console.log('Offline assets',Object.keys(files).length,Object.keys(files).reduce((n,p)=>n+fs.statSync(p).size,0),'bytes')

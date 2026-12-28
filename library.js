@@ -9,7 +9,7 @@ for(const k of ['Research','NPC','Reward','DungeonStep','Starts','Legacy','Audit
 function originalGuide(id,table,field){
  const rows=round14DB[table].filter(x=>x[field]===id)
  if(!rows.length||JSON.stringify(rows)===JSON.stringify(rowsBy(table,id)))return ''
- return '<details class=guideBox><summary>14차 원본 안내 · 별도 경로 대조</summary><ol>'+rows.map(x=>'<li>'+esc(x.action)+' <small>'+esc(x.status)+' '+link(x.url,'출처')+'</small></li>').join('')+'</ol></details>'
+ return '<details class=guideBox><summary>누적본 안내 · 별도 경로 대조</summary><ol>'+rows.map(x=>'<li>'+esc(x.action)+' <small>'+esc(x.status)+' '+link(x.url,'출처')+'</small></li>').join('')+'</ol></details>'
 }
 function checkedRewards(id){
  const refs=rowsBy('RewardCheck',id);
@@ -33,7 +33,7 @@ function dungeonInfo(id){
 }
 const titles='인던 연결후보 검토사항 보상후보 아이템 전투정보 기존보상 NPC 조사단계 맵 위치분류 해외지점 기존안내 퀘스트 안내누락 반복주기 인던단계 보상대조 기존시작점 좌표비교 출처 근거확인'.split(' ')
 function openData(){
- modal('통합 자료실 · 14차 원본',`<p>2026.12.27 · 국내 공식·국내 공략·해외 참고 구분. 앱의 EP17.1 상세 경로 별도 유지 · 바포메트 미실측</p><div class=bar><select id=tableKey aria-label="자료 종류">${Object.keys(round14DB).map((k,i)=>'<option value="'+k+'">'+titles[i]+' ('+round14DB[k].length+')</option>').join('')}</select><input id=localQuery placeholder="이름·좌표·ID 검색"></div><div id=dataList></div><button id=loadRows>더 보기</button>`)
+ modal('통합 자료실 · 누적본',`<p>${ROFeed.date} · 국내 공식·국내 공략·해외 참고 구분. 앱의 EP17.1 상세 경로 별도 유지 · 바포메트 미실측</p><div class=bar><select id=tableKey aria-label="자료 종류">${Object.keys(round14DB).map((k,i)=>'<option value="'+k+'">'+titles[i]+' ('+round14DB[k].length+')</option>').join('')}</select><input id=localQuery placeholder="이름·좌표·ID 검색"></div><div id=dataList></div><button id=loadRows>더 보기</button>`)
  const box=$('#dataList'),more=$('#loadRows')
  let matches,n
  function next(){

@@ -1,7 +1,7 @@
 let installEvent,worker,networkStatus='오프라인 준비 중',restarting=false
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone
 function installation(){
- return `<div class=installBox><img width=54 height=54 src="app-180.png" alt=""><div><b>ROLog · ${standalone()?'앱 모드':'모바일 설치'}</b><br><small data-status></small></div>
+ return `<div class=installBox><img width=54 height=54 src="app-180.png" alt=""><div><b>ROLog · ${standalone()?'앱 모드':'모바일 설치'}</b><br><small data-status></small><br><small data-guide>${ROFeed.info()}</small></div>
  <div class=tools>${standalone()?'':'<button class=cta onclick="installApp()">홈 화면에 설치</button>'}<button onclick="updateApp()" data-update>업데이트 확인</button></div></div>`
 }
 function updateStatus(){
@@ -17,9 +17,10 @@ async function installApp(){
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 addEventListener('appinstalled',()=>{installEvent=null;msg('설치 완료')})
 async function updateApp(){
+ ROFeed.check()
  if(!worker)return installHelp()
  if(worker.waiting){restarting=true;worker.waiting.postMessage('apply');return}
- try{await worker.update();msg(worker.installing?'업데이트를 내려받고 있어요':worker.waiting?'새 버전을 적용하세요':'최신 버전입니다')}catch{msg('인터넷 연결을 확인하세요')}
+ try{await worker.update();msg(worker.installing?'업데이트를 내려받고 있어요':worker.waiting?'새 버전을 적용하세요':'앱 코드가 최신입니다')}catch{msg('인터넷 연결을 확인하세요')}
  updateStatus()
 }
 for(const e of ['online','offline'])addEventListener(e,updateStatus)

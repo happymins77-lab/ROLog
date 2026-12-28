@@ -3,7 +3,7 @@ let S={i:0,dark:false,chars:[mk('모험가',1,'노비스')]},page=0,c,timer
 try{S=JSON.parse(localStorage.getItem(key))||S}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(S));ROCloud.changed()}catch{$('#error').textContent='저장 공간에 접근할 수 없어요. 설정에서 백업하세요.'}}
 const names=['🏠 홈','🧑 캐릭터','📋 오늘의 숙제','🏰 던전','📜 퀘스트','📊 기록','⚙ 설정','🎒 잡템 판별'],get=id=>db[id]||c.custom[id],last=id=>c.log.find(l=>l.id===id),period=id=>get(id)[4]
-function msg(s,pet=false){clearTimeout(timer);$('#toast').innerHTML=(pet?'<img src=crown.png>':'')+esc(s);timer=setTimeout(()=>$('#toast').innerHTML='',2000)}
+function msg(s,pet=false){clearTimeout(timer);$('#toast').innerHTML=(pet?'<img src=crown.webp>':'')+esc(s);timer=setTimeout(()=>$('#toast').innerHTML='',2000)}
 function go(i){questView=null;if(i===0||i===2&&page!==2){tab='전체';offset=0};page=i;dlg.close();render();scrollTo(0,0)}
 function baseRender(){c=S.chars[S.i];document.body.className=S.dark?'dark':'';$('#theme').textContent=S.dark?'🌙 다크 ▾':'☀️ 라이트 ▾';$('#profile').innerHTML=S.chars.map((x,i)=>'<option value="'+i+'" '+(i==S.i?'selected':'')+'>'+esc(x.name)+'　Lv.'+x.lv+' · '+esc(x.job)+'　| 바포메트</option>').join('');$('#menu').innerHTML=[0,1,2,3,4,7,5,6].map(i=>'<button data-page="'+i+'" class="'+(i===page?'sel':'')+'" onclick="go('+i+')">'+names[i]+'</button>').join('');if(page===4&&questView)return showQuest();main.innerHTML=[home,chars,taskList,dungeons,questPage,historyPage,settings,lootPage][page]();if(page===7)mountLoot();if(page===3||page===4)filter()}
 const changeProfile=e=>{S.i=+e.target.value;save();go(0)}
@@ -18,13 +18,13 @@ function dungeonBrief(id){
  if(!d)return ''
  const steps=rowsBy('DungeonStep',id),reward=R.find(x=>x[0]===id),battle=B.find(x=>x[0]===id)
  return `<div class=dguide>
- <div class=dsteps><h3>던전 공략 · Lv.${esc(d[1])} 이상</h3>
+ <div class=dsteps><h3>던전 공략 · ${d[1]==null?'레벨 미확인':'Lv.'+esc(d[1])+' 이상'}</h3>
  <p><b>선행 조건</b> · ${esc(d[10])}</p>
  ${steps.length?'<ol>'+steps.map(x=>'<li>'+esc(x.action)+'<br><small>'+esc(x.status)+' '+link(x.url,'근거')+'</small></li>').join('')+'</ol>':'<p>내부 단계 미등록</p>'}
  <p>${esc(d[8])}</p>${link(d[14],'인벤')+link(d[15],'라그마야')}</div>
  <div class=dmap><h3>입장 위치 · ${esc(d[6])}</h3>
- <input class=wide aria-label="입장 이동 명령" readonly onclick="this.select()" value="${esc(d[7])}"><button class=wide onclick="copyNav(this)">이동 명령 복사</button>
- ${npcMap(d[7],d[6])}</div></div>
+ ${d[7]?`<input class=wide aria-label="입장 이동 명령"  readonly onclick="this.select()" value="${esc(d[7])}"><button class=wide onclick="copyNav(this)">이동 명령 복사</button>
+ ${npcMap(d[7],d[6])}`:'<p>입장 좌표 미확인</p><small>'+esc(rowsBy('Dungeon',id)[0]?.추가근거)+'</small>'}</div></div>
  <details class=drefs><summary>보상 · 전투 정보 · 주기 근거</summary>
  ${reward?'<h3>보상</h3>'+esc(reward.slice(3,7).concat(reward[8]).filter(v=>v&&v!=='—').join(' · ')):''}
  ${battle?'<h3>전투 정보</h3><p>'+esc(battle.slice(2,7).join(' · '))+'</p>':''}
@@ -32,7 +32,7 @@ function dungeonBrief(id){
 }
 async function copyNav(el){let a=el.previousElementSibling;a.select();try{await navigator.clipboard.writeText(a.value);el.textContent='복사 완료'}catch{el.textContent='선택된 내용을 복사하세요'}}
 function eligible(){
- return D.filter(d=>d[1]<=c.lv&&!(d[9]==='MD004'&&c.lv>60)&&!['제거 공지','반복 불가'].includes(d[4])).map(d=>d[9])
+ return D.filter(d=>d[1]!=null&&d[1]<=c.lv&&!(d[9]==='MD004'&&c.lv>60)&&!['제거 공지','반복 불가'].includes(d[4])).map(d=>d[9])
 }
 function prepare(){
  c.prefs??={};c.hidden??=[]
@@ -128,14 +128,14 @@ function edit(i,copy){
  }
 }
 function moreMenu(){modal('더보기','<div class=tools><button onclick="go(1)">캐릭터 관리</button><button onclick="go(5)">완료 기록</button><button onclick="go(6)">설정 · 백업</button></div>')}
-function catalog(h,opts){return `<section><h2>${h}</h2>${page===4?'<button class=cta onclick="scan()">스크린샷 분석</button><button onclick="episodes()">에피소드</button>':''}<div class=bar><input class=grow id=find placeholder="이름, NPC, 키워드" oninput="filter()"><select id=kind onchange="filter()">${opts.map(o=>'<option>'+o+'</option>').join('')}</select></div><p id=count></p><div class=list id=result></div></section>`}
+function catalog(h,opts){return `<section><h2>${h}</h2>${page===4?'<button class=cta onclick="scan()">스크린샷 분석</button><button onclick="episodes()">에피소드</button>':''}<div class=bar><input class=grow id=find placeholder="이름, NPC, 키워드" oninput="filter()"><select id=kind onchange="filter()">${opts.map(o=>'<option>'+esc(o)+'</option>').join('')}</select></div><p id=count></p><div class=list id=result></div></section>`}
 function dungeons(){return catalog('던전 · 보상 도감',['전체','내부 공략','레벨 충족','숙제 등록','매일 04시','3일','7일'])}
 function questPage(){return catalog('퀘스트 · 이어하기',['전체','행동 안내','공략 좌표','시작 위치','관련 글','단계 미등록','내 기록','진행중','중단','완료','메인','서브','일일','일일 후보','반복',...E.map(e=>e[0])])}
-const norm=v=>String(v).toLowerCase().replace(/\s/g,''),index=D.map((d,i)=>norm([...d,...R[i],...I.filter(x=>x[0]===d[9]).flat()].join(' ')))
+const norm=v=>String(v).toLowerCase().replace(/\s/g,''),index=D.map((d,i)=>norm([...d,...(R.find(x=>x[0]===d[9])||[]),...I.filter(x=>x[0]===d[9]).flat()].join(' ')))
 function matches(s){return [D.filter((d,i)=>index[i].includes(norm(s))||norm(moreText[d[9]]||'').includes(norm(s))),Q.filter(q=>norm(q.join(' ')+' '+(moreText[q[0]]||'')).includes(norm(s))).sort((a,b)=>Number(norm(b[3])===norm(s))-Number(norm(a[3])===norm(s)))]}
-function listing(ds,qs){return ds.map(d=>`<div class=row><button class="plain grow" onclick="detail('${d[9]}')">${c.ids.includes(d[9])?'★ ':''}${esc(d[0])}</button><small>Lv.${d[1]} · ${esc(d[4])}</small><span class=tag>${block(d[9])||'상세'}</span></div>`).join('')+qs.map(q=>`<div class=row><button class="plain grow" onclick="quest('${q[0]}')">${esc(q[3])} <small>${esc(q[10])}</small></button><small>${q[1]} · ${q[2]} · ${typeof questCoverage==='function'?questCoverage(q):q[0]}</small><b>${esc(c.notes[q[0]]?.status)}</b></div>`).join('')}
+function listing(ds,qs){return ds.map(d=>`<div class=row><button class="plain grow" onclick="detail('${d[9]}')">${c.ids.includes(d[9])?'★ ':''}${esc(d[0])}</button><small>${d[1]==null?'레벨 미확인':'Lv.'+d[1]} · ${esc(d[4])}</small><span class=tag>${block(d[9])||'상세'}</span></div>`).join('')+qs.map(q=>`<div class=row><button class="plain grow" onclick="quest('${q[0]}')">${esc(q[3])} <small>${esc(q[10])}</small></button><small>${esc(q[1])} · ${esc(q[2])} · ${typeof questCoverage==='function'?questCoverage(q):q[0]}</small><b>${esc(c.notes[q[0]]?.status)}</b></div>`).join('')}
 const ch2Rank=q=>Number(q[10]?.match(/CH2 메인 순서 후보 (\d+)/)?.[1]||999);
-function filter(){if(page===4&&questView)return;let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k);if(k==='CH2')qs.sort((a,b)=>ch2Rank(a)-ch2Rank(b)||a[0].localeCompare(b[0]))}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');$('#result').innerHTML=listing(ds,qs)}
+function filter(){if(page===4&&questView)return;let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]!=null&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k);if(k==='CH2')qs.sort((a,b)=>ch2Rank(a)-ch2Rank(b)||a[0].localeCompare(b[0]))}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');$('#result').innerHTML=listing(ds,qs)}
 function lookup(s){
  if(lootExact(s)){lootTerm=s;go(7);return}
  const a=matches(s)
@@ -184,7 +184,7 @@ function saveQuest(id){
  save();msg('진행 기록 저장 완료')
 }
 function historyPage(){return '<section><h2>숙제 완료 기록</h2>'+ (c.log.map(l=>'<div class=row><b class=grow>'+esc(l.n)+'</b>'+fmt(l.t)+'</div>').join('')||'아직 완료한 숙제가 없어.')+'</section>'}
-function settings(){return `<section><h2>설정 · ROLog 2.0 미리보기</h2><p>2026.12.27 · 14차 누적 DB · 바포메트 미실측</p>${installation()}<div id="cloudPanel"></div><button class=cta onclick="openData()">통합 자료실 · 14차</button><p>퀘스트 ${Q.length}건 중 행동 안내 ${Q.filter(q=>questCoverage(q)==='행동 안내').length}건(부분 포함) · 인던 ${D.length}건 중 내부 공략 ${new Set(roDB.DungeonStep.map(x=>x.dungeon_id)).size}건</p><p><button onclick="manage()">숙제 관리</button><button onclick="go(2)">주기별 숙제</button></p><p>클라우드 연결 전에는 이 브라우저에만 저장됩니다. 로그아웃 후에도 이 기기에 기록이 남습니다. 다른 기기로 옮기거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p><button class=cta onclick="backup()">전체 백업 저장</button><h3>백업 복원</h3><input type=file accept=".json" onchange="restore(this.files[0])"><p>일일 기준은 한국 시각 04시입니다. 예상 시간과 기본 숙제는 편집용 예시입니다. 꾸꾸 검색은 내장 DB에서 찾습니다.</p></section>`}
+function settings(){return `<section><h2>설정 · ROLog 2.0 미리보기</h2><p>${ROFeed.date} · 누적 DB · 바포메트 미실측</p>${installation()}<div id="cloudPanel"></div><button class=cta onclick="openData()">통합 자료실</button><p>퀘스트 ${Q.length}건 중 행동 안내 ${Q.filter(q=>questCoverage(q)==='행동 안내').length}건(부분 포함) · 인던 ${D.length}건 중 내부 공략 ${new Set(roDB.DungeonStep.map(x=>x.dungeon_id)).size}건</p><p><button onclick="manage()">숙제 관리</button><button onclick="go(2)">주기별 숙제</button></p><p>클라우드 연결 전에는 이 브라우저에만 저장됩니다. 로그아웃 후에도 이 기기에 기록이 남습니다. 다른 기기로 옮기거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p><button class=cta onclick="backup()">전체 백업 저장</button><h3>백업 복원</h3><input type=file accept=".json" onchange="restore(this.files[0])"><p>일일 기준은 한국 시각 04시입니다. 예상 시간과 기본 숙제는 편집용 예시입니다. 꾸꾸 검색은 내장 DB에서 찾습니다.</p></section>`}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,removed:undefined})],{type:'application/json'}));a.download='ROLog-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function readRecord(raw){
  const a=JSON.parse(raw)
@@ -201,12 +201,12 @@ async function restore(f){
  }catch{msg('백업 형식을 확인해 줘')}
 }
 function art(x,y,w,h,cls=''){
- return `<svg aria-hidden="true" class="sprite ${cls}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"><image href="${S.dark?'night':'day'}.png" width="1585" height="992"/></svg>`
+ return `<svg aria-hidden="true" class="sprite ${cls}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"><image href="${S.dark?'night':'day'}.webp" width="1585" height="992"/></svg>`
 }
 function render(){
  c=S.chars[S.i];prepare()
  $('#hero').innerHTML=`<div class=skyline>${art(335,0,1250,120)}${art(991,119,594,73,'shore')}</div>
- <img src=logo.png alt=ROLog><div class=identity>${art(54,111,128,115,'avatar')}<strong>${esc(c.name)}</strong><b>Lv.${c.lv}</b>${art(508,146,45,42,'sigil')}<span>${esc(c.job)}</span><i></i>${art(762,146,55,42,'sigil')}<span>바포메트</span><em>▾</em><select id=profile aria-label="캐릭터 선택"></select></div><button id=theme aria-label="테마 전환"></button>`
+ <img src=logo.webp alt=ROLog><div class=identity>${art(54,111,128,115,'avatar')}<strong>${esc(c.name)}</strong><b>Lv.${c.lv}</b>${art(508,146,45,42,'sigil')}<span>${esc(c.job)}</span><i></i>${art(762,146,55,42,'sigil')}<span>바포메트</span><em>▾</em><select id=profile aria-label="캐릭터 선택"></select></div><button id=theme aria-label="테마 전환"></button>`
  baseRender();updateStatus();ROCloud.paint()
  $('#profile').onchange=changeProfile
  $('#theme').onclick=()=>{S.dark=!S.dark;save();if(questView){document.body.className=S.dark?'dark':'';$('#theme').innerHTML=S.dark?'☀︎ <b>☾</b>':'<b>☀︎</b> ☾'}else render()}
@@ -358,7 +358,7 @@ function episodes(i=S.i,start='main'){
  $('#saveEp').onclick=()=>{x.progress=draft;refresh();msg('선행 조건을 다시 계산했어요')}
  draw()
 }
-function block(id){let d=get(id);return d[4]==='제거 공지'?'제거 공지':id==='MD004'&&c.lv>60?'상한 확인':d[1]>c.lv?'Lv.'+d[1]:until(id)>now()?'완료':locked(id)?'🔒 선행 확인':!openDay(rule(id),now())?'요일 제한':''}
+function block(id){let d=get(id);return d[4]==='제거 공지'?'제거 공지':id==='MD004'&&c.lv>60?'상한 확인':d[1]==null?'레벨 미확인':d[1]>c.lv?'Lv.'+d[1]:until(id)>now()?'완료':locked(id)?'🔒 선행 확인':!openDay(rule(id),now())?'요일 제한':''}
 function record(id,t,end){c.log.unshift({id,t,n:get(id)[0],end});c.log.sort((a,b)=>b.t-a.t)}
 function remain(t){let m=Math.ceil((t-now())/60000);return t===Infinity?'완료':m>=1440?Math.floor(m/1440)+'일 '+Math.floor(m%1440/60)+'시간':m>=60?Math.floor(m/60)+'시간 '+m%60+'분':m+'분'}
 function matchesTab(id,g){return g==='전체'||(g==='가능'&&!block(id))||(g==='추천'&&!!pickFor(id))||(g==='즐겨찾기'?pref(id).star:group(id)===g)}
@@ -446,7 +446,7 @@ function prereq(id){
 function detail(id){
  let d=get(id),p=rule(id),t=until(id),a=pref(id),q=Object.hasOwn(quests,a.qid)?quests[a.qid]:null,x=last(id)
  if(d[4]==='제거 공지')return modal(d[0],'제거 공지 · 숙제 제외')
- let direct=c.ids.includes(id),can=d[1]<=c.lv&&!(id==='MD004'&&c.lv>60)
+ let direct=c.ids.includes(id),can=d[1]!=null&&d[1]<=c.lv&&!(id==='MD004'&&c.lv>60)
  let date=new Date((x?.t||now())+32400000).toISOString().slice(0,16)
  modal(d[0],`<p>${esc(a.type||'던전')} · ${esc(p)} · ${block(id).startsWith('🔒')?loot('lock')+'선행 확인':block(id)||'대기 없음'} ${t>now()&&isFinite(t)?'<br>다음 표시 '+fmt(t):''}</p>
  ${dungeonBrief(id)}${pickFor(id)?`<p>${loot(pickFor(id)[3])} <strong>${pickFor(id)[0]}</strong> · ${pickFor(id)[1]} <a target="_blank" rel="noopener noreferrer" href="https://www.inven.co.kr/board/ro/1951/${pickFor(id)[2]}">인벤 공략 ↗</a></p>`:''}

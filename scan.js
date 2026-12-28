@@ -32,7 +32,7 @@ function candidates(text){
 }
 function showMatches(){
  let text=$('#ocrtext').value.trim(),list=candidates(text).filter(x=>!$('#ocrtext').dataset.auto||(x.exact?cleanOCR(x.q[3]).length>=3||cleanOCR(text)===cleanOCR(x.q[3]):x.score>=48&&/[가-힣]{3}/.test(cleanOCR(text)))),out=$('#possibles')
- out.innerHTML=!text?'':!list.length?'<p>일치하는 항목을 찾지 못했어. 제목만 남겨 보거나 오타를 고쳐 줘.</p><button onclick="go(4)">전체 퀘스트 찾기</button>':'<b>후보 '+list.length+'개 · 퀘스트 제목을 확인해 줘</b>'+list.map(({q,exact,hint,hits},i)=>`<article><small>${esc(q[1])} · ${q[2]} · ${esc(q[10]||q[0])} · ${exact?'제목 일치':'부분 일치'}</small><h3>${esc(q[3])}</h3>${hits.length===1?'<small>인식 단서 · '+esc(hits[0][0])+'</small>':''}<p>${esc(hint||(q[0]==='Q0160'?'밴 · 아엘로 대화 여부로 다음 위치 확인':c.notes[q[0]]?.note||((routes[q[0]]||rowsBy('Research',q[0]).length)?'진행 단서를 선택해 다음 행동을 확인해.':q[9]?'연결 던전 입구 확인 가능':starts[q[0]]?'시작 NPC 확인 가능':''))||(guides[q[0]]?'여러 단계가 있어. 설명의 NPC 이름을 확인해 줘.':'단계별 안내 미등록 · 검색과 메모 가능'))}</p><div class=bar><button class=cta data-choice="${i}">${guides[q[0]]||routes[q[0]]||rowsBy('Research',q[0]).length||q[0]==='Q0160'?'다음 행동 보기':q[9]||starts[q[0]]?'시작 위치 보기':'자료 및 메모'}</button>${link(q[11],'원문 보기')}</div></article>`).join('')
+ out.innerHTML=!text?'':!list.length?'<p>일치하는 항목을 찾지 못했어. 제목만 남겨 보거나 오타를 고쳐 줘.</p><button onclick="go(4)">전체 퀘스트 찾기</button>':'<b>후보 '+list.length+'개 · 퀘스트 제목을 확인해 줘</b>'+list.map(({q,exact,hint,hits},i)=>`<article><small>${esc(q[1])} · ${esc(q[2])} · ${esc(q[10]||q[0])} · ${exact?'제목 일치':'부분 일치'}</small><h3>${esc(q[3])}</h3>${hits.length===1?'<small>인식 단서 · '+esc(hits[0][0])+'</small>':''}<p>${esc(hint||(q[0]==='Q0160'?'밴 · 아엘로 대화 여부로 다음 위치 확인':c.notes[q[0]]?.note||((routes[q[0]]||rowsBy('Research',q[0]).length)?'진행 단서를 선택해 다음 행동을 확인해.':q[9]?'연결 던전 입구 확인 가능':starts[q[0]]?'시작 NPC 확인 가능':''))||(guides[q[0]]?'여러 단계가 있어. 설명의 NPC 이름을 확인해 줘.':'단계별 안내 미등록 · 검색과 메모 가능'))}</p><div class=bar><button class=cta data-choice="${i}">${guides[q[0]]||routes[q[0]]||rowsBy('Research',q[0]).length||q[0]==='Q0160'?'다음 행동 보기':q[9]||starts[q[0]]?'시작 위치 보기':'자료 및 메모'}</button>${link(q[11],'원문 보기')}</div></article>`).join('')
  out.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
  let {q,hint}=list[+b.dataset.choice],id=q[0]
  stopScan();quest(id,hint)
@@ -56,7 +56,7 @@ function stopScan(){
 }
 function scan(){
  stopScan()
- modal('스크린샷 분석',`<div id=scanbox><div class=bar><img src=detective.png width=66 alt=""><div class=grow><b>${esc(c.name)} · 퀘스트 이어하기</b><br>제목과 설명이 보이게 퀘스트창만 캡처해 줘.</div></div>
+ modal('스크린샷 분석',`<div id=scanbox><div class=bar><img src=detective.webp width=66 alt=""><div class=grow><b>${esc(c.name)} · 퀘스트 이어하기</b><br>제목과 설명이 보이게 퀘스트창만 캡처해 줘.</div></div>
  <div id=dropzone><label>이미지 선택<input id=shot type=file accept="image/*"></label><small>Ctrl + V 붙여넣기 · 끌어놓기</small></div>
  <small>기기 안에서 한글을 읽어요. 사진은 전송하거나 저장하지 않아요.</small>
  <div id=cropbox hidden><small>제목과 설명 부분을 드래그한 뒤 다시 읽어 줘.</small><canvas style="display:block;width:100%;touch-action:none;cursor:crosshair" id=preview></canvas><button id=recrop disabled>선택 영역 다시 읽기</button></div><div id=reading role=status></div><textarea id=ocrtext maxlength=2500 placeholder="인식 결과를 고치거나 퀘스트 이름과 설명을 직접 입력하세요."></textarea>
@@ -104,7 +104,7 @@ async function readQuest(file,cropped=false){
  let dark=sum*4/v.length<132
  for(let i=0;i<v.length;i+=4)v[i]=v[i+1]=v[i+2]=((dark?255-v[i]:v[i])-128)*1.45+128
  ctx.putImageData(pixels,0,0)
- info.textContent='한글 인식기 준비 중…'
+ info.textContent='한글 인식기 준비 중 · 첫 사용 시 약 10MB 다운로드'
  let fail;let limit=new Promise((_,reject)=>{fail=reject;timeout=setTimeout(()=>reject(Error('timeout')),80000)})
  await Promise.race([loadOCR(),limit]);if(!live())return
  blobURL=URL.createObjectURL(new Blob([window.ocrSource],{type:'text/javascript'}))

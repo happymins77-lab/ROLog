@@ -7,7 +7,7 @@
 1. 이 브랜치를 열고 기존 GitHub Pages 주소를 유지하세요. 개인 계정의 무료 Starter Tier 자격과 잔여 한도를 확인하세요. 결제 계정 연결 없이 별도 Cloud Run 시험 앱을 만듭니다. Dockerfile은 nginx로 PWA를 제공하고 PORT 환경 변수를 사용합니다.
 2. 같은 프로젝트의 Firebase 웹 앱, Google 로그인 및 기본 Firestore 데이터베이스를 준비합니다. 로그인 허용 도메인에 시험 호스트를 추가합니다. 서버가 로그인이나 기록을 중계하지 않으며 웹 앱이 Firebase에 직접 연결합니다.
 3. firestore.rules를 검토하여 적용합니다. 기존 프로젝트라면 다른 앱의 규칙을 보존하며 병합하고 포괄적 허용 규칙이 rologProfiles에 적용되지 않는지 확인합니다. 배포 전에 비로그인, 타 UID 접근, 오래된 버전 쓰기, 목록 조회가 거부되는지 검사합니다.
-4. cloud-config.js의 null을 해당 Firebase 웹 앱의 공개 설정 객체로 바꿉니다. apiKey, authDomain, projectId, appId가 필요합니다. 서비스 계정 키, OAuth 비밀키, 개인 JSON 백업을 저장소나 이미지에 넣지 마세요. sw.js의 version 끝 번호를 올려 다시 빌드합니다.
+4. cloud-config.js의 null을 해당 Firebase 웹 앱의 공개 설정 객체로 바꿉니다. apiKey, authDomain, projectId, appId가 필요합니다. 서비스 계정 키, OAuth 비밀키, 개인 JSON 백업을 저장소나 이미지에 넣지 마세요. node assets.cjs를 실행하고 다시 빌드합니다.
 5. 로컬에서 node sync.test.cjs를 실행합니다. 실제 로그인 팝업과 서버 권한은 별도 검증합니다. 시험 주소에서 PC와 모바일 브라우저로 아래 순서를 확인합니다. 휴대폰 앱에서 팝업이 제한되면 같은 주소를 일반 브라우저에서 열어 확인합니다.
 
 ## 처음 기록을 옮길 때
@@ -22,7 +22,7 @@
 
 - rologProfiles/{uid}에 버전 번호와 JSON 한 벌을 저장합니다. 테마와 선택한 캐릭터도 포함하며 삭제 복구용 removed는 제외합니다. 800,000바이트를 넘으면 자동 업로드를 중지합니다. 별도의 서버 백업 이력은 없습니다.
 - 기기 저장 후 650ms 뒤 트랜잭션으로 버전을 비교합니다. 앱이 닫혀 있을 때는 전송하지 않습니다. 다시 온라인에서 실행하면 마지막으로 확인한 기록과 비교합니다. 처음 열 때 Firebase CDN에 접근하지 못하면 기기 저장을 계속합니다. 설정에서 다시 확인하거나 새로고침하세요.
-- 공략 조사 자동 배포, AI 분석 API, 신규 사용자 관리 기능은 포함하지 않습니다. Cloud Run 앱 주소의 정적 자료는 공개될 수 있습니다. 개인정보는 Firestore 규칙으로 분리합니다.
-- 중단 시 양쪽 JSON을 보관하고 로그아웃한 다음 원래 주소에서 필요한 JSON을 복원합니다. 배포에서 동기화를 끌 때는 cloud-config.js를 null 설정으로 되돌리고 캐시 버전을 올립니다.
+- 공략 자료 자동 반영은 UPDATES.md를 참고하세요. AI 분석 API와 신규 사용자 관리 기능은 포함하지 않습니다. Cloud Run 앱 주소의 정적 자료는 공개될 수 있습니다. 개인정보는 Firestore 규칙으로 분리합니다.
+- 중단 시 양쪽 JSON을 보관하고 로그아웃한 다음 원래 주소에서 필요한 JSON을 복원합니다. 배포에서 동기화를 끌 때는 cloud-config.js를 null 설정으로 되돌리고 node assets.cjs를 실행합니다.
 
 [Antigravity Apps](https://antigravity.google/docs/apps/) · [Firebase 웹 SDK](https://firebase.google.com/docs/web/alt-setup) · [Firestore 트랜잭션](https://firebase.google.com/docs/firestore/manage-data/transactions)
