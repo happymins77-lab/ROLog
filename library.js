@@ -23,13 +23,12 @@ function questExtras(id){
  rowsBy('Links',id).map(x=>`<p class=sourceNote>인던 연결 · ${esc(x.판정)} ${link(x.출처,'근거')}</p>`).join('')
 }
 function dungeonInfo(id){
- const steps=rowsBy('DungeonStep',id),items=rowsBy('Reward',id),refs=rowsBy('RewardCheck',id)
+ const items=rowsBy('Reward',id),refs=rowsBy('RewardCheck',id)
  let notes=rowsBy('Issues',id).map(x=>x.detail)
  const d=rowsBy('Dungeon',id)[0]
  if(!d)return ''
  if(d.추가근거)notes.push(d.추가근거)
  return originalGuide(id,'DungeonStep','dungeon_id')+rowsBy('Cycles',id).map(x=>'<p class=sourceNote>'+esc(x.cycle+' · '+x.detail+' · '+x.status)+' '+link(x.url,'근거')+'</p>').join('')+(notes.length?'<div class=sourceNote>'+notes.map(esc).join('<br>')+' '+link(d.추가출처,'근거')+'</div>':'')+
- (steps.length?`<section class=guideBox><strong>인던 내부 공략 · ${steps.length}단계</strong><ol>${steps.map(x=>'<li>'+esc(x.action)+'<br><small>'+esc(x.status)+' '+link(x.url,'단계 근거')+'</small></li>').join('')}</ol><small>${esc(steps[0].status)} · ${[...new Set(steps.map(x=>x.url))].map(u=>link(u,'공략 출처')).join(' ')}</small></section>`:'')+
  checkedRewards(id)+(items.length?`<details class=guideBox><summary>아이템 보상 후보 · ${items.length}건</summary><small>드롭 후보와 퀘스트 보상을 구분해 확인하세요.</small>${items.map(x=>'<p><b>'+esc(x.item)+'</b><br>'+[x,...refs.filter(y=>y.item===x.item&&y.url!==x.url)].map(y=>esc(y.condition)+' · '+esc(y.status)+' '+link(y.url,'자료')).join('<br>')+'</p>').join('')}</details>`:'')
 }
 const titles='인던 연결후보 검토사항 보상후보 아이템 전투정보 기존보상 NPC 조사단계 맵 위치분류 해외지점 기존안내 퀘스트 안내누락 반복주기 인던단계 보상대조 기존시작점 좌표비교 출처 근거확인'.split(' ')

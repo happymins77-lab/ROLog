@@ -25,6 +25,17 @@ function device(enabled=true){
   edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
 }
 async function test(){
+ const lean=device(false).run
+ assert.equal(lean("D.every(d=>dungeonBrief(d[9]).includes(d[7])&&dungeonBrief(d[9]).includes('loading=\"lazy\"'))"),true)
+ assert.equal(lean("D.every(d=>rowsBy('DungeonStep',d[9]).every(x=>dungeonBrief(d[9]).includes(esc(x.action))))"),true)
+ assert.match(lean("dungeonBrief('MD014')"),/dali 98\/141/)
+ assert.equal(lean("dungeonBrief('T191')"),'')
+ lean("quest('Q0491')")
+ assert.match(lean("$('#directions').innerHTML"),/다음 단계/)
+ assert.doesNotMatch(lean("$('#directions').innerHTML"),/quest-library/)
+ const manifest=fs.readFileSync('sw.js','utf8')
+ assert.doesNotMatch(manifest,/quest-library|mage\.png|divine-pride/)
+ console.log('PASS dungeon commands and step text',lean('D.length'),'lazy maps, cache exclusions')
  const questApp=device(false)
  const qrun=questApp.run
  qrun("quest('Q0491');$('#noteform').elements.note.value='리드쉬 확인';$('#forward').onclick();$('#forward').onclick()")

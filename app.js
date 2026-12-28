@@ -13,7 +13,23 @@ const icons={MD034:'💗',MD002:'💀',MD028:'💎',MD057:'🚀',MD016:'📕',MD
 function route(){let left=c.budget,r=[];for(let id of c.ids.filter(x=>!block(x)&&(!hold.has(x)||pref(x).p)).sort((x,y)=>Number(!!pickFor(y))-Number(!!pickFor(x))||mins(x)-mins(y)))if(mins(id)<=left){r.push(id);left-=mins(id)}return r}
 function course(){let r=route();modal('오늘의 추천 코스',`<form onsubmit="event.preventDefault();c.budget=+this.b.value;save();render();course()"><div class=bar>가능 시간 <input name=b style="width:90px" type=number required min=1 max=1440 value=${c.budget}>분 <button>재계산</button></div></form><p>추천 숙제부터 담고, 같은 그룹에서는 예상 시간이 짧은 순으로 골랐어. 주기 확인이 필요한 인던은 직접 주기를 설정하기 전까지 제외해. 선행 조건은 던전에서 확인해 줘.</p>`+r.map(i=>`<button class=wide onclick="detail('${i}')">${pickFor(i)?loot(pickFor(i)[3]):""} ${esc(get(i)[0])} · ${mins(i)}분</button>`).join('')+(r.length?'':'시간에 맞는 숙제가 없어.'))}
 const link=(v,n)=>/^https?:/.test(v)?'<a target=_blank rel=noopener href="'+esc(v)+'">'+n+' ↗</a> ':''
-function guide(id){let d=get(id),r=R.find(x=>x[0]===id),b=B.find(x=>x[0]===id),p=d[4],t=until(id);modal(d[0],(r?`<h3>입장 · ${esc(d[6])}</h3><p>${esc(d[10])}</p><p>${esc(d[8])}</p><input class=wide readonly onclick="this.select()" value="${esc(d[7])}"><button onclick="copyNav(this)">이동 명령 복사</button>${npcMap(d[7],d[6])}<h3>보상</h3>${esc(r.slice(3,7).concat(r[8]).filter(v=>v&&v!=='—').join(' · '))}${dungeonInfo(id)}<h3>전투 정보</h3><p>${esc(b.slice(2,7).join(' · '))}</p>${link(d[14], '인벤')+link(d[15],'라그마야')}` :''))}
+function dungeonBrief(id){
+ const d=db[id]
+ if(!d)return ''
+ const steps=rowsBy('DungeonStep',id),reward=R.find(x=>x[0]===id),battle=B.find(x=>x[0]===id)
+ return `<div class=dguide>
+ <div class=dsteps><h3>던전 공략 · Lv.${esc(d[1])} 이상</h3>
+ <p><b>선행 조건</b> · ${esc(d[10])}</p>
+ ${steps.length?'<ol>'+steps.map(x=>'<li>'+esc(x.action)+'<br><small>'+esc(x.status)+' '+link(x.url,'근거')+'</small></li>').join('')+'</ol>':'<p>내부 단계 미등록</p>'}
+ <p>${esc(d[8])}</p>${link(d[14],'인벤')+link(d[15],'라그마야')}</div>
+ <div class=dmap><h3>입장 위치 · ${esc(d[6])}</h3>
+ <input class=wide aria-label="입장 이동 명령" readonly onclick="this.select()" value="${esc(d[7])}"><button class=wide onclick="copyNav(this)">이동 명령 복사</button>
+ ${npcMap(d[7],d[6])}</div></div>
+ <details class=drefs><summary>보상 · 전투 정보 · 주기 근거</summary>
+ ${reward?'<h3>보상</h3>'+esc(reward.slice(3,7).concat(reward[8]).filter(v=>v&&v!=='—').join(' · ')):''}
+ ${battle?'<h3>전투 정보</h3><p>'+esc(battle.slice(2,7).join(' · '))+'</p>':''}
+ ${dungeonInfo(id)}</details>`
+}
 async function copyNav(el){let a=el.previousElementSibling;a.select();try{await navigator.clipboard.writeText(a.value);el.textContent='복사 완료'}catch{el.textContent='선택된 내용을 복사하세요'}}
 function eligible(){
  return D.filter(d=>d[1]<=c.lv&&!(d[9]==='MD004'&&c.lv>60)&&!['제거 공지','반복 불가'].includes(d[4])).map(d=>d[9])
@@ -145,7 +161,7 @@ function showQuest(){
  <h1>${esc(q[3])} <small id=qstatus>${esc(m.status||'시작 전')}</small></h1></div>
  <div class=tools><button onclick="scan()">📷 스크린샷 분석</button><button onclick="questList()">목록으로</button></div></div>
  <div id=directions></div>
- <form id=noteform><img src="mage.png" alt="마법사 꾸꾸"><b>진행 메모</b>
+ <form id=noteform><b>진행 메모</b>
  <select name=st aria-label="진행 상태">${['진행중','중단','완료'].map(x=>'<option '+(x===m.status?'selected':'')+'>'+x+'</option>').join('')}</select>
  <textarea rows=2 name=note aria-label="진행 메모" placeholder="다음 NPC, 좌표, 필요한 재료를 적어 두세요">${esc(m.note)}</textarea>
  <button class=cta>진행 저장</button></form>
@@ -433,7 +449,7 @@ function detail(id){
  let direct=c.ids.includes(id),can=d[1]<=c.lv&&!(id==='MD004'&&c.lv>60)
  let date=new Date((x?.t||now())+32400000).toISOString().slice(0,16)
  modal(d[0],`<p>${esc(a.type||'던전')} · ${esc(p)} · ${block(id).startsWith('🔒')?loot('lock')+'선행 확인':block(id)||'대기 없음'} ${t>now()&&isFinite(t)?'<br>다음 표시 '+fmt(t):''}</p>
- ${dungeonInfo(id)}${pickFor(id)?`<p>${loot(pickFor(id)[3])} <strong>${pickFor(id)[0]}</strong> · ${pickFor(id)[1]} <a target="_blank" rel="noopener noreferrer" href="https://www.inven.co.kr/board/ro/1951/${pickFor(id)[2]}">인벤 공략 ↗</a></p>`:''}
+ ${dungeonBrief(id)}${pickFor(id)?`<p>${loot(pickFor(id)[3])} <strong>${pickFor(id)[0]}</strong> · ${pickFor(id)[1]} <a target="_blank" rel="noopener noreferrer" href="https://www.inven.co.kr/board/ro/1951/${pickFor(id)[2]}">인벤 공략 ↗</a></p>`:''}
  ${needs(id)?'<p>선행 · '+esc(why(id))+'<br><small>'+esc(gates[id]?.[1]||'자동 연결 미확인')+' · '+esc(d[10])+'</small></p><button id=pre>선행 조건 보기 ↗</button>':''}
  ${q?`<button onclick="quest('${q[0]}')">퀘스트 기록</button>`:''}
  ${id==='MD069'?'보상은 입장과 별개 · 월요일 초기화, 계정당 주 1회 '+link('https://ro.gnjoy.com/news/devnote/View.asp?category=1&seq=4174299','공식 자료'):''}
@@ -448,9 +464,8 @@ function detail(id){
  <small>남은 시간은 이번 대기에만 적용해. 이후부터 선택한 주기로 계산해.</small>
  <button class=cta>설정 저장</button></form>
  <button class=wide onclick="pin('${id}')" ${can||direct?'':'disabled'}>${direct?'목록에서 숨기기':'숙제에 추가'}</button>
- ${db[id]?'<button class=wide id=more>입장 정보 · 보상 · 전투 가이드</button>':''}`)
+`)
  if($('#pre'))$('#pre').onclick=()=>prereq(id)
- if($('#more'))$('#more').onclick=()=>guide(id)
  let f=$('#cycleform'),v=f.elements
  v.lock.value=a.lock==null?'auto':a.lock?'yes':'no';v.p.value=a.p||''
  v.mode.onchange=()=>{v.stamp.parentElement.hidden=v.mode.selectedIndex!==1;v.hr.parentElement.hidden=v.mode.selectedIndex!==2}
@@ -480,7 +495,7 @@ function npcMap(cmd,name){
  if(!m)return ''
  const [,map,x,y]=m
  return `<section class="npcMap"><div class="bar"><strong>${esc(name)}</strong><code>${map} · ${x} / ${y}</code></div>
- <div class="mapFrame"><img alt="${map} 위치 지도" referrerpolicy="no-referrer" onload="placeNpc(this,${+x},${+y})" onerror="mapUnavailable(this)" src="https://www.divine-pride.net/img/map/raw/${map}"><i hidden></i></div>
+ <div class="mapFrame"><img loading="lazy" decoding="async" alt="${map} 위치 지도" referrerpolicy="no-referrer" onload="placeNpc(this,${+x},${+y})" onerror="mapUnavailable(this)" src="https://www.divine-pride.net/img/map/raw/${map}"><i hidden></i></div>
  <small>지도 불러오는 중…</small> <a target="_blank" rel="noopener noreferrer" href="https://www.divine-pride.net/database/map/${map}?x=${x}&amp;y=${y}">Divine Pride ↗</a></section>`
 }
 function mapUnavailable(img){

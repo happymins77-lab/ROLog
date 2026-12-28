@@ -181,12 +181,12 @@ function routePanel(id,hint){
   <div>${row?`<small>${ordered?'STEP '+String(i+1).padStart(2,'0'):entry?'시작 위치 · 단계 미확인':'진행 단서'}</small>
   <h3>${esc(row[1])}</h3><p>${esc(row[2])}</p>`:'<p>현재 퀘스트창과 일치하는 단서를 선택하세요.</p>'}
   ${special?'<small>밴과 대화한 뒤부터는 연계 퀘스트입니다.</small>':''}</div>
-  ${id==='Q0491'?'<figure><img src="quest-library.webp" alt="저택 서재 일러스트"><figcaption>장면 예시</figcaption></figure>':''}
+  ${ordered&&rows[i+1]?'<div class=nextGoal><b>다음 단계</b><p>'+esc(rows[i+1][2])+'</p></div>':''}
   ${ordered?`<div class=qmove><button id=backStep ${i<=0?'disabled':''}>‹ 이전 단계</button><button class=cta id=forward ${i===rows.length-1?'disabled':''}>다음 단계 ›</button></div><small>단계 이동 시 진행 중으로 자동 저장됩니다.</small>`:''}
   </section>
   <section class=qplace><h2>📍 NPC 위치</h2>
   <small>${esc(status||'국내 실측 여부 미확인')}</small>
-  ${cmd?npcMap(cmd,row?.[1]||'목표')+'<code>'+esc(cmd)+'</code><button id=navcopy>좌표 복사</button>':'<p>이 단계에 연결된 좌표가 없습니다.</p>'}
+  ${cmd?'<code>'+esc(cmd)+'</code><button id=navcopy>좌표 복사</button>'+npcMap(cmd,row?.[1]||'목표'):'<p>이 단계에 연결된 좌표가 없습니다.</p>'}
   ${link(srcUrl,'위치 자료')}${research?refs:''}</section>`
   const active=panel.querySelector('[aria-current="step"]')
   if(active){

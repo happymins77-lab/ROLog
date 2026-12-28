@@ -311,7 +311,7 @@ main button:focus-visible,nav button:focus-visible{outline:3px solid #eb9c39;out
 .qpage h2{padding-bottom:10px;border-bottom:1px solid var(--line);justify-content:flex-start;gap:5px}
 .qpage h2 small{margin-left:auto}
 .qheading h1 small,.qgoal>div>small,.qpage h2 small,.qplace>small{display:inline-block;background:var(--soft);border-radius:18px;padding:3px 10px;vertical-align:middle;font-size:13px}
-.qpage #directions{border:none;padding:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1.27fr);gap:12px;scroll-margin-top:12px}
+.qpage #directions{border:none;padding:0;background:none;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.55fr);gap:12px;scroll-margin-top:12px}
 .qpage #directions>section{margin:0;padding:14px;min-width:0;display:flex;flex-direction:column}
 .qpage #directions:not(:has(.qsteps)){display:block;background:var(--paper);padding:16px}
 .qrail{position:relative;overflow:auto;max-height:390px;margin:0 -5px 12px;scrollbar-width:thin}
@@ -324,19 +324,16 @@ main button:focus-visible,nav button:focus-visible{outline:3px solid #eb9c39;out
 .qsteps a{margin-top:auto;text-align:center;font-size:14px}
 .qgoal h3{font-size:21px;margin:6px 0}
 .qgoal p{margin:6px 0 15px;white-space:pre-line}
-.qgoal figure{margin:0 0 8px;text-align:center;font-size:12px;color:var(--muted)}
-.qgoal img{width:100%;display:block;border-radius:10px}
 .qmove{margin-top:auto}
 .qmove button{flex:1;padding:9px 3px;font-size:14px}
 .qgoal>small{font-size:12px;color:var(--muted)}
 .qplace>small{background:#ffedca;color:#75440a;align-self:start;font-weight:700}
 .qplace .npcMap{padding:0;background:none;box-shadow:none;color:inherit;border:none;margin:0}
 .qplace .npcMap .bar{font-size:13px}
-.qplace .mapFrame{max-width:260px}
+.qplace .mapFrame{max-width:420px}
 .qplace>code{display:block;background:var(--soft);border-radius:8px;text-align:center;padding:9px 3px;margin:12px 0 4px;font-weight:bold}
 .qplace>a{font-size:13px;text-align:center;margin-top:8px}
 .qpage #noteform,.qpage>details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
-.qpage #noteform img{width:76px;height:76px;object-fit:contain}
 .qpage #noteform textarea{flex:1;background:var(--bg);resize:vertical}
 .qpage #noteform select{width:auto}
 .qpage summary{cursor:pointer;font-weight:bold}
@@ -351,11 +348,36 @@ main button:focus-visible,nav button:focus-visible{outline:3px solid #eb9c39;out
 }
 @media(max-width:700px){
  .qpage #directions{grid-template-columns:100%}
- .qpage #noteform img{width:48px;height:48px}
  .qpage #noteform textarea,.qpage #noteform .cta{flex:1 0 100%}
  .qpage #noteform b{flex:1}
  .qpage h2{font-size:17px}
  .qpage #noteform{gap:6px}
  .qheading .tools{display:flex;width:100%}
- .qpage .qplace .mapFrame{max-width:220px}
+ .qpage .qplace .mapFrame{max-width:360px}
+}
+
+/* Shared, text-first dungeon and quest guides */
+.nextGoal{padding:12px;background:var(--soft);border-radius:10px;margin-bottom:12px;font-size:14px}
+.nextGoal b,.dguide h3{color:var(--accent)}
+.nextGoal p{margin:5px 0}
+dialog{margin:auto}
+dialog:has(.dguide){width:min(1020px,96vw);max-height:92dvh;overflow:auto}
+.dguide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.dguide>div,.drefs{border:1px solid var(--line);padding:14px;border-radius:12px;overflow-wrap:anywhere}
+.dguide h3{margin:0 0 8px;font-size:17px}
+.dsteps ol{padding-left:24px;max-height:48vh;overflow:auto}
+.dsteps li{padding:8px 0;border-top:1px solid var(--line)}
+.dsteps li::marker{color:var(--accent);font-weight:800}
+.dsteps small{color:var(--muted)}
+.dmap input{font-family:monospace;user-select:all}
+.dmap .npcMap{background:transparent;color:inherit;border:0;box-shadow:none;padding:0;margin:8px 0}
+.dmap .npcMap a,.qplace .npcMap a{color:var(--accent)}
+.drefs{margin:12px 0}
+.drefs summary{cursor:pointer;font-weight:750}
+@media(max-width:700px){
+ .dguide{grid-template-columns:minmax(0,1fr);gap:10px}
+ .dmap{grid-row:1}
+ .dsteps ol{max-height:none}
+ .dguide>div{padding:10px}
+ .dmap .mapFrame{max-width:300px}
 }
