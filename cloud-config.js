@@ -1,3 +1,4 @@
-// Firebase Web app public configuration only. Never put service account keys here.
-// Set apiKey, authDomain, projectId and appId before building, then run node assets.cjs.
+// Firebase Web App public configuration only (never put service account keys or secrets here).
+// Required keys when enabling sync: apiKey, authDomain, projectId, appId (optional: firestoreDatabaseId).
+// After updating or reverting to null, run: node assets.cjs
 window.ROLOG_FIREBASE = null

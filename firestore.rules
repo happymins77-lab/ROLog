@@ -1,21 +1,53 @@
 rules_version = '2';
+
+// Assumed Data Model:
+// Collection rologProfiles (ID: {uid} matching request.auth.uid) ->
+//   schema: int (required, must equal 1)
+//   revision: int (required, create == 1, update == resource.data.revision + 1)
+//   payload: string (required, non-empty, UTF-8 byte size <= 800000)
+//
+// Access Matrix:
+// Collection rologProfiles/{uid} ->
+//   get: Google-authenticated owner only (request.auth.uid == uid && sign_in_provider == 'google.com')
+//   list: denied
+//   create: Google-authenticated owner only with valid schema and revision == 1
+//   update: Google-authenticated owner only with valid schema and revision == resource.data.revision + 1
+//   delete: denied
+// All other paths: denied by default.
+
 service cloud.firestore {
   match /databases/{database}/documents {
     match /rologProfiles/{uid} {
       function owner() {
-        return request.auth != null && request.auth.uid == uid
+        return request.auth != null
+          && request.auth.uid == uid
           && request.auth.token.firebase.sign_in_provider == 'google.com';
       }
       function valid() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['revision','payload','schema'])
-          && d.schema == 1 && d.revision is int
-          && d.payload is string && d.payload.toUtf8().size() <= 800000;
+        return d.keys().hasAll(['revision', 'payload', 'schema'])
+          && d.keys().hasOnly(['revision', 'payload', 'schema'])
+          && d.schema is int
+          && d.schema == 1
+          && d.revision is int
+          && d.payload is string
+          && d.payload.size() > 0
+          && d.payload.toUtf8().size() <= 800000;
       }
       allow get: if owner();
-      allow create: if owner() && valid() && request.resource.data.revision == 1;
-      allow update: if owner() && valid()
+      allow list: if false;
+      allow create: if owner()
+        && valid()
+        && request.resource.data.revision == 1;
+      allow update: if owner()
+        && valid()
+        && resource.data.revision is int
         && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

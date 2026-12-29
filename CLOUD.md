@@ -1,28 +1,45 @@
-# ROLog 0.10.11 클라우드 시험판
+# ROLog 2.1 · Google 로그인과 기기 간 동기화
 
-기존 앱과 공략 DB를 유지하고 개인 기록만 동기화합니다. 기본 설정은 기기 전용입니다. 이 브랜치의 main 병합 및 운영 배포는 별도입니다.
+기존 GitHub Pages 운영 주소(`https://happymins77-lab.github.io/ROLog/`)와 화면 구성, 지도, 공략·잡템 자동 갱신(`feature/rolog-2-preview`, `updates/`)을 그대로 유지하면서 **개인 기록만 선택적으로 동기화**합니다. 기본 설정(`window.ROLOG_FIREBASE = null`)은 기기 전용 저장 모드입니다.
 
-## Antigravity에서 시험 배포
+## 운영 구조
 
-1. 이 브랜치를 열고 기존 GitHub Pages 주소를 유지하세요. 개인 계정의 무료 Starter Tier 자격과 잔여 한도를 확인하세요. 결제 계정 연결 없이 별도 Cloud Run 시험 앱을 만듭니다. Dockerfile은 nginx로 PWA를 제공하고 PORT 환경 변수를 사용합니다.
-2. 같은 프로젝트의 Firebase 웹 앱, Google 로그인 및 기본 Firestore 데이터베이스를 준비합니다. 로그인 허용 도메인에 시험 호스트를 추가합니다. 서버가 로그인이나 기록을 중계하지 않으며 웹 앱이 Firebase에 직접 연결합니다.
-3. firestore.rules를 검토하여 적용합니다. 기존 프로젝트라면 다른 앱의 규칙을 보존하며 병합하고 포괄적 허용 규칙이 rologProfiles에 적용되지 않는지 확인합니다. 배포 전에 비로그인, 타 UID 접근, 오래된 버전 쓰기, 목록 조회가 거부되는지 검사합니다.
-4. cloud-config.js의 null을 해당 Firebase 웹 앱의 공개 설정 객체로 바꿉니다. apiKey, authDomain, projectId, appId가 필요합니다. 서비스 계정 키, OAuth 비밀키, 개인 JSON 백업을 저장소나 이미지에 넣지 마세요. node assets.cjs를 실행하고 다시 빌드합니다.
-5. 로컬에서 node sync.test.cjs를 실행합니다. 실제 로그인 팝업과 서버 권한은 별도 검증합니다. 시험 주소에서 PC와 모바일 브라우저로 아래 순서를 확인합니다. 휴대폰 앱에서 팝업이 제한되면 같은 주소를 일반 브라우저에서 열어 확인합니다.
+- **호스팅**: 기존 GitHub Pages 정적 PWA 유지 (별도 백엔드·Cloud Run·결제 계정 미사용).
+- **인증·저장**: 브라우저가 Firebase 웹 SDK(`gstatic.com/firebasejs/13.5.1`)로 Firebase Authentication(Google 로그인)과 Cloud Firestore(`rologProfiles/{uid}`)에 직접 연결합니다.
+- **저장 범위**: 캐릭터 목록, 숙제 완료 기록, 퀘스트 단계·메모, 테마 및 선택 캐릭터만 JSON 한 벌(`schema: 1`, `revision`)로 저장합니다. 삭제 복구용 `removed`, 지도, 공략 DB, OCR 이미지, 인증 토큰은 포함하지 않습니다.
+- **보안 규칙**: `firestore.rules`로 Google 로그인한 본인 UID의 단건 조회(`get`), 최초 생성(`revision == 1`), 순차 수정(`revision + 1`), 800,000바이트 이하만 허용하며 목록 조회(`list`)·삭제·타인/비로그인 접근을 차단합니다.
 
-## 처음 기록을 옮길 때
+## Firebase Spark(무료) 수동 설정 절차
 
-- 기존 주소의 각 기기에서 설정 → 전체 백업 저장으로 JSON을 각각 보관합니다. 주소가 달라지면 자동 이전되지 않습니다.
-- 기준 기기에서 시험 주소로 이동해 JSON을 복원하고 캐릭터, 숙제, 퀘스트 단계를 확인합니다. 설정 → Google 로그인 → 이 기기 기록 사용을 선택합니다.
-- 두 번째 기기는 같은 계정으로 로그인해 클라우드 기록 사용을 선택합니다. 양쪽의 기존 기록을 합치지 않습니다.
-- 한쪽에서 숙제를 변경하고 다른 기기에서 확인합니다. 네트워크를 끊고 각각 수정한 뒤 재연결해 자동 반영이 중지되는지 확인합니다. 양쪽을 따로 백업한 뒤 유지할 쪽을 선택합니다. 교체되는 기록 한 벌은 선택한 브라우저의 교체 전 JSON 저장 버튼으로 받을 수 있습니다.
-- 로그아웃 후에도 기기 기록과 교체 전 사본이 남습니다. 개인 기기와 계정별 별도 브라우저 프로필을 사용하세요. 동시에 여러 탭에서 편집하지 마세요.
+결제 계정이나 신용카드 등록 없이 사용자 관리형 **Firebase Spark 무료 요금제**로 구성하는 순서입니다.
 
-## 동작과 제한
+1. [Firebase 콘솔](https://console.firebase.google.com/)에서 개인 Google 계정으로 로그인하고 표시되는 약관을 직접 확인한 뒤, ROLog 전용 새 프로젝트를 Spark 무료 요금제로 생성합니다.
+2. **Build → Firestore Database**에서 기본 데이터베이스를 생성합니다. 위치는 서울(`asia-northeast3`)을 우선 선택합니다(기존 DB가 있다면 위치를 바꾸지 마세요).
+3. **Build → Authentication → Sign-in method**에서 **Google** 로그인 제공자를 켭니다. **Authentication → Settings → Authorized domains**에 `happymins77-lab.github.io`를 추가합니다(경로 `/ROLog/`는 제외).
+4. **Project settings → Your apps → 웹 앱 추가**에서 웹 앱을 등록하고 발급된 공개 설정 중 `apiKey`, `authDomain`, `projectId`, `appId` 4개 값만 `cloud-config.js`의 `window.ROLOG_FIREBASE`에 입력합니다. 서비스 계정 키, OAuth 비밀키, 토큰, 개인 JSON 백업은 저장소에 넣지 마세요.
+5. **Firestore Database → Rules**에서 저장소의 `firestore.rules` 내용을 검토 후 게시합니다. 다른 앱과 공유하는 프로젝트라면 기존 컬렉션 규칙을 덮어쓰지 말고 `rologProfiles/{uid}` 규칙만 병합하세요.
+6. 저장소 루트에서 `node assets.cjs`를 실행해 `sw.js` 자산 해시를 갱신하고, `node sync.test.cjs`, `node update.test.cjs`, `node loot.test.cjs` 통과를 확인한 뒤 배포합니다.
 
-- rologProfiles/{uid}에 버전 번호와 JSON 한 벌을 저장합니다. 테마와 선택한 캐릭터도 포함하며 삭제 복구용 removed는 제외합니다. 800,000바이트를 넘으면 자동 업로드를 중지합니다. 별도의 서버 백업 이력은 없습니다.
-- 기기 저장 후 650ms 뒤 트랜잭션으로 버전을 비교합니다. 앱이 닫혀 있을 때는 전송하지 않습니다. 다시 온라인에서 실행하면 마지막으로 확인한 기록과 비교합니다. 처음 열 때 Firebase CDN에 접근하지 못하면 기기 저장을 계속합니다. 설정에서 다시 확인하거나 새로고침하세요.
-- 공략 자료 자동 반영은 UPDATES.md를 참고하세요. AI 분석 API와 신규 사용자 관리 기능은 포함하지 않습니다. Cloud Run 앱 주소의 정적 자료는 공개될 수 있습니다. 개인정보는 Firestore 규칙으로 분리합니다.
-- 중단 시 양쪽 JSON을 보관하고 로그아웃한 다음 원래 주소에서 필요한 JSON을 복원합니다. 배포에서 동기화를 끌 때는 cloud-config.js를 null 설정으로 되돌리고 node assets.cjs를 실행합니다.
+## 최초 백업 및 기기 연결 방법
 
-[Antigravity Apps](https://antigravity.google/docs/apps/) · [Firebase 웹 SDK](https://firebase.google.com/docs/web/alt-setup) · [Firestore 트랜잭션](https://firebase.google.com/docs/firestore/manage-data/transactions)
+1. **연결 전 백업**: 기존 기기(PC·모바일 각각)에서 **설정 → 전체 백업 저장**으로 JSON 파일을 보관합니다.
+2. **기준 기기 연결**: 설정 → **Google 로그인**을 누릅니다. 기기와 클라우드의 캐릭터·레벨·기록 유무가 표시되며, 선택 전에는 자동으로 업로드하거나 덮어쓰지 않습니다. 기준 기기에서 **이 기기 기록 사용**을 선택합니다.
+3. **보조 기기 연결**: 두 번째 기기에서 같은 Google 계정으로 로그인한 뒤 **클라우드 기록 사용**을 선택합니다. 양쪽에 모두 기록이 있으면 병합하지 않고 선택한 쪽으로 전체 교체하며, 교체 전 사본 1벌을 해당 브라우저에 먼저 보관합니다(백업 저장에 실패하면 교체를 중단합니다).
+4. **로그아웃·계정 전환**: 로그아웃해도 이 기기의 기록과 교체 전 사본은 남습니다. 다른 계정으로 전환해도 사용자가 기준본을 선택하기 전까지 이전 기기 기록을 자동 전송하지 않습니다.
+
+## 동작, 제한 및 오류 복구
+
+- **실시간 동기화**: 기기 저장 650ms 후 Firestore 트랜잭션으로 `revision`을 비교해 반영합니다. 입력창이나 모달 편집 중에는 편집 완료 후 반영합니다.
+- **동시 수정·오프라인 충돌**: 오프라인에서 양쪽 기기를 각각 수정했거나 버전이 엇갈리면 자동 덮어쓰기를 멈추고 양쪽 요약을 보여줍니다. 유지할 쪽을 선택하고, 밀려난 기록이 필요하면 **교체 전 JSON 저장** 버튼으로 내려받으세요.
+- **오류 시 기기 기록 유지**: 로그인 전, 오프라인, 인증/팝업 차단, 권한 거부, 용량 초과(800,000바이트), 할당량 초과 상태에서도 로컬 기기 기록은 그대로 유지되며 상태 문구가 표시됩니다. Android 설치형 PWA에서 로그인 팝업이 제한되면 일반 Chrome 브라우저에서 같은 주소를 열어 로그인해 확인하세요.
+- **주의**: 별도의 서버 백업 이력은 없으므로 중요 변경 전에는 주기적으로 **전체 백업 저장**을 권장합니다. 동시에 여러 탭에서 편집하지 마세요.
+
+## 동기화 비활성화 및 롤백
+
+문제 발생 시 **클라우드(Firestore)에 저장된 자료를 삭제하지 말고** 아래 순서로 앱만 기기 전용 모드로 되돌립니다.
+
+1. 필요한 기기에서 **설정 → 전체 백업 저장**으로 최신 JSON을 보관합니다.
+2. `cloud-config.js`를 `window.ROLOG_FIREBASE = null`로 복원합니다.
+3. 저장소 루트에서 `node assets.cjs`를 실행해 `sw.js` 자산 해시를 재생성하고 배포합니다.
+
+[Firebase 웹 SDK](https://firebase.google.com/docs/web/alt-setup) · [Firestore 보안 규칙](https://firebase.google.com/docs/firestore/security/get-started) · [Firestore 트랜잭션](https://firebase.google.com/docs/firestore/manage-data/transactions)

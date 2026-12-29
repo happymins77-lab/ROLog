@@ -2,29 +2,37 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const files=['data','database','delta','seed','loot-feed','feed','ep171','library','install','loot','cloud','app','research','points','scan']
 const source=files.map(name=>fs.readFileSync(name+'.js','utf8')+(name==='feed'?'\n//BOOT_HERE':'')).join('\n;\n')
-let record
-async function device(enabled=true){
- const events={},storage=new Map(),buttons={}
- const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
+let record,nextTxError=null
+async function device(enabled=true,opts={}){
+ const events={},storage=opts.storage||new Map(),buttons={},panelLines=[]
+ const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k];panelLines.length=0},append(b){panelLines.push(b.textContent);buttons[b.textContent]=b}})
  const nodes={},document={addEventListener(){},body:element(),getElementById:()=>nodes.cloud??=element(),createElement:element,
  querySelector:s=>s.includes(':focus')?null:nodes[s]??=element(),querySelectorAll:()=>[]}
  const snapshot=()=>({metadata:{},exists:()=>!!record,data:()=>record})
- let receive,callback
- const api={initializeApp(){},getFirestore(){},getAuth:()=>({currentUser:{uid:'a',email:'a@example.org'}}),
+ let receive,callback,currentUser=opts.user===undefined?{uid:'a',email:'a@example.org'}:opts.user
+ const api={initializeApp(){},getFirestore(){},getAuth:()=>({get currentUser(){return currentUser}}),
+  GoogleAuthProvider:function(){this.setCustomParameters=()=>{}},
+  signInWithPopup:async()=>{if(opts.popupError)throw opts.popupError},
+  signOut:async()=>{currentUser=null;callback(null)},
   onAuthStateChanged(a,fn){callback=fn;fn(a.currentUser)},doc:(_,path,uid)=>uid,
-  onSnapshot(ref,opts,fn){receive=()=>fn(snapshot());receive();return ()=>{}},
-  runTransaction:async(_,fn)=>fn({get:async()=>snapshot(),set:(_,value)=>{record=value}})}
+  onSnapshot(ref,opts2,fn,errFn){receive=()=>fn(snapshot());receive();return ()=>{}},
+  runTransaction:async(_,fn)=>{if(nextTxError){const e=nextTxError;nextTxError=null;throw e}return fn({get:async()=>snapshot(),set:(_,value)=>{record=value}})}}
+ const localStorage={
+  getItem:k=>storage.get(k)||null,
+  setItem:(k,v)=>{if(opts.failBackup&&k.includes(':copy:'))throw Error('quota');storage.set(k,v)},
+  removeItem:k=>storage.delete(k)
+ }
  const context=vm.createContext({api,document,window:{ROLOG_FIREBASE:enabled?{apiKey:'test',projectId:'test',authDomain:'test',appId:'test'}:null},
- location:new URL('https://test.invalid/ROLog/'),navigator:{},matchMedia:()=>({matches:false}),
- localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
- URL,Blob,console,confirm:()=>true,setTimeout:fn=>events.tick=fn,clearTimeout(){},setInterval(){},scrollTo(){},addEventListener:(k,fn)=>events[k]=fn})
+ location:new URL('https://test.invalid/ROLog/'),navigator:{onLine:true},matchMedia:()=>({matches:false}),
+ localStorage,URL,Blob,console,confirm:()=>true,setTimeout:fn=>events.tick=fn,clearTimeout(){},setInterval(){},scrollTo(){},addEventListener:(k,fn)=>events[k]=fn})
  const run=s=>vm.runInContext(s,context)
  const [early,late]=source.replace("import(cdn+n+'.js')",'Promise.resolve(globalThis.api)').split('//BOOT_HERE')
  for(const js of early.split('\n;\n'))if(js.trim())run(js)
  await run('Promise.all([ROFeed.boot(),LootFeed.boot()])')
  for(const js of late.split('\n;\n'))if(js.trim())run(js)
- run('Object.assign(points,ep171Points);migrateEP171(S);migrateRound14(S);save();go(6)')
- return {run,buttons,start:()=>run('ROCloud.start()'),receive:()=>receive(),login:u=>callback(u),
+ run('Object.assign(points,ep171Points);migrateEP171(S);migrateRound14(S);if(!localStorage.getItem(key))save();go(6)')
+ return {run,buttons,panelLines,storage,opts,events,start:()=>run('ROCloud.start()'),receive:()=>receive(),
+  login:u=>{currentUser=u;callback(u)},
   edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
 }
 async function test(){
@@ -89,27 +97,75 @@ async function test(){
  assert.equal(offline.run('readRecord(localStorage.getItem(key)).chars[0].name'),'김잔영')
  assert.throws(()=>offline.run('readRecord("{}")'))
  const a=await device(),b=await device()
- await a.start();a.edit('김집착')
+ await a.start()
+ assert.ok(a.panelLines.some(t=>t.includes('클라우드 · 저장된 기록 없음')))
+ assert.ok(a.panelLines.some(t=>t.includes('모험가 Lv.1')&&t.includes('기록 없음')))
+ a.edit('김집착');a.run('ROCloud.paint()')
  assert.equal(record,undefined)
+ assert.ok(a.panelLines.some(t=>t.includes('김집착 Lv.1')&&t.includes('기록 있음')))
  await a.click('이 기기 기록 사용')
  assert.equal(record.revision,1)
- await b.start();await b.click('클라우드 기록 사용')
+ // Backup failure must abort replacement without overwriting local or cloud data
+ const failDev=await device(true,{failBackup:true})
+ await failDev.start();failDev.edit('보존대상')
+ await failDev.click('클라우드 기록 사용')
+ assert.equal(failDev.run('S.chars[0].name'),'보존대상')
+ assert.ok(failDev.panelLines.some(t=>t.includes('백업에 실패해 교체를 중단')))
+ await failDev.click('이 기기 기록 사용')
+ assert.equal(record.revision,1)
+ // Normal enrollment on Device B + bidirectional task & quest sync + reload persistence
+ await b.start()
+ assert.ok(b.panelLines.some(t=>t.includes('클라우드 · 김집착 Lv.1')))
+ await b.click('클라우드 기록 사용')
  assert.equal(b.run('S.chars[0].name'),'김집착')
- a.run("S.chars[0].notes.Q0311={step:2,status:'진행중'}; S.chars[0].log.push({id:'MD034',t:Date.now()})")
+ a.run("S.chars[0].notes.Q0311={step:2,status:'진행중',note:'A 메모'}; S.chars[0].log.push({id:'MD034',n:'지터벅',t:Date.now()})")
  a.edit('김잔영');await a.flush();b.receive()
  assert.equal(b.run("S.chars[0].notes.Q0311.step"),2)
+ assert.equal(b.run("S.chars[0].notes.Q0311.note"),'A 메모')
  assert.equal(b.run("S.chars[0].log[0].id"),'MD034')
  assert.equal(b.run('S.chars[0].name'),'김잔영')
+ // Device B edits quest step/memo & task -> Device A receives -> reload retains state
+ b.run("S.chars[0].notes.Q0311={step:3,status:'진행중',note:'B 메모'}; S.chars[0].log.push({id:'MD002',n:'오크의 기억',t:Date.now()});save()")
+ await b.flush();a.receive()
+ assert.equal(record.revision,3)
+ assert.equal(a.run("S.chars[0].notes.Q0311.step"),3)
+ assert.equal(a.run("S.chars[0].notes.Q0311.note"),'B 메모')
+ assert.equal(a.run("S.chars[0].log.length"),2)
+ const bReload=await device(true,{storage:b.storage})
+ await bReload.start()
+ assert.equal(bReload.run("S.chars[0].notes.Q0311.step"),3)
+ assert.equal(bReload.run("S.chars[0].notes.Q0311.note"),'B 메모')
+ // Concurrent edit conflict stops auto-overwrite
  b.edit('오프라인');a.edit('PC');await a.flush()
  await b.flush() // stale revision must never overwrite PC
- assert.equal(record.revision,3)
+ assert.equal(record.revision,4)
  b.receive();assert.equal(b.run('S.chars[0].name'),'오프라인')
+ assert.ok(b.panelLines.some(t=>t.includes('자동 동기화를 멈췄어요')))
  await b.click('클라우드 기록 사용')
  assert.equal(b.run('S.chars[0].name'),'PC')
  assert.ok(b.buttons['교체 전 JSON 저장'])
- b.login({uid:'b'});b.edit('다른 계정')
+ // Quota exceeded error keeps local record and displays quota status
+ nextTxError=Object.assign(Error('quota'),{code:'resource-exhausted'})
+ a.edit('할당량테스트');await a.flush()
+ assert.equal(a.run('S.chars[0].name'),'할당량테스트')
+ assert.ok(a.panelLines.some(t=>t.includes('할당량 초과')))
+ // Auth failure keeps local record
+ const authFail=await device(true,{user:null,popupError:Object.assign(Error('blocked'),{code:'auth/popup-blocked'})})
+ await authFail.start();authFail.edit('인증실패보존')
+ await authFail.click('Google 로그인')
+ assert.equal(authFail.run('S.chars[0].name'),'인증실패보존')
+ assert.ok(authFail.panelLines.some(t=>t.includes('팝업이 차단됨')))
+ // Logout retains local data; account switch A -> B -> A must never auto-upload
+ await b.click('로그아웃')
+ assert.equal(b.run('S.chars[0].name'),'PC')
+ b.login({uid:'a',email:'a@example.org'});b.receive()
+ await b.click('클라우드 기록 사용')
+ b.login({uid:'b',email:'b@example.org'});b.edit('다른 계정')
  assert.ok(b.buttons['이 기기 기록 사용'])
- assert.equal(record.revision,3)
- console.log('PASS local, import, enrollment, live sync, stale write, conflict recovery, account switch')
+ assert.equal(record.revision,4)
+ b.login({uid:'a',email:'a@example.org'});b.receive()
+ assert.equal(record.revision,4)
+ assert.ok(b.buttons['이 기기 기록 사용'])
+ console.log('PASS local, import, enrollment, backup-abort, bidirectional sync, reload, stale write, conflict, quota/auth errors, logout & A->B->A switch')
 }
 test().catch(e=>{console.error(e.stack.slice(-800));process.exitCode=1})
