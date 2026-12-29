@@ -56,8 +56,9 @@ function stopScan(){
 }
 function scan(){
  stopScan()
+ const isMobile=matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent||'')
  modal('스크린샷 분석',`<div id=scanbox><div class=bar><img src=detective.webp width=66 alt=""><div class=grow><b>${esc(c.name)} · 퀘스트 이어하기</b><br>제목과 설명이 보이게 퀘스트창만 캡처해 줘.</div></div>
- <div id=dropzone><label>이미지 선택<input id=shot type=file accept="image/*"></label><small>Ctrl + V 붙여넣기 · 끌어놓기</small></div>
+ <div id=dropzone><label>이미지 선택<input id=shot type=file accept="image/*"></label><small>${isMobile?'갤러리 또는 스크린샷 폴더에서 선택하세요':'Ctrl + V 붙여넣기 · 이미지 끌어놓기'}</small></div>
  <small>기기 안에서 한글을 읽어요. 사진은 전송하거나 저장하지 않아요.</small>
  <div id=cropbox hidden><small>제목과 설명 부분을 드래그한 뒤 다시 읽어 줘.</small><canvas style="display:block;width:100%;touch-action:none;cursor:crosshair" id=preview></canvas><button id=recrop disabled>선택 영역 다시 읽기</button></div><div id=reading role=status></div><textarea id=ocrtext maxlength=2500 placeholder="인식 결과를 고치거나 퀘스트 이름과 설명을 직접 입력하세요."></textarea>
  <div id=possibles></div></div>`)
@@ -168,6 +169,9 @@ function routePanel(id,hint){
    if(pos)status='해외 참고 · 국내 미확인'
   }
   if(special){status=local[i]?.status;srcUrl=local[i]?.url}
+  const verified=!!status&&/공식|검증|확인/.test(status)&&!/미확인|보류|충돌|해외|후보/.test(status)
+  const trust=verified?'검증됨':'확인 중'
+  const tracked=c.notes[id]?.status==='진행중'&&c.notes[id]?.step===i
   const cmd=/^[-@a-zA-Z0-9_]+ \d+\/\d+$/.test(pos)?'/navi '+pos:''
   form.dataset.step=String(i)
   const steps=rows.map(([label,name,action],j)=>{
@@ -178,14 +182,14 @@ function routePanel(id,hint){
   panel.innerHTML=`<section class=qsteps><h2>📋 ${ordered?'진행 단계':'진행 단서'} <small>${i+1} / ${rows.length}</small></h2>
   <div class=qrail>${steps}</div>${link(research?.url,'공략 출처')||refs}</section>
   <section class=qgoal aria-live=polite><h2>📜 현재 목표</h2>
-  <div>${row?`<small>${ordered?'STEP '+String(i+1).padStart(2,'0'):entry?'시작 위치 · 단계 미확인':'진행 단서'}</small>
+  <div>${row?`<small>${ordered?'STEP '+String(i+1).padStart(2,'0'):entry?'시작 위치 · 단계 확인 중':'진행 단서'}</small>
   <h3>${esc(row[1])}</h3><p>${esc(row[2])}</p>`:'<p>현재 퀘스트창과 일치하는 단서를 선택하세요.</p>'}
   ${special?'<small>밴과 대화한 뒤부터는 연계 퀘스트입니다.</small>':''}</div>
   ${ordered&&rows[i+1]?'<div class=nextGoal><b>다음 단계</b><p>'+esc(rows[i+1][2])+'</p></div>':''}
-  ${ordered?`<div class=qmove><button id=backStep ${i<=0?'disabled':''}>‹ 이전 단계</button><button class=cta id=forward ${i===rows.length-1?'disabled':''}>다음 단계 ›</button></div><small>단계 이동 시 진행 중으로 자동 저장됩니다.</small>`:''}
+  ${ordered?`<div class=qmove><button id=backStep ${i<=0?'disabled aria-disabled="true"':''}>‹ 이전 단계</button><button id=trackHere class="${tracked?'':'cta'}">${tracked?'✓ 이어하기 등록됨':'여기서 이어하기'}</button><button class=cta id=forward ${i===rows.length-1?'disabled aria-disabled="true"':''}>다음 단계 ›</button></div><small>단계를 이동하거나 "여기서 이어하기"를 누르면 홈에 즉시 반영됩니다.</small>`:''}
   </section>
   <section class=qplace><h2>📍 NPC 위치</h2>
-  <small>${esc(status||'국내 실측 여부 미확인')}</small>
+  <small><span class="trust ${verified?'ok':'chk'}">${trust}</span> · ${esc(status||'좌표 검증 상태 확인 중')}</small>
   ${cmd?'<code>'+esc(cmd)+'</code><button id=navcopy>좌표 복사</button>'+npcMap(cmd,row?.[1]||'목표'):'<p>이 단계에 연결된 좌표가 없습니다.</p>'}
   ${link(srcUrl,'위치 자료')}${research?refs:''}</section>`
   const active=panel.querySelector('[aria-current="step"]')
@@ -203,6 +207,7 @@ function routePanel(id,hint){
   if(ordered){
    $('#backStep').onclick=()=>move(i-1)
    $('#forward').onclick=()=>move(i+1)
+   $('#trackHere').onclick=()=>{fields.st.value='진행중';saveQuest(id);draw()}
   }
   if(cmd)$('#navcopy').onclick=async e=>{
    const b=e.currentTarget

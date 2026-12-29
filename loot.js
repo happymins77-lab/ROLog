@@ -1400,7 +1400,34 @@ function choose(p,n){
 for(const z of huntZones)choose(el('chips'),z)
 chooseList()
 const find=lootFind
-function draw(){
+ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
+ const toCho=s=>Array.from(String(s||''),ch=>{const code=ch.charCodeAt(0)-0xac00;return code>=0&&code<11172?CHO[Math.floor(code/588)]:ch}).join('')
+ const isChoQuery=s=>/^[ㄱ-ㅎ]+$/.test(s)
+ function similarNames(raw){
+  const qn=key(raw),qc=toCho(qn)
+  if(!qn)return []
+  const all=[...new Set([...lootCatalog,...rewards.map(a=>a[0])])]
+  return all.map(name=>{
+   const nn=key(name),nc=toCho(nn)
+   if(nn===qn)return {name,score:0}
+   let score=0
+   if(isChoQuery(qn)){
+    if(nc.startsWith(qn))score=100
+    else if(nc.includes(qn))score=80
+   }else{
+    if(nn.includes(qn)||qn.includes(nn))score=90
+    else if(qc.length>=2&&nc.includes(qc))score=70
+    else{
+     const chars=new Set(qn)
+     let hit=0;for(const ch of new Set(nn))if(chars.has(ch))hit++
+     const ratio=hit/Math.max(chars.size,new Set(nn).size)
+     if(hit>=2&&ratio>=0.4)score=Math.round(ratio*60)
+    }
+   }
+   return {name,score}
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.name.length-b.name.length).slice(0,8).map(x=>x.name)
+ }
+ function draw(){
  lootTerm=q.value;out.replaceChildren();for(let id of ['bid','npc'])el(id).value='';el('advice').textContent=''
  let s=q.value.trim(),x=find(s),n=x?x[0]:huntMatch(s)||s,h=Object.hasOwn(huntItems,n)?huntItems[n]:null,t=key(n),p=put(out,'section','')
  const filters=el('filters')
@@ -1428,7 +1455,7 @@ function draw(){
    put(p,'button',mob).onclick=()=>{q.value=mob;draw()}
   }
   if(!zone)choose(p,'용지락 1층')
-  put(p,'p','2026.12.24 대조 · 외부 kRO 자료 기준으로 바포메트 드롭률은 미확인입니다.')
+  put(p,'p','2026.12.24 대조 · 외부 자료 기준으로 서버별 드롭률 차이가 있을 수 있습니다.')
  }
  const visible=v=>!filter||lootTags(v).includes(filter)
  function group(title,ns){
@@ -1439,27 +1466,39 @@ function draw(){
   ns.forEach(v=>choose(block,v))
  }
  if(filter){
-  const matches=lootCatalog.filter(v=>visible(v)&&(!s||v===n||key(v).includes(t)||dropMatch(v)))
+  const matches=lootCatalog.filter(v=>visible(v)&&(!s||v===n||key(v).includes(t)||(isChoQuery(t)&&toCho(key(v)).includes(t))||dropMatch(v)))
   if(!s||(!x&&!h)||!visible(n)){
    if(matches.length)group((s?s+' · ':'')+filter,matches)
-   else put(p,'p','일치하는 등록 품목이 없습니다. 전체 분류로 검색해 보세요.')
+   else{
+    put(p,'p','일치하는 등록 품목이 없습니다. 전체 분류로 검색하거나 아래 비슷한 이름을 확인해 보세요.')
+    const sims=similarNames(s)
+    if(sims.length){const box=put(p,'div','');put(box,'b','비슷한 이름 · 초성 추천');put(box,'br','');sims.forEach(v=>choose(box,v))}
+   }
    return
   }
  }
  if(!s){
   put(p,'h2','사냥터별 잡템')
-  put(p,'small','품목을 선택하면 보관 이유와 근거를 볼 수 있습니다. 여러 사냥터의 공통 드롭은 각 목록에 표시됩니다.')
+  put(p,'small','품목을 선택하면 보관 이유와 근거를 볼 수 있습니다. 초성(예: ㅈㄹㅍ)으로도 검색할 수 있어요.')
   for(const z of huntZones)group(z,huntNames.filter(v=>huntItems[v].places[z]))
   group('기타 확인 품목',huntNames.filter(v=>!Object.keys(huntItems[v].places).length))
   group('기존 퀘스트 재료',items.filter(a=>!huntNames.includes(a[0])).map(a=>a[0]))
   return
  }
  if(!x&&!h&&t){
+  if(isChoQuery(t)){
+   const choHits=lootCatalog.filter(v=>toCho(key(v)).includes(t))
+   if(choHits.length){
+    put(p,'h2',`초성 검색 · ${s}`)
+    group('일치하는 품목',choHits)
+    return
+   }
+  }
   const matches=huntNames.filter(dropMatch)
   if(matches.length&&!rewards.some(a=>norm(a[0])===norm(n))){
     put(p,'h2',s)
     if(['용지락1층','나믄이','두들손','가락손','뚝딱손','mu_dun01'].includes(norm(s)))firstFloor()
-    else put(p,'small','공통 드롭 포함 · 바포메트 미실측')
+    else put(p,'small','공통 드롭 포함 · 서버별 차이 가능')
     group('일반 드롭',matches.filter(v=>!v.endsWith(' 카드')))
     group('카드',matches.filter(v=>v.endsWith(' 카드')))
     group('이름에 포함', [...new Set([...huntNames,...items.map(a=>a[0]),...rewards.map(a=>a[0])])].filter(v=>!matches.includes(v)&&key(v).includes(t)))
@@ -1468,17 +1507,17 @@ function draw(){
  }
  let hits=rewards.filter(a=>norm(a[0])===norm(n)),more=[...new Set([...items,...rewards,...huntNames.map(v=>[v])].map(a=>a[0]).filter(a=>a!==n&&t&&key(a).includes(t)))]
  const tags=lootTags(n)
- for(const tag of tags)put(p,'strong',tag).className=tag==='미확인'?'wait':''
+ for(const tag of tags)put(p,'strong',tag==='미확인'?'용도 확인 중':tag).className=tag==='미확인'?'wait':''
  if(tags.includes('상점판매'))put(p,'p','다른 용도를 확인한 뒤 여분만 상점에 판매하세요.')
- if(tags.includes('유저판매'))put(p,'p','필요한 수량을 남기고 구매 노점 단가와 상점가를 비교하세요. 현재 수요와 거래 성사 여부는 미확인입니다.')
+ if(tags.includes('유저판매'))put(p,'p','필요한 수량을 남기고 구매 노점 단가와 상점가를 비교하세요. 현재 수요와 거래 성사 여부는 확인이 필요합니다.')
  if(tags.includes('미확인'))put(p,'p',hits.length?'보상 기록만으로 용도를 알 수 없어 판매를 보류하세요.':'판매 보류 · 제작이나 교환에 쓰일 수 있습니다.')
  put(p,'h2',n)
  const fact=lootFacts.get(n)
  if(fact){
   put(p,'small','아이템 '+fact.id+' · 자료 반영 '+fact.date)
-  for(const u of fact.uses){put(p,'p',u.tag+' · '+u.note+' · '+u.status);url(p,'용도 근거 ↗',u.url)}
+  for(const u of fact.uses){put(p,'p',u.tag+' · '+u.note+' · '+u.status.replace(/바포메트 미실측/g,'서버별 차이 가능'));url(p,'용도 근거 ↗',u.url)}
   for(const d of fact.drops){
-   put(p,'p',d.zone+' ('+d.map+') · '+d.name+' · '+d.status)
+   put(p,'p',d.zone+' ('+d.map+') · '+d.name+' · '+d.status.replace(/바포메트 미실측/g,'서버별 차이 가능'))
    url(p,'드롭 근거 ↗',d.url)
   }
  }
@@ -1488,22 +1527,23 @@ function draw(){
   choose(p,'용지락 1층')
  }
  if(x){put(p,'b',x[1]);put(p,'p',x[2]);url(p,'퀘스트 근거 ↗',x[3]);if(quests[x[4]]) put(p,'button','관련 퀘스트 열기').onclick=()=>quest(x[4])}
- if(n==='박쥐의 이빨'){put(p,'p','공식 도서관은 무기 제조 용도를 명시합니다. 구체적인 제작식은 미확인입니다.');url(p,'공식 아이템 913 ↗','https://ro.gnjoy.com/guide/runemidgarts/itemview.asp?ID=913&itemSeq=7')}
+ if(n==='박쥐의 이빨'){put(p,'p','공식 도서관은 무기 제조 용도를 명시합니다. 구체적인 제작식은 확인 중입니다.');url(p,'공식 아이템 913 ↗','https://ro.gnjoy.com/guide/runemidgarts/itemview.asp?ID=913&itemSeq=7')}
  if(h){
   for(const [msg,src] of h.notes){put(p,'p',msg);url(p,src.includes('gnjoy.com')?'공식 근거 ↗':'참고 자료 ↗',src)}
   if(h.area)put(p,'p','공식 획득처 · '+h.area)
-  if(h.notice){put(p,'p','가격 조정 공지에 등재된 수집품입니다. 현재 시세와 추가 용도는 미확인입니다.');url(p,'가격 조정 공지 ↗',h.notice)}
-  if(h.market||userListings.has(n)){put(p,'p','바포메트 노점 등록 사례가 있습니다. 실제 판매 빈도는 미확인입니다.');url(p,'거래 목록 ↗',h.market||'https://ro.gnjoy.com/itemDeal/dealSearch.asp?svrID=-1&itemFullName='+encodeURIComponent(n))}
+  if(h.notice){put(p,'p','가격 조정 공지에 등재된 수집품입니다. 현재 시세와 추가 용도는 확인이 필요합니다.');url(p,'가격 조정 공지 ↗',h.notice)}
+  if(h.market||userListings.has(n)){put(p,'p','바포메트 노점 등록 사례가 있습니다. 실제 판매 빈도는 확인이 필요합니다.');url(p,'거래 목록 ↗',h.market||'https://ro.gnjoy.com/itemDeal/dealSearch.asp?svrID=-1&itemFullName='+encodeURIComponent(n))}
   for(const [zone,ids] of Object.entries(h.places)){
     if(!ids.length)continue
     put(p,'h3',zone.startsWith('용지락')?zone.replace('용지락','용지락 · 태초의 불꽃'):zone)
     ids.forEach(mid=>url(p,huntMobs[mid][0]+' ↗',huntMobs[mid][1]))
   }
-  put(p,'p','외부 kRO 드롭 자료와 공략은 바포메트 미실측')
+  put(p,'p','외부 kRO 드롭 자료와 공략 기준 (서버별 차이 가능)')
  }
  if(tags.includes('미확인'))put(p,'p','입력한 이름과 일치하는 필수 재료 기록이 없습니다. 다른 제작·교환 용도가 있을 수 있습니다.')
- if(more.some(visible)){let b=put(out,'section','');put(b,'b','비슷한 이름 · 선택해서 확인');put(b,'br','');more.filter(visible).forEach(v=>choose(b,v))}
- let m=put(out,'section','');put(m,'b','유저 거래 · 현재 수요 미확인');put(m,'p','공식 거래현황에서 바포메트 서버와 구매 노점을 확인하세요. 등록 가격만으로 판매 빈도를 알 수 없습니다.')
+ const suggestions=more.length?more:(!x&&!h?similarNames(s):[])
+ if(suggestions.some(visible)){let b=put(out,'section','');put(b,'b',more.length?'비슷한 이름 · 선택해서 확인':'혹시 이 아이템을 찾으셨나요? · 비슷한 이름 제안');put(b,'br','');suggestions.filter(visible).forEach(v=>choose(b,v))}
+ let m=put(out,'section','');put(m,'b','유저 거래 · 현재 수요 확인 필요');put(m,'p','공식 거래현황에서 바포메트 서버와 구매 노점을 확인하세요. 등록 가격만으로 판매 빈도를 알 수 없습니다.')
  url(m,'공식 거래현황에서 검색 ↗','https://ro.gnjoy.com/itemDeal/dealSearch.asp?svrID=-1&itemFullName='+encodeURIComponent(n.slice(0,120)))
  let refs=steps.filter(a=>t.length>=2&&key(a[0]).includes(t))
  if(hits.length||refs.length){let b=put(out,'section','');put(b,'b','관련 기록 · 재료 여부와 별개');for(let a of hits)url(b,'보상 후보 · '+a[1]+' ↗',a[2]);for(let a of refs){put(b,'p',a[0]);url(b,a[1]+' ↗',a[2])}}

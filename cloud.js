@@ -5,7 +5,7 @@ const ROCloud = (() => {
  const enabled=cfg && ['apiKey','authDomain','projectId','appId'].every(k=>cfg[k])
  const cdn='https://www.gstatic.com/firebasejs/13.5.1/firebase-'
  let auth,api,db,user,ref,unsubscribe,remote,base,timeout,busy=false,session=0
- let status=enabled?'연결 준비 중':'기기 저장 모드 · 서버 설정 전'
+ let status=enabled?'연결 준비 중':'기기 저장 전용'
  const prefix=()=>key+':cloud:'+cfg.projectId
  const encode=x=>JSON.stringify({...x,removed:undefined})
  const local=()=>encode(S)

@@ -5,7 +5,7 @@ const source=files.map(name=>fs.readFileSync(name+'.js','utf8')+(name==='feed'?'
 let record,nextTxError=null
 async function device(enabled=true,opts={}){
  const events={},storage=opts.storage||new Map(),buttons={},panelLines=[]
- const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k];panelLines.length=0},append(b){panelLines.push(b.textContent);buttons[b.textContent]=b}})
+ const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},showModal(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k];panelLines.length=0},append(b){panelLines.push(b.textContent);buttons[b.textContent]=b}})
  const nodes={},document={addEventListener(){},body:element(),getElementById:()=>nodes.cloud??=element(),createElement:element,
  querySelector:s=>s.includes(':focus')?null:nodes[s]??=element(),querySelectorAll:()=>[]}
  const snapshot=()=>({metadata:{},exists:()=>!!record,data:()=>record})
@@ -166,6 +166,21 @@ async function test(){
  b.login({uid:'a',email:'a@example.org'});b.receive()
  assert.equal(record.revision,4)
  assert.ok(b.buttons['이 기기 기록 사용'])
- console.log('PASS local, import, enrollment, backup-abort, bidirectional sync, reload, stale write, conflict, quota/auth errors, logout & A->B->A switch')
+ // UX regressions: Lv.234 separated progress & locked fold, course summary, quest status sync, no null filter, backup reminder
+ const ux=await device(false)
+ ux.run("S.chars[0]=mk('김집착',234,'어비스체이서');prepare();go(0)")
+ assert.match(ux.run('board()'),/가능한 것 중 0\//)
+ assert.match(ux.run('board()'),/lockedFold/)
+ assert.match(ux.run('board()'),/에피소드 체크하면 \+\d+개 열림/)
+ ux.run('course()')
+ assert.match(ux.run('dlg.innerHTML'),/60분 코스 · 총 \d+분/)
+ assert.match(ux.run('dlg.innerHTML'),/완료<\/button>/)
+ assert.doesNotMatch(ux.run('questPage()'),/<option>null<\/option>/)
+ ux.run("quest('Q0491')")
+ assert.match(ux.run('main.innerHTML'),/<option selected>시작 전<\/option>/)
+ assert.match(ux.run('settings()'),/마지막 백업: 없음/)
+ ux.run("localStorage.setItem(key+':lastBackup',String(now()))")
+ assert.match(ux.run('settings()'),/마지막 백업:.*\(오늘\)/)
+ console.log('PASS local, import, enrollment, backup-abort, bidirectional sync, reload, stale write, conflict, quota/auth errors, logout & A->B->A switch, UX regressions')
 }
 test().catch(e=>{console.error(e.stack.slice(-800));process.exitCode=1})
