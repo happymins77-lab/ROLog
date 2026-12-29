@@ -374,10 +374,64 @@ dialog:has(.dguide){width:min(1020px,96vw);max-height:92dvh;overflow:auto}
 .dmap .npcMap a,.qplace .npcMap a{color:var(--accent)}
 .drefs{margin:12px 0}
 .drefs summary{cursor:pointer;font-weight:750}
-@media(max-width:700px){
+ @media(max-width:700px){
  .dguide{grid-template-columns:minmax(0,1fr);gap:10px}
  .dmap{grid-row:1}
  .dsteps ol{max-height:none}
  .dguide>div{padding:10px}
  .dmap .mapFrame{max-width:300px}
+}
+
+/* ROLog 2.1 UX polish */
+#hero{transition:height .18s ease}
+.compact-hero #hero{height:64px}
+.compact-hero #hero>img,.compact-hero .skyline{opacity:0;pointer-events:none}
+.compact-hero .identity{bottom:8px;height:44px;padding-left:54px;font-size:15px}
+.compact-hero .avatar{width:42px;height:39px}
+.compact-hero #theme{top:12px}
+#theme{padding:4px 10px;font-size:13px;font-weight:800;min-width:auto}
+.identity em{background:var(--soft);border-radius:999px;padding:1px 7px;font-size:.88em}
+.lockedFold{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.lockedFold summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--accent)}
+.lockedFold .tools{margin:8px 0 6px}
+.emptyState{text-align:center;padding:18px 12px;background:var(--soft);border-radius:12px;margin:8px 0}
+.emptyState p{margin:0 0 10px;font-weight:700}
+.courseSummary{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:3px}
+.courseSummary b{font-size:16px;color:var(--accent)}
+.courseRow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.courseRow .cta{flex:none;padding:6px 12px;font-size:14px}
+.detailTop{position:sticky;top:-16px;z-index:4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border-bottom:2px solid var(--line);padding:10px 0 12px;margin:-6px 0 12px}
+.detailTop b{display:block;font-size:15px;color:var(--accent)}
+.detailTop small{display:block;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:1px}
+.badge.on{background:#6741b9;color:#fff}
+.trust{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px}
+.trust.ok{background:#d5f3eb;color:#14564e}
+.trust.chk{background:#ffe9bb;color:#693b10}
+.dark .trust.ok{background:#184a42;color:#aef3e3}
+.dark .trust.chk{background:#5c4213;color:#ffe19d}
+.warnBox{background:#fff1cf;color:#62390b;border:1px solid #e2b95b;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;font-weight:700}
+.dark .warnBox{background:#473514;color:#ffe6a7;border-color:#9b7427}
+.storageHint{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;line-height:1.45}
+.backupBox{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.backupBox.remind{border-color:#e2b95b;background:#fff4d8}
+.dark .backupBox.remind{background:#3e2f12;border-color:#9b7427}
+.backupBox p{margin:0 0 4px}
+.readyNow{background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+.readyNow small{display:block;font-weight:800;color:var(--accent);margin-bottom:5px}
+.readyChips{display:flex;gap:6px;flex-wrap:wrap}
+.readyChips button{font-size:13px;padding:5px 9px;background:var(--paper)}
+.agendaRow{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
+.countdown{flex:none;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.countdown.soon{background:#d5f3eb;color:#14564e}
+.dark .countdown.soon{background:#184a42;color:#aef3e3}
+.board .tabs .primaryChip{border-color:var(--accent);font-weight:900}
+.board .tabs .moreTabBtn{flex:0 0 auto;background:var(--paper)}
+.board .extraTabs{padding-top:0;margin-top:-4px}
+.qmove button:disabled,.qmove button[aria-disabled=true]{opacity:.38;cursor:not-allowed;filter:none;outline:none;background:var(--soft);color:var(--muted)}
+@media(max-width:800px){
+ .compact-hero #hero{height:58px}
+ .compact-hero .identity{bottom:6px;height:42px;left:3%;width:94%;padding-left:52px}
+ .board .tabs{display:flex;flex-wrap:nowrap;overflow:auto}
+ .board .tabs button{padding:6px 8px;font-size:13px}
 }
