@@ -5,6 +5,7 @@
 ## 운영 구조
 
 - **호스팅**: 기존 GitHub Pages 정적 PWA 유지 (별도 백엔드·Cloud Run·결제 계정 미사용).
+- **연결 프로젝트**: Firebase Spark(무료 요금제) `rolog-73592` / 기본 Firestore `(default)` (`asia-northeast3`, 서울) / 허용 도메인 `happymins77-lab.github.io`.
 - **인증·저장**: 브라우저가 Firebase 웹 SDK(`gstatic.com/firebasejs/13.5.1`)로 Firebase Authentication(Google 로그인)과 Cloud Firestore(`rologProfiles/{uid}`)에 직접 연결합니다.
 - **저장 범위**: 캐릭터 목록, 숙제 완료 기록, 퀘스트 단계·메모, 테마 및 선택 캐릭터만 JSON 한 벌(`schema: 1`, `revision`)로 저장합니다. 삭제 복구용 `removed`, 지도, 공략 DB, OCR 이미지, 인증 토큰은 포함하지 않습니다.
 - **보안 규칙**: `firestore.rules`로 Google 로그인한 본인 UID의 단건 조회(`get`), 최초 생성(`revision == 1`), 순차 수정(`revision + 1`), 800,000바이트 이하만 허용하며 목록 조회(`list`)·삭제·타인/비로그인 접근을 차단합니다.
