@@ -37,7 +37,7 @@ async function test(){
  console.log('PASS changed-file install, optional OCR reuse')
  net.length=0
  const meta=JSON.parse(file('updates/latest.json')),patches={}
- meta.chain=meta.chain.slice(0,1);Object.assign(meta,meta.chain[0])
+ meta.chain=[meta.chain.find(x=>x.hash===vm.runInNewContext(file('seed.js')+';seedPatch.to'))];Object.assign(meta,meta.chain[0])
  const make=()=>{
   const ctx=vm.createContext({crypto,TextEncoder,Response,caches,URL,AbortSignal,
     location:new URL(scope),document:{querySelectorAll(){return []}},msg(){},page:4,

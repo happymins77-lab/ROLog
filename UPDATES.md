@@ -2,7 +2,7 @@
 
 ## 일일 공략 반영
 
-기본 DB는 기존 파일과 2026-12-28 변경분(seed.js)을 조합합니다. 다음 갱신부터는 공개 저장소 happymins77-lab/ROLog의 feature/rolog-2-preview 브랜치에 있는 updates/latest.json과 필요한 JSON만 읽습니다. 앱 설치 주소와 상관없이 같은 자료를 사용합니다. 저장소를 비공개로 전환하거나 브랜치를 정리하기 전에 feed.js의 source를 변경하고 앱을 다시 배포하세요.
+기본 DB는 기존 파일과 2026-12-29 누적 변경분(seed.js)을 조합합니다. 다음 갱신부터는 공개 저장소 happymins77-lab/ROLog의 feature/rolog-2-preview 브랜치에 있는 updates/latest.json과 필요한 JSON만 읽습니다. 앱 설치 주소와 상관없이 같은 자료를 사용합니다. 저장소를 비공개로 전환하거나 브랜치를 정리하기 전에 feed.js의 source를 변경하고 앱을 다시 배포하세요.
 
 1. Node.js 22 이상에서 같은 브랜치의 delta.js, publish.cjs, updates/latest.json을 경로 그대로 준비합니다.
 2. 직전 발행본과 새 누적본의 Data.json을 ZIP에서 각각 추출합니다. 서식만 바뀐 공백은 무관합니다. 기존 ID를 보존하고 테이블 이름, 컬럼, 단계 순서, 출처, 보류 조건을 확인합니다. 신규 텍스트는 일반 문자열만 허용하며 실행 코드나 개인 정보는 넣지 않습니다.
