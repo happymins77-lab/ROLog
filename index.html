@@ -8,7 +8,7 @@
 <script>
 async function startROLog(){
  await Promise.all([ROFeed.boot(),LootFeed.boot()])
- const modules=['ep171','library','install','loot','cloud-config','cloud','app','research','points','scan']
+ const modules=['ep171','ep21','library','install','loot','cloud-config','cloud','app','research','points','scan']
  await Promise.all(modules.map(name=>new Promise((resolve,reject)=>{
   const el=document.createElement('script')
   el.async=false;el.src=name+'.js';el.onload=resolve;el.onerror=reject

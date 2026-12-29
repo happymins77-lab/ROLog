@@ -128,14 +128,18 @@ function edit(i,copy){
  }
 }
 function moreMenu(){modal('더보기','<div class=tools><button onclick="go(1)">캐릭터 관리</button><button onclick="go(5)">완료 기록</button><button onclick="go(6)">설정 · 백업</button></div>')}
-function catalog(h,opts){return `<section><h2>${h}</h2>${page===4?'<button class=cta onclick="scan()">스크린샷 분석</button><button onclick="episodes()">에피소드</button>':''}<div class=bar><input class=grow id=find placeholder="이름, NPC, 키워드" oninput="filter()"><select id=kind onchange="filter()">${opts.map(o=>'<option>'+esc(o)+'</option>').join('')}</select></div><p id=count></p><div class=list id=result></div></section>`}
+function catalog(h,opts){return `<section><h2>${h}</h2>${page===4?ep21Card():""}${page===4?'<button class=cta onclick="scan()">스크린샷 분석</button><button onclick="episodes()">에피소드</button>':''}<div class=bar><input class=grow id=find placeholder="이름, NPC, 키워드" oninput="filter()"><select id=kind onchange="filter()">${opts.map(o=>'<option>'+esc(o)+'</option>').join('')}</select></div><p id=count></p><div class=list id=result></div></section>`}
 function dungeons(){return catalog('던전 · 보상 도감',['전체','내부 공략','레벨 충족','숙제 등록','매일 04시','3일','7일'])}
 function questPage(){return catalog('퀘스트 · 이어하기',['전체','행동 안내','공략 좌표','시작 위치','관련 글','단계 미등록','내 기록','진행중','중단','완료','메인','서브','일일','일일 후보','반복',...E.map(e=>e[0])])}
 const norm=v=>String(v).toLowerCase().replace(/\s/g,''),index=D.map((d,i)=>norm([...d,...(R.find(x=>x[0]===d[9])||[]),...I.filter(x=>x[0]===d[9]).flat()].join(' ')))
+for(const [id,rows] of Object.entries(EP21.routes))moreText[id]=(moreText[id]||'')+' '+rows.map(x=>x.npc+' '+x.action+' '+(x.map||'')).join(' ')
 function matches(s){return [D.filter((d,i)=>index[i].includes(norm(s))||norm(moreText[d[9]]||'').includes(norm(s))),Q.filter(q=>norm(q.join(' ')+' '+(moreText[q[0]]||'')).includes(norm(s))).sort((a,b)=>Number(norm(b[3])===norm(s))-Number(norm(a[3])===norm(s)))]}
 function listing(ds,qs){return ds.map(d=>`<div class=row><button class="plain grow" onclick="detail('${d[9]}')">${c.ids.includes(d[9])?'★ ':''}${esc(d[0])}</button><small>${d[1]==null?'레벨 미확인':'Lv.'+d[1]} · ${esc(d[4])}</small><span class=tag>${block(d[9])||'상세'}</span></div>`).join('')+qs.map(q=>`<div class=row><button class="plain grow" onclick="quest('${q[0]}')">${esc(q[3])} <small>${esc(q[10])}</small></button><small>${esc(q[1])} · ${esc(q[2])} · ${typeof questCoverage==='function'?questCoverage(q):q[0]}</small><b>${esc(c.notes[q[0]]?.status)}</b></div>`).join('')}
 const ch2Rank=q=>Number(q[10]?.match(/CH2 메인 순서 후보 (\d+)/)?.[1]||999);
-function filter(){if(page===4&&questView)return;let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]!=null&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k);if(k==='CH2')qs.sort((a,b)=>ch2Rank(a)-ch2Rank(b)||a[0].localeCompare(b[0]))}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');$('#result').innerHTML=listing(ds,qs)}
+function filter(){if(page===4&&questView)return;let k=$('#kind').value,[ds,qs]=matches($('#find').value);if(page===3){qs=[];ds=ds.filter(d=>k==='전체'||k==='내부 공략'&&rowsBy('DungeonStep',d[9]).length||k===rule(d[9])||k==='7일'&&group(d[9])==='주간'||k==='레벨 충족'&&d[1]!=null&&d[1]<=c.lv&&d[4]!=='제거 공지'||k==='숙제 등록'&&c.ids.includes(d[9]))}else{ds=[];qs=qs.filter(q=>k==='전체'||q[1]===k||q[2]===k||typeof questCoverage==='function'&&questCoverage(q)===k||k==='내 기록'&&c.notes[q[0]]||c.notes[q[0]]?.status===k);if(k==='CH2')qs.sort((a,b)=>ch2Rank(a)-ch2Rank(b)||a[0].localeCompare(b[0]))}$('#count').textContent=(ds.length+qs.length)+'건 '+(page===3?'· 레벨 외 선행 조건 확인 필요':'· 단계와 묶음 포함');const guide=page===4&&k==='21'&&!$('#find').value.trim()
+ if(guide)$('#count').textContent='메인 10구간 · 아래에서 세부 퀘스트와 일일 의뢰도 확인하세요.'
+ $('#result').innerHTML=guide?ep21List(qs):listing(ds,qs)
+ $('#result').scrollTop=0}
 function lookup(s){
  if(lootExact(s)){lootTerm=s;go(7);return}
  const a=matches(s)
@@ -144,7 +148,12 @@ function lookup(s){
 }
 let questView=null
 function quest(id,hint){
+ if(!hint&&page===4&&!questView)hint=ep21Hint(id,$('#find').value)
  if(!Object.hasOwn(quests,id))return
+ if(questView&&EP21.routes[questView.id]&&questView.id!==id){
+  const f=$('#noteform'),old=c.notes[questView.id]
+  if(f&&f.elements.st.value&&(f.elements.note.value!==(old?.note||'')||f.elements.st.value!==(old?.status||'진행중')))saveQuest(questView.id)
+ }
  const list=questView?questView.list:(page===4?[$('#find').value,$('#kind').value]:null)
  questView={id,hint,list}
  page=4;dlg.close();render();scrollTo(0,0)
@@ -160,7 +169,7 @@ function showQuest(){
  <div class=qheading><div><small>퀘스트 › ${esc(q[1])} › ${esc(e[1])}</small>
  <h1>${esc(q[3])} <small id=qstatus>${esc(m.status||'시작 전')}</small></h1></div>
  <div class=tools><button onclick="scan()">📷 스크린샷 분석</button><button onclick="questList()">목록으로</button></div></div>
- <div id=directions></div>
+ ${ep21Bar(id)}<div id=directions></div>
  <form id=noteform><b>진행 메모</b>
  <select name=st aria-label="진행 상태">${['진행중','중단','완료'].map(x=>'<option '+(x===m.status?'selected':'')+'>'+x+'</option>').join('')}</select>
  <textarea rows=2 name=note aria-label="진행 메모" placeholder="다음 NPC, 좌표, 필요한 재료를 적어 두세요">${esc(m.note)}</textarea>
@@ -173,12 +182,12 @@ function showQuest(){
  if(q[2]!=='구자료')$('#qtask').onclick=()=>addTask(id)
  if(db[q[9]])$('#qdungeon').onclick=()=>detail(q[9])
  form.onsubmit=ev=>{ev.preventDefault();saveQuest(id)}
- routePanel(id,hint);showPoints(id)
+ routePanel(id,hint);if(!EP21.routes[id])showPoints(id)
 }
 function saveQuest(id){
  const f=$('#noteform'),step=Number(f.dataset.step),status=f.elements.st.value
  delete c.notes[id]
- c.notes[id]={status,note:f.elements.note.value,...(Number.isInteger(step)&&step>=0?{step}:{})}
+ c.notes[id]={status,note:f.elements.note.value,...(EP21.routes[id]?{route21:1}:{}),...(Number.isInteger(step)&&step>=0?{step}:{})}
  $('#qstatus').textContent=status
  questView.hint=null
  save();msg('진행 기록 저장 완료')

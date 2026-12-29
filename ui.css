@@ -381,3 +381,65 @@ dialog:has(.dguide){width:min(1020px,96vw);max-height:92dvh;overflow:auto}
  .dguide>div{padding:10px}
  .dmap .mapFrame{max-width:300px}
 }
+
+/* EP21 route picker and readable quest screens */
+.epDoor,.epNav{display:flex;align-items:stretch;gap:8px;margin:10px 0;flex-wrap:wrap}
+.epDoor button,.epNav button,.epNav select,.stagePicker{min-height:46px;font-size:16px;font-weight:750;line-height:1.45}
+.epDoor button{flex:1 1 260px;text-align:left;color:var(--accent)}
+.epDoor button:first-child{background:#5b36aa;color:#fff;border:0}
+.epDoor span{float:right;font-size:14px}
+.epNav button{padding:7px 10px}
+.epNav select{flex:1;min-width:0}
+.epSheet{font-size:16px;line-height:1.6}
+.list:has(.epSheet){max-height:none;overflow:visible}
+.epSheet h3{font-size:21px;margin:0}
+.epSheet p,.epRow small{color:var(--muted)}
+.epSheet .epRow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--paper);border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:13px 0;width:100%;margin:0}
+.epRow b{background:var(--soft);color:var(--accent);text-align:center;border-radius:10px;padding:5px 0}
+.epRow small{display:block;opacity:1;font-weight:500;margin-top:2px}
+.epRow em{color:var(--accent);font-size:14px;font-style:normal}
+.epSheet summary,.epHelp summary{padding:12px 0;color:var(--accent);font-weight:750;cursor:pointer}
+.stagePicker{display:none}
+.epForeign{font-size:14px;color:var(--accent);display:block;margin-top:6px}
+.epHelp{border-top:1px solid var(--line);font-size:15px}
+.epHelp p{margin-top:0}
+.epHelp a{display:block;margin-bottom:10px}
+.qpage .qgoal p{font-size:17px;line-height:1.7;letter-spacing:-.015em}
+.qpage .qmove button,.qpage #navcopy{min-height:46px;font-size:16px}
+.qpage .qplace code{overflow-wrap:anywhere;white-space:normal}
+.qpage .qplace .bar code{font-size:14px}
+.qpage .qgoal .nextGoal{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.qpage .qgoal .nextGoal p{flex:1 1 150px;margin:0;font-size:15px}
+.qpage .qgoal>small{font-size:13px;opacity:1;line-height:1.5}
+.qpage #directions .epTextOnly{align-self:start}
+@media(max-width:1100px){
+ .qpage #directions:has(.stagePicker) .qsteps,.qpage #directions:has(.qrail button:only-child) .qsteps{display:none}
+ .qgoal .stagePicker{display:block;width:100%;margin:0 0 12px;background:var(--soft);color:var(--accent);padding:9px}
+ .qgoal:has(.stagePicker) h2,.qgoal:has(.stagePicker)>div>small{display:none}
+ .qpage .qgoal h3{margin:0 0 5px;font-size:21px;line-height:1.45}
+ .qpage .qsteps .qrail{display:grid;grid-template-columns:1fr;max-height:none}
+ #directions .qrail button{width:100%;max-width:none;white-space:normal;min-height:46px;font-size:16px}
+}
+@media(max-width:700px){
+ .qpage{font-size:16px}
+ .qpage .qheading{gap:7px;margin:0}
+ .qheading .tools button{padding:7px 6px;min-height:44px;font-size:15px}
+ .qpage #directions{margin:9px 0;gap:9px;scroll-margin-top:8px}
+ .qpage #directions>section{padding:14px}
+ .qpage #directions .epTextOnly{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px}
+ .epTextOnly h2{display:none}
+ .epTextOnly small{flex:1}
+ .qpage .epTextOnly a{margin:0;padding:7px 0}
+ .qpage .qplace>small{order:4;margin-top:7px;font-size:13px;opacity:1}
+ .qpage .qplace>code{margin:0;padding:10px;font-size:16px}
+ .qpage .qplace a{font-size:15px}
+ .qpage .qplace .mapFrame{max-width:310px}
+ .qpage .qplace .npcMap .bar{font-size:15px}
+ .epNav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+ .epNav select{width:100%;padding:7px 3px;font-size:15px}
+ .epNav button{font-size:15px}
+ .epSheet .row{display:grid;grid-template-columns:1fr}
+ .epSheet .row small{font-size:14px}
+ .qpage #noteform{margin-top:10px}
+}
+.qpage .start21{color:var(--accent);font-size:15px;min-height:44px;text-decoration:underline}

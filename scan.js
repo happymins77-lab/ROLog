@@ -27,6 +27,9 @@ function candidates(text){
  if(exact&&routes[id]){let steps=routes[id].split(';').map(r=>r.split('|')).filter(r=>cleanOCR(r[0]).length>=4&&s.includes(cleanOCR(r[0])));if(steps.length===1)hint=steps[0][2]}
  if(hits.length&&score)score+=10
  if(q[2]==='일일'&&score&&s.includes('일일'))score+=5
+ if(id==='Q0408'&&s.includes('2차교단잠입')){exact=true;score=145}
+ const found=ep21Hint(id,text)
+ if(found){hint=found;score=Math.max(score,exact?140:79)}
  return {q,score,exact,hint,hits}
  }).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,3)
 }
@@ -135,7 +138,7 @@ const campRoute=[
  ['병사와 대화함','마누크에서 온 사파','통역 퀘스트로 얻은 지혜의 왕의 반지를 착용하고 2층 사파와 대화해. 같은 대사가 나올 때까지 말을 걸어.']
 ]
 function routePanel(id,hint){
- const extraRows=rowsBy('Research',id),r2=extraRows.length>0,local=rowsBy('NPC',id)
+ const ep=EP21.routes[id],extraRows=ep||rowsBy('Research',id),r2=extraRows.length>0,local=rowsBy('NPC',id)
  const special=id==='Q0160',ordered=r2||special||!!routes[id],q=quests[id],d=db[q[9]],start=starts[id]
  const rows=r2?extraRows.map((x,j)=>[(j+1)+' · '+x.action.slice(0,54)+(x.npc?' · '+x.npc:''),x.npc||'진행 목표',x.action,x.map&&x.x&&x.y&&!/충돌|보류/.test(x.status)?x.map+' '+x.x+'/'+x.y:'']):special?campRoute.map((r,j)=>[...r.slice(0,3),local[j]?local[j].map+' '+local[j].x+'/'+local[j].y:r[3]]):routes[id]?routes[id].split(';').map(x=>x.split('|')):(guides[id]||[]).map(([key,action])=>[key,key,action])
  if(!rows.length&&d)rows.push(['입구',d[6],'연결 던전 입구 · '+d[0],d[7]?.replace('/navi ','')])
@@ -150,13 +153,13 @@ function routePanel(id,hint){
  panel.innerHTML=refs+'<p></p><b>단계별 안내 미등록</b><p>퀘스트 제목과 설명을 다시 확인해 줘. 아래에서 제목으로 진행 방법을 찾거나 다른 후보를 선택할 수 있어.</p>'+link('https://www.google.com/search?q='+encodeURIComponent('라그나로크 "'+quests[id][3]+'" 인벤 퀘스트'),'이 퀘스트 검색')+link(quests[id][11],'원문')+'<button onclick="scan()">다시 분석</button>'
  return
  }
- let saved=c.notes[id]?.step
+ let saved=ep?EP21.resume(id,c.notes[id]):c.notes[id]?.step
  let i=hint&&rows.some(r=>r[2]===hint)?rows.findIndex(r=>r[2]===hint):Number.isInteger(saved)&&rows[saved]?saved:rows.length===1?0:rows.findIndex(r=>r[2]===hint)
  if(i<0 && ordered)i=0
  function draw(){
   const row=rows[i],research=extraRows[i]
   let pos=row?.[3],status=research?.status||'',srcUrl=research?.url
-  if(!pos&&research?.npc&&!/충돌|보류/.test(status)){
+  if(!ep&&!pos&&research?.npc&&!/충돌|보류/.test(status)){
    const matches=local.filter(x=>x.npc===research.npc&&x.map&&x.x&&x.y&&!/충돌|보류/.test(x.status))
    if(matches.length===1){
     const n=matches[0]
@@ -172,22 +175,27 @@ function routePanel(id,hint){
   form.dataset.step=String(i)
   const steps=rows.map(([label,name,action],j)=>{
    const title=id==='Q0491'?['디엔과 대화','관리자 4명 조사','리드쉬와 대화','카야에게 이동','타티오와 대화','루키에게 의뢰 받기'][j]:null
-   const caption=title||(r2?((extraRows[j].npc?extraRows[j].npc+' · ':'')+action.slice(0,28)):label)
+   const caption=ep?name:title||(r2?((extraRows[j].npc?extraRows[j].npc+' · ':'')+action.slice(0,28)):label)
    return `<button data-stage="${j}" aria-current="${j===i?'step':'false'}" class="${ordered&&j<i?'past':''}" title="${esc(action)}"><b>${ordered&&j<i?'✓':j+1}</b><span>${esc(caption)}</span></button>`
   }).join('')
+  const chapter=EP21.ids.indexOf(id),next=ep&&EP21.ids[chapter+1]
+  const jump=ordered&&rows.length>1?`<select class=stagePicker aria-label="진행 단계 선택" id=stagePicker>${rows.map((r,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(j+1)+' / '+rows.length+'　'+esc(ep?r[1]:r[1]==='진행 목표'?r[2].slice(0,24):r[1]+' · '+r[2].slice(0,16))+'</option>').join('')}</select>`:''
+  const help=id==='Q0408'&&i<=10?'<details class=epHelp><summary>기도실에서 길 안내가 끊겼나요?</summary><p>기도실 밖에서 탄을 다시 클릭하세요. 전투가 끝났는지 확인하고 파티장이 다음 지점으로 먼저 이동하세요.</p>'+link(EP21.kr,'탄 대화 공략')+'</details>':''
   panel.innerHTML=`<section class=qsteps><h2>📋 ${ordered?'진행 단계':'진행 단서'} <small>${i+1} / ${rows.length}</small></h2>
   <div class=qrail>${steps}</div>${link(research?.url,'공략 출처')||refs}</section>
-  <section class=qgoal aria-live=polite><h2>📜 현재 목표</h2>
+  <section class=qgoal aria-live=polite>${jump}<h2>📜 현재 목표</h2>
   <div>${row?`<small>${ordered?'STEP '+String(i+1).padStart(2,'0'):entry?'시작 위치 · 단계 미확인':'진행 단서'}</small>
-  <h3>${esc(row[1])}</h3><p>${esc(row[2])}</p>`:'<p>현재 퀘스트창과 일치하는 단서를 선택하세요.</p>'}
+  <h3>${esc(row[1])}</h3>${research?.foreign?'<strong class=epForeign>해외 공략 참고 · 국내와 다를 수 있어요</strong>':''}<p>${esc(row[2])}</p>`:'<p>현재 퀘스트창과 일치하는 단서를 선택하세요.</p>'}
   ${special?'<small>밴과 대화한 뒤부터는 연계 퀘스트입니다.</small>':''}</div>
-  ${ordered&&rows[i+1]?'<div class=nextGoal><b>다음 단계</b><p>'+esc(rows[i+1][2])+'</p></div>':''}
-  ${ordered?`<div class=qmove><button id=backStep ${i<=0?'disabled':''}>‹ 이전 단계</button><button class=cta id=forward ${i===rows.length-1?'disabled':''}>다음 단계 ›</button></div><small>단계 이동 시 진행 중으로 자동 저장됩니다.</small>`:''}
+  ${research?.tip?'<details class=epHelp><summary>전투 진행 팁 · 해외 참고</summary><p>'+esc(research.tip)+'</p>'+link(EP21.wiki,'참고 공략')+'</details>':''}
+  ${help}
+  ${ordered&&rows[i+1]?'<div class=nextGoal><b>다음 단계</b><p>'+esc(ep?rows[i+1][1]:rows[i+1][2])+'</p></div>':''}
+  ${ordered?`<div class=qmove><button id=backStep ${i<=0?'disabled':''}>‹ 이전 단계</button><button class=cta id=forward ${i===rows.length-1&&!next?'disabled':''}>${i===rows.length-1&&next?'다음 구간 ›':'다음 단계 ›'}</button></div><small>${i===rows.length-1&&next?'다음 구간 · '+esc(EP21.titles[next])+' (완료는 직접 저장)':'단계 이동 시 진행 중으로 자동 저장됩니다.'}</small>`:''}
   </section>
-  <section class=qplace><h2>📍 NPC 위치</h2>
+  <section class="qplace ${ep&&!cmd?'epTextOnly':''}"><h2>${ep&&!cmd?'참고 자료':'📍 NPC 위치'}</h2>
   <small>${esc(status||'국내 실측 여부 미확인')}</small>
-  ${cmd?'<code>'+esc(cmd)+'</code><button id=navcopy>좌표 복사</button>'+npcMap(cmd,row?.[1]||'목표'):'<p>이 단계에 연결된 좌표가 없습니다.</p>'}
-  ${link(srcUrl,'위치 자료')}${research?refs:''}</section>`
+  ${cmd?'<code>'+esc(cmd)+'</code><button id=navcopy>좌표 복사</button>'+npcMap(cmd,row?.[1]||'목표'):ep?'':'<p>이 단계에 연결된 좌표가 없습니다.</p>'}
+  ${link(srcUrl,cmd?'위치 자료':'공략 출처')}${research&&!ep?refs:''}</section>`
   const active=panel.querySelector('[aria-current="step"]')
   if(active){
    const rail=active.parentElement
@@ -202,7 +210,11 @@ function routePanel(id,hint){
   panel.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>move(+b.dataset.stage))
   if(ordered){
    $('#backStep').onclick=()=>move(i-1)
-   $('#forward').onclick=()=>move(i+1)
+   $('#forward').onclick=()=>{
+    if(i===rows.length-1&&next){quest(next);return}
+    move(i+1)
+   }
+   if(jump)$('#stagePicker').onchange=e=>move(Number(e.target.value))
   }
   if(cmd)$('#navcopy').onclick=async e=>{
    const b=e.currentTarget
@@ -215,7 +227,7 @@ function routePanel(id,hint){
 function questCoverage(q){
  let id=q[0]
  if(q[2]==='구자료')return '구자료'
- return rowsBy('Research',id).length||routes[id]||guides[id]||id==='Q0160'?'행동 안내':(points[id]||rowsBy('Foreign',id).length)?'공략 좌표':q[9]||starts[id]?'시작 위치':related[id]?'관련 글':'단계 미등록'
+ return EP21.routes[id]||rowsBy('Research',id).length||routes[id]||guides[id]||id==='Q0160'?'행동 안내':(points[id]||rowsBy('Foreign',id).length)?'공략 좌표':q[9]||starts[id]?'시작 위치':related[id]?'관련 글':'단계 미등록'
 }
 
 function showPoints(id){

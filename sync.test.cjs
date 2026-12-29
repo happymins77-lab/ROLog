@@ -1,6 +1,6 @@
 // node sync.test.cjs — actual ROLog scripts, fake DOM & Firebase transport.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const files=['data','database','delta','seed','loot-feed','feed','ep171','library','install','loot','cloud','app','research','points','scan']
+const files=['data','database','delta','seed','loot-feed','feed','ep171','ep21','library','install','loot','cloud','app','research','points','scan']
 const source=files.map(name=>fs.readFileSync(name+'.js','utf8')+(name==='feed'?'\n//BOOT_HERE':'')).join('\n;\n')
 let record
 async function device(enabled=true){
@@ -60,6 +60,25 @@ async function test(){
  assert.doesNotMatch(qrun("$('#directions').innerHTML"),/ba_in01 208\/110/)
  qrun("for(const q of Q){quest(q[0])}")
  console.log('PASS quest pages',qrun('Q.length'),'resume, navigation, candidate position')
+ const walk=(await device(false)).run
+ assert.equal(walk("EP21.ids.length"),10)
+ assert.equal(walk("EP21.ids.indexOf('Q0411')<EP21.ids.indexOf('Q0410')"),true)
+ assert.equal(walk("candidates('2차 교단 잠입 신전 2층으로')[0].q[0]"),'Q0408')
+ assert.equal(walk("matches('벨레로피').at(1).some(q=>q[0]==='Q21005')"),true)
+ walk("ep21Index()")
+ assert.match(walk("$('#result').innerHTML"),/기믈레 잠입/)
+ walk("c.notes.Q0408={note:'탄',step:1,status:'진행중'};quest('Q0408')")
+ assert.equal(walk("$('#noteform').dataset.step"),'4')
+ walk("$('#noteform').elements.note.value='탄';$('#stagePicker').onchange({target:{value:'1'}})")
+ assert.match(walk("$('#directions').innerHTML"),/jor_tmple1 238.268/)
+ walk("quest('Q0408')")
+ assert.equal(walk("$('#noteform').dataset.step"),'1')
+ assert.equal(walk("c.notes.Q0408.note"),'탄')
+ walk("$('#stagePicker').onchange({target:{value:'12'}});$('#forward').onclick()")
+ assert.equal(walk("questView.id"),'Q0409')
+ assert.match(walk("$('#directions').innerHTML"),/jor_albe 191.186/)
+ walk("for(const id of EP21.ids){quest(id);for(const [j,x] of EP21.routes[id].entries()){if(EP21.routes[id].length>1)$('#stagePicker').onchange({target:{value:String(j)}});const html=$('#directions').innerHTML;if(!html.includes(esc(x.action))||x.map&&!html.includes('/navi '+x.map+' '+x.x+'/'+x.y))throw Error(id+' step '+j)}}")
+ console.log('PASS EP21 ordered guide, legacy resume, OCR, stage picker, text and map commands',walk("Object.values(EP21.routes).flat().length"),walk("Object.values(EP21.routes).flat().filter(x=>x.map).length"))
  const dash=await device(false)
  dash.run("go(0);c.ids=[];c.hidden=[];c.personal=true")
  for(const [n,cycle] of ['매일 04시','3일','7일'].entries()){
