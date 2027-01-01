@@ -443,3 +443,8 @@ dialog:has(.dguide){width:min(1020px,96vw);max-height:92dvh;overflow:auto}
  .qpage #noteform{margin-top:10px}
 }
 .qpage .start21{color:var(--accent);font-size:15px;min-height:44px;text-decoration:underline}
+.unlockStrip,.goalBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.unlockStrip{padding:9px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.unlockStrip button,.goalBar button{font-size:13px;padding:7px 10px;white-space:normal;overflow-wrap:anywhere}
+.goalBar button[aria-pressed=true]{background:#553186;color:#fff}
+.levelNew{font-size:11px;color:#fff;background:#a33317;border-radius:5px;padding:2px 5px;vertical-align:middle}

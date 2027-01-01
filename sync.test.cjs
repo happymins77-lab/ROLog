@@ -5,7 +5,7 @@ const source=files.map(name=>fs.readFileSync(name+'.js','utf8')+(name==='feed'?'
 let record
 async function device(enabled=true){
  const events={},storage=new Map(),buttons={}
- const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
+ const element=()=>({elements:{note:{value:""},st:{value:""}},querySelector:s=>s==='select'?{}:null,querySelectorAll:()=>[],after(){},lastElementChild:{querySelector:()=>({})},style:{},dataset:{},addEventListener(){},insertAdjacentHTML(){},setAttribute(){},showModal(){},close(){},replaceChildren(){for(let k of Object.keys(buttons))delete buttons[k]},append(b){buttons[b.textContent]=b}})
  const nodes={},document={addEventListener(){},body:element(),getElementById:()=>nodes.cloud??=element(),createElement:element,
  querySelector:s=>s.includes(':focus')?null:nodes[s]??=element(),querySelectorAll:()=>[]}
  const snapshot=()=>({metadata:{},exists:()=>!!record,data:()=>record})
@@ -28,6 +28,41 @@ async function device(enabled=true){
   edit:name=>run('S.chars[0].name='+JSON.stringify(name)+';save()'),flush:()=>events.tick(),click:s=>buttons[s].onclick()}
 }
 async function test(){
+ const game=(await device(false)).run
+ const level=n=>game(`edit(0);$('#charForm').onsubmit({preventDefault(){},target:{elements:{n:{value:'김집착'},j:{value:'어비스체이서'},l:{value:'${n}'}}}})`)
+ level(229)
+ assert.equal(game("c.ids.includes('MD065')||c.ids.includes('MD067')"),false)
+ game("c.custom.T42=['개인 숙제',1,null,null,daily];c.ids.push('T42','MD014');star('MD014');pin('MD034');record('MD035',now());c.notes.Q0311={status:'진행중',note:'유지'}")
+ level(239)
+ assert.equal(game("['MD065','MD066','MD072'].every(i=>c.ids.includes(i)&&isNewPick(i))"),true)
+ assert.equal(game("c.ids.includes('MD067')"),false)
+ level(240)
+ game("go(0)")
+ assert.match(game("board()"),/NEW<\/b> 성좌의 탑 🔒 선행 확인/)
+ assert.equal(game("c.ids.includes('MD067')&&!route().includes('MD067')&&!c.ids.includes('MD068')"),true)
+ game("openCycle('추천');setGoal('경험치')")
+ assert.match(game("board()"),/비공정 추락지/)
+ assert.doesNotMatch(game("board()"),/성좌의 탑/)
+ game("setGoal('제니')")
+ assert.match(game("board()"),/호러 장난감 공장/)
+ game("setGoal('장비');c.progress={towerEntry:true};render()")
+ assert.equal(game("route()[0]"),'MD067')
+ assert.equal(game("route().every(i=>fitsGoal(i)&&!block(i))"),true)
+ game("toggle('MD067')")
+ assert.equal(game("isNewPick('MD067')||route().includes('MD067')"),false)
+ game("S.chars.push(mk('김잔영',110,'카게로우'));changeProfile({target:{value:'1'}})")
+ assert.equal(game("c.ids.includes('MD067')||goal()!=='전체'||c.log.length"),0)
+ game("changeProfile({target:{value:'0'}});S=readRecord(JSON.stringify(S));go(0)")
+ assert.equal(game("pref('MD014').star&&c.ids.includes('T42')&&!c.ids.includes('MD034')&&block('MD035')==='완료'&&c.notes.Q0311.note==='유지'&&goal()==='장비'"),true)
+ level(250)
+ assert.equal(game("c.ids.includes('MD068')&&c.ids.includes('MD069')&&!c.ids.includes('MD070')"),true)
+ level(240)
+ assert.equal(game("c.ids.includes('MD068')||c.ids.includes('MD069')"),false)
+ game("c=mk('기존',240,'어비스체이서',['MD034']);c.personal=true;prepare();prepare()")
+ assert.equal(game("c.ids.filter(i=>i==='MD067').length"),1)
+ game("c.hidden.push('MD067');prepare()")
+ assert.equal(game("c.ids.includes('MD067')"),false)
+ console.log('PASS level changes, NEW, goals, tower gate, explicit selections, character isolation, existing saves')
  const lean=(await device(false)).run
  assert.equal(lean("D.filter(d=>d[7]).every(d=>dungeonBrief(d[9]).includes(d[7])&&dungeonBrief(d[9]).includes('loading=\"lazy\"'))"),true)
  assert.equal(lean("D.every(d=>rowsBy('DungeonStep',d[9]).every(x=>dungeonBrief(d[9]).includes(esc(x.action))))"),true)
